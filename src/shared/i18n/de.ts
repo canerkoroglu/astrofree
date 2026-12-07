@@ -1609,6 +1609,10 @@ Die fragende Person kennt sich mit Astrologie aus. Verwende Fachbegriffe ohne Er
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "Wissensbasis wird nicht angehängt · zum Anhängen klicken",
     "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "Die Wissensbasis wird nur zusammen mit den Horoskopdaten gesendet",
     "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "Die Adresse hat sich geändert: Der gespeicherte Schlüssel wird nicht an eine neue Adresse gesendet. Schlüssel erneut eingeben und testen oder zuerst die Einstellungen speichern.",
-    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Unsichere Adresse: {url}. Für Server im Internet eine Adresse mit https:// verwenden; http ist nur für diesen Computer oder das lokale Netz zulässig."
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Unsichere Adresse: {url}. Für Server im Internet eine Adresse mit https:// verwenden; http ist nur für diesen Computer oder das lokale Netz zulässig.",
+    "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Dieser Schlüssel scheint zu einem anderen Anbieter zu gehören; prüfen Sie, ob er im richtigen Feld steht.",
+    "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Das sieht nicht wie ein {name}-Schlüssel aus; prüfen Sie, ob er im richtigen Feld steht.",
+    "Kaldırmaktan vazgeç": "Doch behalten",
+    "Kaydedince silinecek": "Wird beim Speichern entfernt"
   }
 }

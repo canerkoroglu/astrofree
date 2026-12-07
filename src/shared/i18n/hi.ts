@@ -1609,6 +1609,10 @@ export const hi: Locale = {
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "ज्ञान-कोश नहीं जोड़ा जा रहा · जोड़ने के लिए क्लिक करें",
     "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "ज्ञान-कोश केवल कुंडली डेटा के साथ भेजा जाता है",
     "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "पता बदल गया: सहेजी गई कुंजी नए पते पर नहीं भेजी जाती। कुंजी दोबारा लिखकर जाँचें या पहले सेटिंग सहेजें।",
-    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "असुरक्षित पता: {url}. इंटरनेट के सर्वरों के लिए https:// से शुरू होने वाला पता उपयोग करें; http केवल इस कंप्यूटर या स्थानीय नेटवर्क के लिए स्वीकार है।"
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "असुरक्षित पता: {url}. इंटरनेट के सर्वरों के लिए https:// से शुरू होने वाला पता उपयोग करें; http केवल इस कंप्यूटर या स्थानीय नेटवर्क के लिए स्वीकार है।",
+    "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "यह कुंजी किसी दूसरे प्रदाता की लगती है; जाँचें कि आपने इसे सही जगह चिपकाया है।",
+    "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "यह {name} कुंजी जैसी नहीं लगती; जाँचें कि आपने इसे सही जगह चिपकाया है।",
+    "Kaldırmaktan vazgeç": "न हटाएँ",
+    "Kaydedince silinecek": "सहेजने पर हटा दी जाएगी"
   }
 }

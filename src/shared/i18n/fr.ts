@@ -1609,6 +1609,10 @@ La personne connaît l'astrologie. Utilise les termes techniques sans les expliq
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "La base de connaissances n’est pas jointe · cliquez pour la joindre",
     "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "La base de connaissances n’est envoyée qu’avec les données du thème",
     "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "L’adresse a changé : la clé enregistrée n’est pas envoyée à une nouvelle adresse. Saisissez la clé à nouveau et testez, ou enregistrez d’abord les réglages.",
-    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Adresse non sécurisée : {url}. Utilisez une adresse en https:// pour les serveurs sur internet ; http n’est accepté que pour cet ordinateur ou le réseau local."
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Adresse non sécurisée : {url}. Utilisez une adresse en https:// pour les serveurs sur internet ; http n’est accepté que pour cet ordinateur ou le réseau local.",
+    "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Cette clé semble appartenir à un autre fournisseur ; vérifiez que vous l’avez collée dans le bon champ.",
+    "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Cela ne ressemble pas à une clé {name} ; vérifiez que vous l’avez collée dans le bon champ.",
+    "Kaldırmaktan vazgeç": "Ne pas supprimer",
+    "Kaydedince silinecek": "Sera supprimée à l’enregistrement"
   }
 }

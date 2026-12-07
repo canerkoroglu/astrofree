@@ -21,7 +21,7 @@ export function scrub(s: string, max = 2000): string {
   if (user.length >= 3) out = out.replace(new RegExp(`\\b${escapeRe(user)}\\b`, 'gi'), '<user>')
   out = out
     .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '<email>')
-    .replace(/\b(sk-(?:ant-|proj-)?[A-Za-z0-9_-]{4,}|AIza[0-9A-Za-z_-]{10,}|gh[pousr]_[A-Za-z0-9]{10,}|xox[abpr]-[A-Za-z0-9-]{10,})/g, '<key>')
+    .replace(/\b(sk-(?:ant-|proj-)?[A-Za-z0-9_-]{4,}|ahr_(?:live|test)_[A-Za-z0-9_-]{6,}|AIza[0-9A-Za-z_-]{10,}|gh[pousr]_[A-Za-z0-9]{10,}|xox[abpr]-[A-Za-z0-9-]{10,})/g, '<key>')
     .replace(/\b(Bearer|x-api-key:?|api[_-]?key[=:]\s*)\s*[A-Za-z0-9._-]{8,}/gi, '$1 <key>')
     .replace(/([?&](?:key|token|access_token|api_key|apikey|auth|sig|signature)=)[^&\s]+/gi, '$1<redacted>')
     .replace(/\b[A-Za-z0-9_-]{32,}\b/g, '<long-token>')

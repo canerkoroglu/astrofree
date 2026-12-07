@@ -1609,6 +1609,10 @@ export const ru: Locale = {
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "База знаний не прикрепляется · нажмите, чтобы прикрепить",
     "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "База знаний отправляется только вместе с данными карты",
     "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "Адрес изменился: сохранённый ключ не отправляется на новый адрес. Введите ключ заново и проверьте или сначала сохраните настройки.",
-    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Небезопасный адрес: {url}. Для серверов в интернете используйте адрес с https://; http допускается только для этого компьютера или локальной сети."
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Небезопасный адрес: {url}. Для серверов в интернете используйте адрес с https://; http допускается только для этого компьютера или локальной сети.",
+    "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Похоже, этот ключ от другого поставщика; убедитесь, что вставили его в нужное поле.",
+    "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Это не похоже на ключ {name}; убедитесь, что вставили его в нужное поле.",
+    "Kaldırmaktan vazgeç": "Не удалять",
+    "Kaydedince silinecek": "Будет удалён при сохранении"
   }
 }

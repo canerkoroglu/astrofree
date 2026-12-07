@@ -62,13 +62,16 @@ async function renameRetry(from: string, to: string): Promise<void> {
 
 // Write to a temp file and rename so a crash never leaves half a file behind.
 // The previous version is kept as <name>.bak.
-async function writeJson(name: string, data: unknown): Promise<void> {
+async function writeJson(name: string, data: unknown, opts: { secret?: boolean } = {}): Promise<void> {
   await fs.mkdir(dir(), { recursive: true })
   const target = file(name)
   const tmp = `${target}.${process.pid}.tmp`
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2), 'utf8')
-  await fs.copyFile(target, `${target}.bak`).catch(() => undefined)
+  // Secrets: readable by this user only, and no .bak copy (a removed key must not linger in one).
+  await fs.writeFile(tmp, JSON.stringify(data, null, 2), { encoding: 'utf8', ...(opts.secret ? { mode: 0o600 } : {}) })
+  if (opts.secret) await fs.rm(`${target}.bak`, { force: true }).catch(() => undefined)
+  else await fs.copyFile(target, `${target}.bak`).catch(() => undefined)
   await renameRetry(tmp, target)
+  if (opts.secret) await fs.chmod(target, 0o600).catch(() => undefined)
 }
 
 const DATA_FILES = ['charts.json', 'interpretations.json', 'settings.json', 'chats.json']
@@ -350,7 +353,7 @@ export const setSecret = (provider: ProviderId, key: string) =>
     } else {
       secrets[provider] = { enc: false, value: key }
     }
-    await writeJson('secrets.json', secrets)
+    await writeJson('secrets.json', secrets, { secret: true })
   })
 
 export async function getSecret(provider: ProviderId): Promise<string | null> {

@@ -9250,3 +9250,9 @@ button.send-btn {
 .composer-box textarea {
   min-height: 66px;
 }
+
+.key-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}

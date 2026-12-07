@@ -1609,6 +1609,10 @@ Quien pregunta sabe astrología. Usa los términos técnicos sin explicarlos y r
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "No se adjunta la base de conocimiento · haga clic para adjuntarla",
     "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "La base de conocimiento solo se envía junto con los datos de la carta",
     "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "La dirección cambió: la clave guardada no se envía a una dirección nueva. Escriba la clave de nuevo y pruebe, o guarde antes los ajustes.",
-    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Dirección no segura: {url}. Use una dirección que empiece por https:// para servidores en internet; http solo se acepta para este equipo o la red local."
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Dirección no segura: {url}. Use una dirección que empiece por https:// para servidores en internet; http solo se acepta para este equipo o la red local.",
+    "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Esta clave parece de otro proveedor; compruebe que la pegó en el campo correcto.",
+    "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Esto no parece una clave de {name}; compruebe que la pegó en el campo correcto.",
+    "Kaldırmaktan vazgeç": "No quitar",
+    "Kaydedince silinecek": "Se quitará al guardar"
   }
 }

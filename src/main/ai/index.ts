@@ -110,7 +110,10 @@ export async function detectProviders(): Promise<ProviderStatus[]> {
 /** Models of an OpenAI-compatible server, for the settings screen (key: typed or stored). */
 export async function serverModels(baseUrl: string, key: string | null, headers?: string): Promise<{ models?: string[]; error?: string }> {
   try {
-    return { models: await listModels(baseUrl, key || (await getSecret('local')), headers) }
+    // The stored key goes only to the saved address; for a new address the key must be typed.
+    const saved = (await getSettings()).ai.providers.local?.baseUrl ?? ''
+    const stored = !key && baseUrl.replace(/\/+$/, '') === saved.replace(/\/+$/, '') ? await getSecret('local') : null
+    return { models: await listModels(baseUrl, key || stored, headers) }
   } catch (e) {
     return { error: String((e as Error).message) }
   }

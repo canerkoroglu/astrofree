@@ -114,6 +114,8 @@ export function LocalServerSettings({
           {t('API anahtarı (isteğe bağlı)')} {hasKey ? `(${t('kayıtlı')})` : ''}
           <input
             type="password"
+            autoComplete="off"
+            spellCheck={false}
             placeholder={hasKey ? `•••••••• (${t('değiştirmek için yazın')})` : t('ör. LiteLLM master key')}
             value={apiKey}
             onChange={(e) => onKey(e.target.value)}

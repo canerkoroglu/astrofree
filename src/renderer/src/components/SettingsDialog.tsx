@@ -103,6 +103,23 @@ function About() {
   )
 }
 
+// i18n-ignore-start (provider names)
+// Usual key beginnings, to catch a key pasted into the wrong provider's field.
+const KEY_PREFIX: Partial<Record<ProviderId, [RegExp, string]>> = {
+  anthropic: [/^sk-ant-/, 'Anthropic'],
+  gemini: [/^AIza/, 'Google AI Studio'],
+  astrohermes: [/^ahr_(live|test)_/, 'AstroHermes']
+}
+// i18n-ignore-end
+function keyMismatch(id: ProviderId, key: string): string | null {
+  const k = key.trim()
+  if (k.length < 8) return null
+  const rule = KEY_PREFIX[id]
+  if (rule && !rule[0].test(k)) return t('Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.', { name: rule[1] })
+  if ((id === 'openai' || id === 'deepseek') && /^(sk-ant-|AIza|ahr_)/.test(k)) return t('Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.')
+  return null
+}
+
 export default function SettingsDialog({
   settings,
   onSave,
@@ -129,6 +146,8 @@ export default function SettingsDialog({
   }, [focus, focusProvider])
   const [keys, setKeys] = useState<Record<string, string>>({})
   const [hasKey, setHasKey] = useState<Record<string, boolean>>({})
+  // Keys the user chose to remove: an empty field alone never deletes a saved key.
+  const [dropKeys, setDropKeys] = useState<Set<string>>(new Set())
   const [backupMsg, setBackupMsg] = useState('')
   const [zoneDraft, setZoneDraft] = useState(settings.defaultZone)
 
@@ -142,7 +161,8 @@ export default function SettingsDialog({
     setS({ ...s, ai: { ...s.ai, providers: { ...s.ai.providers, [id]: { ...s.ai.providers[id], ...patch } } } })
 
   const save = async () => {
-    for (const [p, k] of Object.entries(keys)) await window.astro.secrets.set(p as ProviderId, k.trim())
+    for (const [p, k] of Object.entries(keys)) if (k.trim()) await window.astro.secrets.set(p as ProviderId, k.trim())
+    for (const p of dropKeys) if (!keys[p]?.trim()) await window.astro.secrets.set(p as ProviderId, '')
     onSave(s)
   }
 
@@ -394,13 +414,32 @@ export default function SettingsDialog({
                     ) : (
                       <>
                         <label>
-                          {t('API anahtarı')} {hasKey[p.id] ? `(${t('kayıtlı')})` : ''}
+                          <span className="key-label">
+                            {t('API anahtarı')} {hasKey[p.id] && !dropKeys.has(p.id) ? `(${t('kayıtlı')})` : ''}
+                            {hasKey[p.id] && (
+                              <button
+                                type="button"
+                                className="link small"
+                                onClick={() => {
+                                  const n = new Set(dropKeys)
+                                  if (n.has(p.id)) n.delete(p.id)
+                                  else n.add(p.id)
+                                  setDropKeys(n)
+                                }}
+                              >
+                                {dropKeys.has(p.id) ? t('Kaldırmaktan vazgeç') : t('Kaldır')}
+                              </button>
+                            )}
+                          </span>
                           <input
                             type="password"
-                            placeholder={hasKey[p.id] ? `•••••••• (${t('değiştirmek için yazın')})` : t('anahtar')}
+                            autoComplete="off"
+                            spellCheck={false}
+                            placeholder={dropKeys.has(p.id) ? t('Kaydedince silinecek') : hasKey[p.id] ? `•••••••• (${t('değiştirmek için yazın')})` : t('anahtar')}
                             value={keys[p.id] ?? ''}
                             onChange={(e) => setKeys({ ...keys, [p.id]: e.target.value })}
                           />
+                          {keyMismatch(p.id, keys[p.id] ?? '') && <span className="warn small">{keyMismatch(p.id, keys[p.id] ?? '')}</span>}
                         </label>
                         {p.id !== 'astrohermes' && (
                           <label>
