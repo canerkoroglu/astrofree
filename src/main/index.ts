@@ -171,11 +171,20 @@ function registerIpc(): void {
   })
   ipcMain.handle('kb:trash', (_e, name: string) => shell.trashItem(join(store.knowledgeDir(), basename(name))))
 
+  // Folders the user picked in the folder dialog during this run: the only ones a backup may be written to
+  // besides the saved one (a folder from the page is otherwise accepted only in automated tests).
+  const pickedBackupDirs = new Set<string>()
   ipcMain.handle('backup:choose', async () => {
     const r = await dialog.showOpenDialog(win!, { title: tm('Yedek klasörü seçin'), properties: ['openDirectory', 'createDirectory'] })
-    return r.canceled ? null : (r.filePaths[0] ?? null)
+    const dir = r.canceled ? null : (r.filePaths[0] ?? null)
+    if (dir) pickedBackupDirs.add(dir)
+    return dir
   })
-  ipcMain.handle('backup:run', (_e, dir?: string) => store.runBackup(dir))
+  ipcMain.handle('backup:run', async (_e, dir?: string) => {
+    const saved = (await store.getSettings()).backupDir
+    const ok = !dir || dir === saved || pickedBackupDirs.has(dir) || !!process.env.ASTROFREE_HIDDEN
+    return store.runBackup(ok ? dir : undefined)
+  })
   ipcMain.handle('app:reveal', (_e, path: string) => shell.showItemInFolder(path))
 
   ipcMain.handle('export:png', async (_e, rect: Electron.Rectangle, name: string) => {

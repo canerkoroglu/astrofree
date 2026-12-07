@@ -1607,6 +1607,8 @@ Die fragende Person kennt sich mit Astrologie aus. Verwende Fachbegriffe ohne Er
     "Harita verisi eklenmiyor · eklemek için tıklayın": "Horoskopdaten werden nicht angehängt · zum Anhängen klicken",
     "Bilgi bankası kayıtları ekleniyor · kapatmak için tıklayın": "Einträge der Wissensbasis werden angehängt · zum Ausschalten klicken",
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "Wissensbasis wird nicht angehängt · zum Anhängen klicken",
-    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "Die Wissensbasis wird nur zusammen mit den Horoskopdaten gesendet"
+    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "Die Wissensbasis wird nur zusammen mit den Horoskopdaten gesendet",
+    "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "Die Adresse hat sich geändert: Der gespeicherte Schlüssel wird nicht an eine neue Adresse gesendet. Schlüssel erneut eingeben und testen oder zuerst die Einstellungen speichern.",
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Unsichere Adresse: {url}. Für Server im Internet eine Adresse mit https:// verwenden; http ist nur für diesen Computer oder das lokale Netz zulässig."
   }
 }

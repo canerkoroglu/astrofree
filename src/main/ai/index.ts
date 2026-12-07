@@ -118,11 +118,17 @@ export async function serverModels(baseUrl: string, key: string | null, headers?
 
 /** Validate an API key (typed, or the stored one) for the settings screen. */
 export async function apiKeyTest(provider: ProviderId, key: string | null, baseUrl?: string, headers?: string): Promise<{ models?: string[]; error?: string }> {
-  const k = key?.trim() || (await getSecret(provider))
+  const typed = key?.trim() || ''
+  const k = typed || (await getSecret(provider))
   if (!k) return { error: tm('Önce API anahtarını girin.') }
   try {
     const settings = await getSettings()
-    const cfg = { ...settings.ai.providers[provider], ...(baseUrl !== undefined ? { baseUrl } : {}), ...(headers !== undefined ? { headers } : {}) }
+    const saved = settings.ai.providers[provider]
+    // The stored key is only ever sent to the saved address: a new address needs the key typed again.
+    if (!typed && ((baseUrl !== undefined && (baseUrl || '') !== (saved.baseUrl || '')) || (headers !== undefined && (headers || '') !== (saved.headers || '')))) {
+      return { error: tm('Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.') }
+    }
+    const cfg = { ...saved, ...(baseUrl !== undefined ? { baseUrl } : {}), ...(headers !== undefined ? { headers } : {}) }
     return { models: await testApiKey(provider, cfg, k) }
   } catch (e) {
     return { error: String((e as Error).message) }

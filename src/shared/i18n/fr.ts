@@ -1607,6 +1607,8 @@ La personne connaît l'astrologie. Utilise les termes techniques sans les expliq
     "Harita verisi eklenmiyor · eklemek için tıklayın": "Les données du thème ne sont pas jointes · cliquez pour les joindre",
     "Bilgi bankası kayıtları ekleniyor · kapatmak için tıklayın": "Les fiches de la base de connaissances sont jointes · cliquez pour désactiver",
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "La base de connaissances n’est pas jointe · cliquez pour la joindre",
-    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "La base de connaissances n’est envoyée qu’avec les données du thème"
+    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "La base de connaissances n’est envoyée qu’avec les données du thème",
+    "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "L’adresse a changé : la clé enregistrée n’est pas envoyée à une nouvelle adresse. Saisissez la clé à nouveau et testez, ou enregistrez d’abord les réglages.",
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Adresse non sécurisée : {url}. Utilisez une adresse en https:// pour les serveurs sur internet ; http n’est accepté que pour cet ordinateur ou le réseau local."
   }
 }

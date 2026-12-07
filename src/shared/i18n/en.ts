@@ -1607,6 +1607,8 @@ The person asking knows astrology. Use technical terms without explaining them a
     "Harita verisi eklenmiyor · eklemek için tıklayın": "Chart data is not attached · click to attach",
     "Bilgi bankası kayıtları ekleniyor · kapatmak için tıklayın": "Knowledge base entries are attached · click to turn off",
     "Bilgi bankası eklenmiyor · eklemek için tıklayın": "Knowledge base is not attached · click to attach",
-    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "The knowledge base is only sent together with the chart data"
+    "Bilgi bankası yalnızca harita verisiyle birlikte gönderilir": "The knowledge base is only sent together with the chart data",
+    "Adres değişti: kayıtlı anahtar yeni adrese gönderilmez. Anahtarı yeniden girip test edin ya da önce ayarları kaydedin.": "The address changed: the saved key is not sent to a new address. Type the key again and test, or save the settings first.",
+    "Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.": "Insecure address: {url}. Use an address starting with https:// for servers on the internet; http is accepted only for this computer or the local network."
   }
 }

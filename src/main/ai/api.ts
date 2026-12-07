@@ -125,6 +125,10 @@ function withTimeout(signal: AbortSignal, cfg: ProviderConfig, fallbackSec: numb
 
 /** fetch() with readable errors for unreachable servers, proxies and timeouts. */
 async function request(url: string, init: RequestInit & { signal: AbortSignal }, outer: AbortSignal): Promise<Response> {
+  // An API key never travels unencrypted over the internet: plain http only for this computer or the local network.
+  if (/^http:\/\//i.test(url) && !isLocalUrl(url)) {
+    throw new Error(tm('Güvensiz adres: {url}. İnternetteki sunucular için https:// ile başlayan bir adres kullanın; http yalnızca bu bilgisayar ya da yerel ağ için kabul edilir.', { url }))
+  }
   try {
     return await fetch(url, init)
   } catch (e) {
