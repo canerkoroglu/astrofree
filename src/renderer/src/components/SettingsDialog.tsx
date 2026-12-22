@@ -1,6 +1,7 @@
 import Select from './Select'
 import ModalClose from './ModalClose'
 import ReportDialog from './ReportDialog'
+import WhatsNewDialog from './WhatsNewDialog'
 import { getLocale, LOCALES } from '@shared/i18n'
 import { allZones, fmtDate, fmtLocal, fmtOffset, isValidZone, jdToLocal, nowJd, offsetAt, systemZone } from '../lib/time'
 
@@ -46,6 +47,7 @@ const CREDITS = [
 function About() {
   const [version, setVersion] = useState('')
   const [report, setReport] = useState(false)
+  const [news, setNews] = useState(false)
   useEffect(() => {
     void window.astro.info().then((i) => setVersion(i.version))
   }, [])
@@ -76,6 +78,12 @@ function About() {
         <dt>{t('İletişim')}</dt>
         <dd>
           <a href="mailto:astrofree@cklabs.tr">astrofree@cklabs.tr</a>
+        </dd>
+        <dt>{t('Sürüm notları')}</dt>
+        <dd>
+          <button className="link" onClick={() => setNews(true)}>
+            {t('Yenilikler')}
+          </button>
         </dd>
         <dt>{t('Sorun mu var?')}</dt>
         <dd>
@@ -117,6 +125,7 @@ function About() {
         ))}
       </p>
       {report && <ReportDialog onClose={() => setReport(false)} />}
+      {news && <WhatsNewDialog onClose={() => setNews(false)} />}
     </div>
   )
 }

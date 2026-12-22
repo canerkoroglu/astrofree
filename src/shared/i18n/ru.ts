@@ -176,8 +176,6 @@ export const ru: Locale = {
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "Задачи (issues) на GitHub публичны и могут попасть в поисковики. Проверьте текст перед отправкой и не указывайте личные данные.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "Ваши данные рождения, карты и чаты не включаются; имена пользователей, пути к папкам, адреса почты и похожие на ключи строки скрываются. Ничего не отправляется автоматически: «Открыть на GitHub» открывает страницу новой задачи в браузере, она отправляется только после вашего подтверждения. Если не хотите публичную задачу, скопируйте текст и отправьте на astrofree@cklabs.tr.",
     "Yenilikler": "Что нового",
-    "AstroFree {v} ile gelen yenilikler": "Что нового в AstroFree {v}",
-    "Harika, devam": "Отлично, дальше",
     "(kayıtlı hata yok)": "(ошибок не записано)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "Ваши данные рождения, карты и чаты не включаются. Ничего не отправляется автоматически: «Открыть на GitHub» открывает страницу новой задачи в браузере, она отправляется только после вашего подтверждения. Без аккаунта GitHub скопируйте текст и отправьте на astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Прилагаемые сведения (можно изменить)",
@@ -1648,6 +1646,15 @@ export const ru: Locale = {
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Похоже, этот ключ от другого поставщика; убедитесь, что вставили его в нужное поле.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Это не похоже на ключ {name}; убедитесь, что вставили его в нужное поле.",
     "Kaldırmaktan vazgeç": "Не удалять",
-    "Kaydedince silinecek": "Будет удалён при сохранении"
+    "Kaydedince silinecek": "Будет удалён при сохранении",
+    "Önemli uyarı": "Важное предупреждение",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Пожалуйста, прочитайте перед использованием AstroFree:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "Тексты, толкования и чаты с ИИ в этом приложении могут не соответствовать действительности и содержать ошибки.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "Толкования предназначены для развлечения; это не достоверное знание, не пророчество и не профессиональная консультация.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Прежде чем принимать личные решения о здоровье, правовых вопросах, деньгах, отношениях или о чём-либо ещё, обязательно проконсультируйтесь со специалистом.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "Я внимательно прочитал(а) это предупреждение. Я принимаю, что толкования предназначены для развлечения, могут не соответствовать действительности и что перед личными решениями мне следует обратиться к специалисту.",
+    "Bir daha gösterme": "Больше не показывать",
+    "Kabul ediyorum, devam et": "Принимаю, продолжить",
+    "Sürüm notları": "Примечания к выпуску"
   }
 }

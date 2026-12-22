@@ -9,7 +9,7 @@ import '@fontsource/ibm-plex-mono/500.css'
 import '@fontsource/noto-sans-symbols/400.css'
 import '@fontsource/noto-sans-symbols-2/400.css'
 import './styles.css'
-import App from './App'
+import DisclaimerGate from './components/DisclaimerGate'
 import ErrorBoundary from './components/ErrorBoundary'
 import { installTooltips } from './lib/tooltip'
 
@@ -18,7 +18,7 @@ installTooltips()
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <App />
+      <DisclaimerGate />
     </ErrorBoundary>
   </StrictMode>
 )

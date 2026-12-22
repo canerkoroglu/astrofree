@@ -4067,6 +4067,40 @@ button.head-edit {
   margin: 0;
 }
 
+/* ---- the warning at every start: nothing of the app is behind it ---- */
+.disclaimer-back {
+  background: var(--paper);
+}
+.modal.disclaimer {
+  width: min(600px, calc(100vw - 32px));
+}
+.disclaimer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s4);
+}
+.disclaimer-head h2,
+.disclaimer p {
+  margin: 0;
+}
+.disclaimer ul {
+  display: grid;
+  gap: var(--s3);
+  margin: var(--s3) 0 0;
+  padding-left: 20px;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.disclaimer .terms-ack {
+  margin-top: 0;
+}
+.modal.disclaimer .actions .terms-check {
+  flex: none;
+  align-self: center;
+  margin: 0;
+}
+
 /* ---- AI provider settings: local server form and advanced options ---- */
 .local-server {
   display: flex;

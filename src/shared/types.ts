@@ -205,6 +205,9 @@ export interface AppSettings {
   /** Version of the licence/disclaimer notice the user acknowledged, and when. */
   termsAccepted?: string
   termsAcceptedAt?: string
+  /** The warning at every start: when it was last accepted, and the version ticked "don't show again". */
+  disclaimerAcceptedAt?: string
+  disclaimerHidden?: string
   /** User colours for aspect lines and glyphs (hex); missing keys use the theme default. */
   aspectColors: Partial<Record<AspectKey, string>>
   showNatalAspectsInBiwheel: boolean
@@ -217,8 +220,6 @@ export interface AppSettings {
   showVedic?: boolean
   /** Interface mode: amateur shows the everyday tabs only, professional everything. */
   mode: AiLevel
-  /** Last version whose “what's new” notes the user has seen. */
-  seenVersion?: string
   /** Language code from src/shared/i18n (tr, en, …). */
   uiLanguage: string
   /** 'system' follows the computer's time zone; 'manual' uses defaultZone as set. */

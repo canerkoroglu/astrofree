@@ -176,8 +176,6 @@ Quem pergunta conhece astrologia. Use os termos técnicos sem explicá-los e sus
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "Issues do GitHub são públicas e podem aparecer em buscadores. Revise o texto antes de enviar e não inclua informações pessoais.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "Seus dados de nascimento, mapas e chats não são incluídos; nomes de usuário, caminhos de pastas, e-mails e textos parecidos com chaves são mascarados. Nada é enviado automaticamente: “Abrir no GitHub” abre uma página de nova issue no navegador e só é enviada quando você confirma. Se não quiser uma issue pública, copie o texto e envie por e-mail para astrofree@cklabs.tr.",
     "Yenilikler": "Novidades",
-    "AstroFree {v} ile gelen yenilikler": "Novidades do AstroFree {v}",
-    "Harika, devam": "Ótimo, continuar",
     "(kayıtlı hata yok)": "(nenhum erro registrado)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "Seus dados de nascimento, mapas e chats não são incluídos. Nada é enviado automaticamente: “Abrir no GitHub” abre uma página de nova issue no navegador e só é enviada quando você confirma. Sem conta no GitHub, copie o texto e envie por e-mail para astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Informações a incluir (você pode editar)",
@@ -1648,6 +1646,15 @@ Quem pergunta conhece astrologia. Use os termos técnicos sem explicá-los e sus
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Esta chave parece ser de outro provedor; confira se a colou no campo certo.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Isto não parece uma chave do {name}; confira se a colou no campo certo.",
     "Kaldırmaktan vazgeç": "Não remover",
-    "Kaydedince silinecek": "Será removida ao salvar"
+    "Kaydedince silinecek": "Será removida ao salvar",
+    "Önemli uyarı": "Aviso importante",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Leia isto antes de usar o AstroFree:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "Os textos, as interpretações e as conversas com IA deste aplicativo podem não refletir a realidade e conter erros.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "As interpretações têm fins de entretenimento; não são conhecimento certo, profecia nem aconselhamento profissional.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Antes de tomar qualquer decisão pessoal sobre saúde, questões jurídicas, dinheiro, relacionamentos ou outro assunto, consulte sempre um especialista qualificado.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "Li este aviso com atenção. Aceito que as interpretações têm fins de entretenimento, que podem não refletir a realidade e que devo consultar um especialista antes de tomar decisões pessoais.",
+    "Bir daha gösterme": "Não mostrar novamente",
+    "Kabul ediyorum, devam et": "Aceito, continuar",
+    "Sürüm notları": "Notas da versão"
   }
 }

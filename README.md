@@ -255,6 +255,7 @@ ayrıca kurulması gerekir.
 yanıt uzunluğu, zaman aşımı ve veri sınırı diğer API sağlayıcıları için de ayarlanabilir.
 
 Yapay zekâ yorumları eğlence ve kişisel keşif amaçlıdır; tıbbi, hukuki veya finansal tavsiye yerine geçmez.
+Uygulama bunu her açılışta hatırlatır ve onay ister; “Bir daha gösterme” işaretlenirse yeniden sormaz.
 
 ## Klavye kısayolları
 

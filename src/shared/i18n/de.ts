@@ -176,8 +176,6 @@ Die fragende Person kennt sich mit Astrologie aus. Verwende Fachbegriffe ohne Er
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "GitHub-Issues sind öffentlich und können in Suchmaschinen erscheinen. Prüfen Sie den Text vor dem Senden und geben Sie keine persönlichen Daten an.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "Ihre Geburtsdaten, Horoskope und Chats werden nicht beigefügt; Benutzernamen, Ordnerpfade, E-Mail-Adressen und schlüsselähnliche Texte werden maskiert. Nichts wird automatisch gesendet: „Auf GitHub öffnen“ öffnet eine neue Issue-Seite im Browser, gesendet wird erst nach Ihrer Bestätigung. Wenn Sie kein öffentliches Issue möchten, kopieren Sie den Text und senden Sie ihn per E-Mail an astrofree@cklabs.tr.",
     "Yenilikler": "Neuigkeiten",
-    "AstroFree {v} ile gelen yenilikler": "Neu in AstroFree {v}",
-    "Harika, devam": "Super, weiter",
     "(kayıtlı hata yok)": "(keine Fehler aufgezeichnet)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "Ihre Geburtsdaten, Horoskope und Chats werden nicht beigefügt. Nichts wird automatisch gesendet: „Auf GitHub öffnen“ öffnet eine neue Issue-Seite im Browser, gesendet wird erst nach Ihrer Bestätigung. Ohne GitHub-Konto kopieren Sie den Text und senden ihn per E-Mail an astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Beizufügende Informationen (bearbeitbar)",
@@ -1648,6 +1646,15 @@ Die fragende Person kennt sich mit Astrologie aus. Verwende Fachbegriffe ohne Er
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Dieser Schlüssel scheint zu einem anderen Anbieter zu gehören; prüfen Sie, ob er im richtigen Feld steht.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Das sieht nicht wie ein {name}-Schlüssel aus; prüfen Sie, ob er im richtigen Feld steht.",
     "Kaldırmaktan vazgeç": "Doch behalten",
-    "Kaydedince silinecek": "Wird beim Speichern entfernt"
+    "Kaydedince silinecek": "Wird beim Speichern entfernt",
+    "Önemli uyarı": "Wichtiger Hinweis",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Bitte lesen Sie dies, bevor Sie AstroFree verwenden:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "Die Texte, Deutungen und KI-Chats in dieser App entsprechen möglicherweise nicht der Wirklichkeit und können Fehler enthalten.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "Die Deutungen dienen der Unterhaltung; sie sind kein gesichertes Wissen, keine Prophezeiung und keine fachliche Beratung.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Wenden Sie sich vor jeder persönlichen Entscheidung zu Gesundheit, Recht, Geld, Beziehungen oder anderen Themen unbedingt an eine Fachperson.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "Ich habe diesen Hinweis aufmerksam gelesen. Ich akzeptiere, dass die Deutungen der Unterhaltung dienen, möglicherweise nicht der Wirklichkeit entsprechen und dass ich vor persönlichen Entscheidungen eine Fachperson zurate ziehen muss.",
+    "Bir daha gösterme": "Nicht mehr anzeigen",
+    "Kabul ediyorum, devam et": "Ich akzeptiere, weiter",
+    "Sürüm notları": "Versionshinweise"
   }
 }

@@ -176,8 +176,6 @@ La personne connaît l'astrologie. Utilise les termes techniques sans les expliq
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "Les tickets GitHub sont publics et peuvent apparaître dans les moteurs de recherche. Relisez le texte avant l’envoi et n’y mettez pas d’informations personnelles.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "Vos données de naissance, thèmes et discussions ne sont pas inclus ; les noms d’utilisateur, chemins de dossiers, adresses e-mail et textes ressemblant à des clés sont masqués. Rien n’est envoyé automatiquement : « Ouvrir sur GitHub » ouvre une page de nouveau ticket dans le navigateur, envoyée seulement après votre confirmation. Si vous ne voulez pas de ticket public, copiez le texte et envoyez-le à astrofree@cklabs.tr.",
     "Yenilikler": "Nouveautés",
-    "AstroFree {v} ile gelen yenilikler": "Nouveautés d’AstroFree {v}",
-    "Harika, devam": "Super, continuer",
     "(kayıtlı hata yok)": "(aucune erreur enregistrée)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "Vos données de naissance, thèmes et discussions ne sont pas inclus. Rien n’est envoyé automatiquement : « Ouvrir sur GitHub » ouvre une page de nouveau ticket dans le navigateur, envoyée seulement après votre confirmation. Sans compte GitHub, copiez le texte et envoyez-le à astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Informations à inclure (modifiables)",
@@ -1648,6 +1646,15 @@ La personne connaît l'astrologie. Utilise les termes techniques sans les expliq
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Cette clé semble appartenir à un autre fournisseur ; vérifiez que vous l’avez collée dans le bon champ.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Cela ne ressemble pas à une clé {name} ; vérifiez que vous l’avez collée dans le bon champ.",
     "Kaldırmaktan vazgeç": "Ne pas supprimer",
-    "Kaydedince silinecek": "Sera supprimée à l’enregistrement"
+    "Kaydedince silinecek": "Sera supprimée à l’enregistrement",
+    "Önemli uyarı": "Avertissement important",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Veuillez lire ceci avant d’utiliser AstroFree :",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "Les textes, les interprétations et les conversations avec l’IA de cette application peuvent ne pas refléter la réalité et contenir des erreurs.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "Les interprétations sont destinées au divertissement ; elles ne sont ni un savoir certain, ni une prophétie, ni un conseil professionnel.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Avant toute décision personnelle concernant la santé, le droit, l’argent, les relations ou tout autre sujet, consultez toujours un spécialiste qualifié.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "J’ai lu attentivement cet avertissement. J’accepte que les interprétations soient destinées au divertissement, qu’elles puissent ne pas refléter la réalité et que je doive consulter un spécialiste avant toute décision personnelle.",
+    "Bir daha gösterme": "Ne plus afficher",
+    "Kabul ediyorum, devam et": "J’accepte, continuer",
+    "Sürüm notları": "Notes de version"
   }
 }

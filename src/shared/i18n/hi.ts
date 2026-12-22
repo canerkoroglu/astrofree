@@ -176,8 +176,6 @@ export const hi: Locale = {
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "GitHub इश्यू सार्वजनिक होते हैं और सर्च इंजन में दिख सकते हैं। भेजने से पहले पाठ जाँच लें और निजी जानकारी न लिखें।",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "आपका जन्म डेटा, कुंडलियाँ और चैट शामिल नहीं होते; उपयोगकर्ता नाम, फ़ोल्डर पथ, ईमेल पते और कुंजी जैसे पाठ छिपा दिए जाते हैं। कुछ भी अपने आप नहीं भेजा जाता: “GitHub पर खोलें” ब्राउज़र में नया इश्यू पेज खोलता है, आपकी पुष्टि के बाद ही भेजा जाता है। सार्वजनिक इश्यू न चाहें तो पाठ कॉपी करके astrofree@cklabs.tr पर ईमेल करें।",
     "Yenilikler": "नया क्या है",
-    "AstroFree {v} ile gelen yenilikler": "AstroFree {v} में नया क्या है",
-    "Harika, devam": "बढ़िया, आगे बढ़ें",
     "(kayıtlı hata yok)": "(कोई त्रुटि दर्ज नहीं)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "आपका जन्म डेटा, कुंडलियाँ और चैट शामिल नहीं होते। कुछ भी अपने आप नहीं भेजा जाता: “GitHub पर खोलें” ब्राउज़र में नया इश्यू पेज खोलता है, आपकी पुष्टि के बाद ही भेजा जाता है। GitHub खाता न हो तो पाठ कॉपी करके astrofree@cklabs.tr पर ईमेल करें।",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "शामिल की जाने वाली जानकारी (संपादित कर सकते हैं)",
@@ -1648,6 +1646,15 @@ export const hi: Locale = {
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "यह कुंजी किसी दूसरे प्रदाता की लगती है; जाँचें कि आपने इसे सही जगह चिपकाया है।",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "यह {name} कुंजी जैसी नहीं लगती; जाँचें कि आपने इसे सही जगह चिपकाया है।",
     "Kaldırmaktan vazgeç": "न हटाएँ",
-    "Kaydedince silinecek": "सहेजने पर हटा दी जाएगी"
+    "Kaydedince silinecek": "सहेजने पर हटा दी जाएगी",
+    "Önemli uyarı": "महत्वपूर्ण सूचना",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "AstroFree का उपयोग करने से पहले कृपया इसे पढ़ें:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "हो सकता है कि इस ऐप के लेख, फलादेश और AI चैट वास्तविकता को न दर्शाएँ; इनमें त्रुटियाँ भी हो सकती हैं।",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "फलादेश मनोरंजन के लिए हैं; ये निश्चित ज्ञान, भविष्यवाणी या पेशेवर सलाह नहीं हैं।",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "स्वास्थ्य, कानून, धन, संबंध या किसी भी अन्य विषय पर व्यक्तिगत निर्णय लेने से पहले हमेशा किसी योग्य विशेषज्ञ से सलाह लें।",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "मैंने यह सूचना ध्यान से पढ़ी है। मैं स्वीकार करता/करती हूँ कि फलादेश मनोरंजन के लिए हैं, हो सकता है कि वे वास्तविकता को न दर्शाएँ, और व्यक्तिगत निर्णय से पहले मुझे विशेषज्ञ से सलाह लेनी चाहिए।",
+    "Bir daha gösterme": "फिर न दिखाएँ",
+    "Kabul ediyorum, devam et": "स्वीकार है, आगे बढ़ें",
+    "Sürüm notları": "रिलीज़ नोट्स"
   }
 }

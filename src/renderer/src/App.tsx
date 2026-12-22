@@ -25,9 +25,7 @@ import TodayView from './components/TodayView'
 import { customGroups, GROUP_PRESETS, groupLabel } from './lib/groups'
 import ShareCard from './components/ShareCard'
 import ReportDialog from './components/ReportDialog'
-import WhatsNewDialog from './components/WhatsNewDialog'
 import ErrorBoundary from './components/ErrorBoundary'
-import { whatsNewSince, type WhatsNew } from '@shared/whatsnew'
 import ChatPanel from './components/ChatPanel'
 import Interpretations from './components/Interpretations'
 import NatalInfo, { type StarConj } from './components/NatalInfo'
@@ -47,7 +45,7 @@ import { harmonicLayer } from './lib/midpoints'
 import { moonText, skyContext } from './lib/sky'
 import { detectTiming, timingText } from './lib/timing'
 import { fmtLocal, fmtOffset, jdToLocal, localNoons, localToJd, nowJd, offsetAt, stepJd, systemZone, tzLabel, type StepUnit } from './lib/time'
-import { pickLocale } from '@shared/i18n'
+import { withSystemLanguage } from './lib/firstRun'
 import { parseKnowledge, type KbFile } from '@shared/knowledge'
 import Knowledge from './components/Knowledge'
 import Logo from './components/Logo'
@@ -57,15 +55,6 @@ import { dropRuns } from './lib/chatRun'
 import { useThrottled } from './lib/useThrottled'
 
 const NOW_ID = 'now'
-
-/** One-time flags kept in localStorage (safe when storage is unavailable). */
-function localStorageFlag(key: string): boolean {
-  try {
-    return localStorage.getItem(`astrofree:${key}`) === '1'
-  } catch {
-    return false
-  }
-}
 
 const THEME_NEXT = { system: 'light', light: 'dark', dark: 'system' } as const
 const THEME_ICON = { system: 'auto', light: 'sun', dark: 'moon' } as const
@@ -122,7 +111,7 @@ const TIMING_ASPECTS = (['conjunction', 'opposition', 'square', 'trine', 'sextil
 const RAIL_ABBR: Record<OuterKind, string> = { transit: 'T', progressed: 'P', solarArc: 'SA', solarReturn: 'GD', lunarReturn: 'AD', synastry: 'S' }
 // i18n-ignore-end
 
-export default function App() {
+export default function App({ updateReady: readyAtStart = null }: { updateReady?: string | null }) {
   const [settings, setSettings] = useState<AppSettings | null>(null)
   const [charts, setCharts] = useState<ChartRecord[]>([])
   const [working, setWorking] = useState<ChartRecord | null>(null)
@@ -265,8 +254,6 @@ export default function App() {
     }
   }
   const [showReport, setShowReport] = useState(false)
-  const [appVersion, setAppVersion] = useState('')
-  const [whatsNew, setWhatsNew] = useState<{ version: string; notes: WhatsNew[] } | null>(null)
   // The sky panel can be opened full size as a lightbox over the window.
   const [skyFull, setSkyFull] = useState(false)
   // Sidebar sections the user folded away (remembered per device).
@@ -309,7 +296,7 @@ export default function App() {
   const [tagFilter, setTagFilter] = useState('')
   const [update, setUpdate] = useState<{ version: string; url: string } | null>(null)
   const [obOpen, setObOpen] = useState(false)
-  const [updateReady, setUpdateReady] = useState<string | null>(null)
+  const [updateReady, setUpdateReady] = useState<string | null>(readyAtStart)
   useEffect(() => window.astro.onUpdateReady(setUpdateReady), [])
   const [harmonic, setHarmonic] = useState(1)
   const [showKeys, setShowKeys] = useState(false)
@@ -322,13 +309,7 @@ export default function App() {
   // ---- boot ----------------------------------------------------------------
   useEffect(() => {
     void (async () => {
-      let s = await window.astro.settings.get()
-      const list0 = await window.astro.charts.list()
-      // First run: speak the system language.
-      if (!s.onboarded && list0.length === 0 && !localStorageFlag('lang-picked')) {
-        const loc = pickLocale(navigator.languages)
-        s = { ...s, uiLanguage: loc.code }
-      }
+      let s = withSystemLanguage(await window.astro.settings.get(), (await window.astro.charts.list()).length)
       // Follow the computer's time zone (travel, DST rules) unless set by hand.
       if (s.timezoneMode === 'system') {
         const zone = systemZone()
@@ -344,15 +325,7 @@ export default function App() {
       setInterps(await window.astro.interp.list())
       setKbFiles(await window.astro.kb.list())
       setWorking(nowChart(s))
-      const firstRun = !s.onboarded && list.length === 0
-      setObOpen(firstRun)
-      const { version } = await window.astro.info()
-      if (!firstRun && s.seenVersion !== version) {
-        const notes = whatsNewSince(s.seenVersion, version)
-        if (notes.length) setWhatsNew({ version, notes })
-        else void window.astro.settings.set({ ...s, seenVersion: version })
-      }
-      setAppVersion(version)
+      setObOpen(!s.onboarded && list.length === 0)
       window.setTimeout(() => void window.astro.checkUpdate().then(setUpdate), 4000)
     })()
   }, [])
@@ -1897,23 +1870,13 @@ export default function App() {
           onAddPerson={() => setEditor(blankChart(settings))}
           onDone={() => {
             setObOpen(false)
-            saveSettings({ ...settings, onboarded: true, seenVersion: appVersion || settings.seenVersion })
+            saveSettings({ ...settings, onboarded: true })
           }}
         />
       )}
       {!obOpen && !termsAccepted(settings) && <TermsDialog settings={settings} onAccept={saveSettings} />}
       {showKeys && <Shortcuts onClose={() => setShowKeys(false)} />}
       {showReport && <ReportDialog onClose={() => setShowReport(false)} />}
-      {whatsNew && !obOpen && (
-        <WhatsNewDialog
-          version={whatsNew.version}
-          notes={whatsNew.notes}
-          onClose={() => {
-            setWhatsNew(null)
-            saveSettings({ ...settings, seenVersion: whatsNew.version })
-          }}
-        />
-      )}
       {showSettings && (
         <SettingsDialog
           settings={settings}

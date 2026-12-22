@@ -176,8 +176,6 @@ The person asking knows astrology. Use technical terms without explaining them a
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "GitHub issues are public and may appear in search engines. Review the text before sending and do not include personal information.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "Your birth data, charts and chats are not included; user names, folder paths, email addresses and key-like text are masked. Nothing is sent automatically: “Open on GitHub” opens a new issue page in your browser and it is sent only when you confirm. If you do not want a public issue, copy the text and email it to astrofree@cklabs.tr.",
     "Yenilikler": "What’s new",
-    "AstroFree {v} ile gelen yenilikler": "What’s new in AstroFree {v}",
-    "Harika, devam": "Great, continue",
     "(kayıtlı hata yok)": "(no errors recorded)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "Your birth data, charts and chats are not included. Nothing is sent automatically: “Open on GitHub” opens a new issue page in your browser and it is sent only when you confirm. Without a GitHub account, copy the text and email it to astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Information to include (you can edit it)",
@@ -1648,6 +1646,15 @@ The person asking knows astrology. Use technical terms without explaining them a
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "This key looks like it belongs to another provider; make sure you pasted it into the right field.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "This doesn't look like a {name} key; make sure you pasted it into the right field.",
     "Kaldırmaktan vazgeç": "Keep it",
-    "Kaydedince silinecek": "Will be removed when you save"
+    "Kaydedince silinecek": "Will be removed when you save",
+    "Önemli uyarı": "Important notice",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Please read this before using AstroFree:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "The texts, interpretations and AI chats in this app may not reflect reality and can contain mistakes.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "The interpretations are for entertainment; they are not certain knowledge, prophecy or professional advice.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Before making any personal decision about health, legal matters, money, relationships or anything else, always consult a qualified expert.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "I have read this notice carefully. I accept that the interpretations are for entertainment, that they may not reflect reality, and that I should consult an expert before making personal decisions.",
+    "Bir daha gösterme": "Don’t show again",
+    "Kabul ediyorum, devam et": "I accept, continue",
+    "Sürüm notları": "Release notes"
   }
 }

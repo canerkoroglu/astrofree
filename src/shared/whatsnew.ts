@@ -1,4 +1,4 @@
-// "Yenilikler": shown once after an update. Newest version first; keep the
+// "Yenilikler": opened from Settings → About. Newest version first; keep the
 // list short (what a user would notice), one entry per interface language.
 export interface WhatsNew {
   version: string
@@ -7,6 +7,43 @@ export interface WhatsNew {
 
 // i18n-ignore-start (each entry carries its own translations)
 export const WHATS_NEW: WhatsNew[] = [
+  {
+    version: '0.8.1',
+    items: {
+      tr: [
+        'Açılışta önemli bir uyarı var: yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve eğlence amaçlıdır; kişisel kararlardan önce bir uzmana danışın. “Bir daha gösterme” işaretlenene kadar her açılışta onay ister.',
+        'Sürüm notları güncellemeden sonra kendiliğinden açılmıyor; Ayarlar → Hakkında bölümünden okunabilir.'
+      ],
+      en: [
+        'An important notice at start: the texts, interpretations and AI chats may not reflect reality and are for entertainment; consult an expert before personal decisions. It asks for your acceptance at every start until you tick “Don’t show again”.',
+        'Release notes no longer open on their own after an update; read them in Settings → About.'
+      ],
+      es: [
+        'Un aviso importante al iniciar: los textos, las interpretaciones y los chats con IA pueden no reflejar la realidad y tienen fines de entretenimiento; consulte a un experto antes de tomar decisiones personales. Pide su aceptación en cada inicio hasta que marque «No volver a mostrar».',
+        'Las notas de la versión ya no se abren solas tras una actualización; léalas en Ajustes → Acerca de.'
+      ],
+      pt: [
+        'Um aviso importante ao iniciar: os textos, as interpretações e as conversas com IA podem não refletir a realidade e têm fins de entretenimento; consulte um especialista antes de tomar decisões pessoais. Pede sua aceitação a cada início até você marcar “Não mostrar novamente”.',
+        'As notas da versão não abrem mais sozinhas após uma atualização; leia-as em Configurações → Sobre.'
+      ],
+      de: [
+        'Ein wichtiger Hinweis beim Start: Texte, Deutungen und KI-Chats entsprechen möglicherweise nicht der Wirklichkeit und dienen der Unterhaltung; ziehen Sie vor persönlichen Entscheidungen eine Fachperson zurate. Er verlangt bei jedem Start Ihre Zustimmung, bis Sie „Nicht mehr anzeigen“ ankreuzen.',
+        'Die Versionshinweise öffnen sich nach einem Update nicht mehr von selbst; Sie finden sie unter Einstellungen → Über.'
+      ],
+      fr: [
+        'Un avertissement important au démarrage : les textes, les interprétations et les conversations avec l’IA peuvent ne pas refléter la réalité et sont destinés au divertissement ; consultez un spécialiste avant toute décision personnelle. Il demande votre accord à chaque démarrage tant que « Ne plus afficher » n’est pas coché.',
+        'Les notes de version ne s’ouvrent plus d’elles-mêmes après une mise à jour ; lisez-les dans Réglages → À propos.'
+      ],
+      ru: [
+        'Важное предупреждение при запуске: тексты, толкования и чаты с ИИ могут не соответствовать действительности и предназначены для развлечения; перед личными решениями обратитесь к специалисту. Согласие запрашивается при каждом запуске, пока не отмечено «Больше не показывать».',
+        'Примечания к выпуску больше не открываются сами после обновления; их можно прочитать в разделе Настройки → О программе.'
+      ],
+      hi: [
+        'शुरू होने पर एक महत्वपूर्ण सूचना: हो सकता है कि लेख, फलादेश और AI चैट वास्तविकता को न दर्शाएँ; ये मनोरंजन के लिए हैं। व्यक्तिगत निर्णय से पहले विशेषज्ञ से सलाह लें। जब तक “फिर न दिखाएँ” न चुना जाए, हर बार खोलने पर स्वीकृति माँगी जाती है।',
+        'अपडेट के बाद रिलीज़ नोट्स अब अपने आप नहीं खुलते; इन्हें सेटिंग्स → परिचय में पढ़ें।'
+      ]
+    }
+  },
   {
     version: '0.8.0',
     items: {
@@ -577,15 +614,3 @@ export const WHATS_NEW: WhatsNew[] = [
   }
 ]
 // i18n-ignore-end
-
-const cmp = (a: string, b: string) => {
-  const x = a.split('.').map(Number)
-  const y = b.split('.').map(Number)
-  for (let i = 0; i < 3; i++) if ((x[i] ?? 0) !== (y[i] ?? 0)) return (x[i] ?? 0) - (y[i] ?? 0)
-  return 0
-}
-
-/** Notes for versions newer than `seen` up to `current`, newest first. */
-export function whatsNewSince(seen: string | undefined, current: string): WhatsNew[] {
-  return WHATS_NEW.filter((w) => cmp(w.version, current) <= 0 && (!seen || cmp(w.version, seen) > 0))
-}

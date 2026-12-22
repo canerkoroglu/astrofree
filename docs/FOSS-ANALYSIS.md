@@ -1,6 +1,6 @@
 # FOSS lisans raporu
 
-AstroFree **0.8.0** · 22 Aralık 2026 · AstroFree'nin lisansı: **AGPL-3.0-or-later**
+AstroFree **0.8.1** · 22 Aralık 2026 · AstroFree'nin lisansı: **AGPL-3.0-or-later**
 
 Bu rapor, uygulamayla dağıtılan her parçanın lisansını ve kullanılan hizmetlerin koşullarını; dağıtım, kurulum ve kullanım
 açısından değerlendirir. Lisans dosyaları ve resmî sayfalar okunarak hazırlandı. Hukuki görüş değildir.

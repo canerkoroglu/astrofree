@@ -1,5 +1,6 @@
 import Select from './Select'
 import { LOCALES } from '@shared/i18n'
+import { markLangPicked } from '../lib/firstRun'
 import { t } from '../lib/i18n'
 import { useEffect, useState } from 'react'
 import { PROVIDERS } from '@shared/defaults'
@@ -53,13 +54,8 @@ export default function Onboarding({
                 <Select
                   value={settings.uiLanguage}
                   onChange={(e) => {
-                    const lang = e.target.value
-                    try {
-                      localStorage.setItem('astrofree:lang-picked', '1')
-                    } catch {
-                      /* storage unavailable */
-                    }
-                    onSettings({ ...settings, uiLanguage: lang })
+                    markLangPicked()
+                    onSettings({ ...settings, uiLanguage: e.target.value })
                   }}
                 >
                   {LOCALES.map((l) => (

@@ -176,8 +176,6 @@ Quien pregunta sabe astrología. Usa los términos técnicos sin explicarlos y r
     "GitHub kayıtları herkese açıktır ve arama motorlarında görünebilir. Göndermeden önce metni gözden geçirin; kişisel bilgi yazmayın.": "Las incidencias de GitHub son públicas y pueden aparecer en buscadores. Revise el texto antes de enviarlo y no incluya información personal.",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez; kullanıcı adı, klasör yolları, e-posta adresleri ve anahtara benzeyen metinler maskelenir. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. Herkese açık kayıt istemiyorsanız metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderin.": "No se incluyen sus datos de nacimiento, cartas ni chats; se ocultan nombres de usuario, rutas de carpetas, direcciones de correo y textos parecidos a claves. Nada se envía automáticamente: “Abrir en GitHub” abre una página de incidencia nueva en el navegador y solo se envía cuando usted lo confirma. Si no quiere una incidencia pública, copie el texto y envíelo por correo a astrofree@cklabs.tr.",
     "Yenilikler": "Novedades",
-    "AstroFree {v} ile gelen yenilikler": "Novedades de AstroFree {v}",
-    "Harika, devam": "Genial, continuar",
     "(kayıtlı hata yok)": "(no hay errores registrados)",
     "Doğum verileriniz, haritalarınız ve sohbetleriniz eklenmez. Hiçbir şey kendiliğinden gönderilmez: “GitHub’da aç” tarayıcıda yeni bir kayıt sayfası açar, siz onaylayınca gönderilir. GitHub hesabınız yoksa metni kopyalayıp astrofree@cklabs.tr adresine e-postayla gönderebilirsiniz.": "No se incluyen sus datos de nacimiento, cartas ni chats. Nada se envía automáticamente: “Abrir en GitHub” abre una página de incidencia nueva en el navegador y solo se envía cuando usted lo confirma. Si no tiene cuenta de GitHub, copie el texto y envíelo por correo a astrofree@cklabs.tr.",
     "Eklenecek bilgiler (düzenleyebilirsiniz)": "Información que se incluirá (puede editarla)",
@@ -1648,6 +1646,15 @@ Quien pregunta sabe astrología. Usa los términos técnicos sin explicarlos y r
     "Bu anahtar başka bir sağlayıcıya ait görünüyor; doğru alana yapıştırdığınızdan emin olun.": "Esta clave parece de otro proveedor; compruebe que la pegó en el campo correcto.",
     "Bu, bir {name} anahtarına benzemiyor; doğru alana yapıştırdığınızdan emin olun.": "Esto no parece una clave de {name}; compruebe que la pegó en el campo correcto.",
     "Kaldırmaktan vazgeç": "No quitar",
-    "Kaydedince silinecek": "Se quitará al guardar"
+    "Kaydedince silinecek": "Se quitará al guardar",
+    "Önemli uyarı": "Aviso importante",
+    "AstroFree’yi kullanmadan önce lütfen okuyun:": "Lea esto antes de usar AstroFree:",
+    "Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.": "Los textos, las interpretaciones y los chats con IA de esta aplicación pueden no reflejar la realidad y contener errores.",
+    "Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.": "Las interpretaciones tienen fines de entretenimiento; no son conocimiento seguro, profecía ni consejo profesional.",
+    "Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.": "Antes de tomar cualquier decisión personal sobre salud, asuntos legales, dinero, relaciones u otro tema, consulte siempre a un experto cualificado.",
+    "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.": "He leído este aviso con atención. Acepto que las interpretaciones tienen fines de entretenimiento, que pueden no reflejar la realidad y que debo consultar a un experto antes de tomar decisiones personales.",
+    "Bir daha gösterme": "No volver a mostrar",
+    "Kabul ediyorum, devam et": "Acepto, continuar",
+    "Sürüm notları": "Notas de la versión"
   }
 }
