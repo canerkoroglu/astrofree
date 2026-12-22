@@ -11,7 +11,8 @@ Electron's and Chromium's are in `LICENSE.electron.txt` and `LICENSES.chromium.h
 | [GeoNames](https://www.geonames.org/) | Offline cities and districts (filtered and reduced) | CC BY 4.0 |
 | [Open-Meteo Geocoding API](https://open-meteo.com/) | Online place search when a place is not in the offline list | CC BY 4.0 (data) |
 | [Natural Earth](https://www.naturalearthdata.com/) | World map, country and province borders | Public domain |
-| [tz-lookup](https://github.com/darkskyapp/tz-lookup-oss) | Time zone from coordinates | CC0-1.0 |
+| [tz-lookup](https://github.com/darkskyapp/tz-lookup-oss) | Time zone from coordinates (code) | CC0-1.0 |
+| Time zone boundaries © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, via [timezone-boundary-builder](https://github.com/evansiroky/timezone-boundary-builder) | The table inside [tz-lookup](https://www.npmjs.com/package/tz-lookup), unmodified | [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) |
 | Public Sans, IBM Plex Mono, Noto Sans Symbols 1/2 (via Fontsource) | Interface and astrological glyph fonts | SIL OFL 1.1 |
 | React, marked, electron-updater and their dependencies | Interface, Markdown, updates | MIT / ISC / BSD-style |
 | DOMPurify | Sanitising AI answers | Apache-2.0 (chosen of Apache-2.0 / MPL-2.0) |

@@ -26,6 +26,11 @@ const entries = dirs
   })
   .sort((a, b) => a.name.localeCompare(b.name))
 
+// GPL-3.0 asks for the whole licence with each copy; a package may carry only its short notice.
+const isGpl = (e) => /(^|[^AL])GPL-3\.0/.test(e.license) && !e.text.includes('TERMS AND CONDITIONS')
+const gplText = readFileSync(join(root, 'licenses/GPL-3.0.txt'), 'utf8').trim()
+for (const e of entries) if (isGpl(e)) e.text += `\n\n${gplText}`
+
 const missing = entries.filter((e) => !e.text)
 const out = [
   'AstroFree — third-party licences',
@@ -36,6 +41,10 @@ const out = [
   'Data credits: city data © GeoNames (CC BY 4.0, modified); online place search by Open-Meteo',
   '(https://open-meteo.com, CC BY 4.0); map data: Natural Earth (public domain);',
   'Swiss Ephemeris © Astrodienst AG (AGPL-3.0).',
+  'Contains information from timezone-boundary-builder, © OpenStreetMap contributors, which is made available here',
+  'under the Open Database License (ODbL) 1.0: https://opendatacommons.org/licenses/odbl/1-0/',
+  'It is the time zone table inside tz-lookup, used unmodified: https://www.npmjs.com/package/tz-lookup',
+  '(source data: https://github.com/evansiroky/timezone-boundary-builder). Only the code of tz-lookup is CC0.',
   '',
   ...entries.flatMap((e) => ['='.repeat(78), `${e.name} ${e.version} — ${e.license}`, e.url, '-'.repeat(78), e.text || `(no licence file in the package; licence: ${e.license})`, '']),
 ].join('\n')

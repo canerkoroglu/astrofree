@@ -7,7 +7,7 @@ import { allZones, fmtDate, fmtLocal, fmtOffset, isValidZone, jdToLocal, nowJd, 
 const SAMPLE = { y: 2026, m: 1, d: 17 }
 import { t } from '../lib/i18n'
 import AiSetupGuide from './AiSetupGuide'
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 import Logo from './Logo'
 import { AdvancedApiSettings, ApiKeyTest, LocalServerSettings } from './AiProviderSettings'
 import { aiLanguageOf, DEFAULT_ASPECTS, PROVIDERS } from '@shared/defaults'
@@ -32,6 +32,15 @@ export type SettingsFocus = 'zone' | 'about' | `ai:${ProviderId}`
 
 const WEBSITE = 'https://astrofree.cklabs.tr'
 const REPO = 'https://github.com/canerkoroglu/astrofree'
+/** Data credits their licences ask for (names are the same in every language). */
+const CREDITS = [
+  ['Swiss Ephemeris © Astrodienst AG', 'https://www.astro.com/swisseph/'],
+  ['GeoNames (CC BY 4.0)', 'https://www.geonames.org/'],
+  ['Open-Meteo (CC BY 4.0)', 'https://open-meteo.com/'],
+  ['Natural Earth', 'https://www.naturalearthdata.com/'],
+  ['© OpenStreetMap contributors', 'https://www.openstreetmap.org/copyright'],
+  ['ODbL 1.0', 'https://opendatacommons.org/licenses/odbl/1-0/']
+]
 
 /** Name, version, owner, links and licence (the AGPL "Appropriate Legal Notices"). */
 function About() {
@@ -97,7 +106,16 @@ function About() {
       <p className="muted small">
         {t('Astrolojik hesaplar, yorumlar ve yapay zekâ çıktıları kişisel keşif amaçlıdır; tıbbi, hukuki, finansal ya da başka bir profesyonel tavsiye değildir. Web sitesindeki kullanım koşulları resmi sürümler için geçerlidir.')}
       </p>
-      <p className="muted small">Swiss Ephemeris © Astrodienst AG · GeoNames (CC BY 4.0) · Open-Meteo (CC BY 4.0) · Natural Earth</p>
+      <p className="muted small">
+        {CREDITS.map(([label, url], i) => (
+          <Fragment key={url}>
+            {i > 0 && ' · '}
+            <a href={url} target="_blank" rel="noreferrer">
+              {label}
+            </a>
+          </Fragment>
+        ))}
+      </p>
       {report && <ReportDialog onClose={() => setReport(false)} />}
     </div>
   )

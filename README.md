@@ -394,4 +394,5 @@ gerektirir. Kapalı kaynak bir türev mümkün değildir.
 [THIRD_PARTY_LICENSES.txt](THIRD_PARTY_LICENSES.txt), lisans uyumluluğu
 analizi [docs/FOSS-ANALYSIS.md](docs/FOSS-ANALYSIS.md) dosyasındadır.
 
-Şehir verisi © GeoNames (CC BY 4.0) · Çevrimiçi yer arama: Open-Meteo (CC BY 4.0) · Harita verisi: Natural Earth (kamu malı).
+Şehir verisi © GeoNames (CC BY 4.0) · Çevrimiçi yer arama: Open-Meteo (CC BY 4.0) · Harita verisi: Natural Earth (kamu malı) ·
+Saat dilimi sınırları © OpenStreetMap katkıcıları ([ODbL](https://opendatacommons.org/licenses/odbl/1-0/)).
