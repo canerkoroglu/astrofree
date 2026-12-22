@@ -9,6 +9,7 @@ import ElectionalSearch from './components/ElectionalSearch'
 import GoodDays from './components/GoodDays'
 import MoonCalendar from './components/MoonCalendar'
 import NightSky from './components/NightSky'
+import SolarSystem from './components/SolarSystem'
 import ImportDialog from './components/ImportDialog'
 import PeopleManager from './components/PeopleManager'
 import Rectify from './components/Rectify'
@@ -25,6 +26,7 @@ import { customGroups, GROUP_PRESETS, groupLabel } from './lib/groups'
 import ShareCard from './components/ShareCard'
 import ReportDialog from './components/ReportDialog'
 import WhatsNewDialog from './components/WhatsNewDialog'
+import ErrorBoundary from './components/ErrorBoundary'
 import { whatsNewSince, type WhatsNew } from '@shared/whatsnew'
 import ChatPanel from './components/ChatPanel'
 import Interpretations from './components/Interpretations'
@@ -44,7 +46,7 @@ import { findPatterns } from './lib/patterns'
 import { harmonicLayer } from './lib/midpoints'
 import { moonText, skyContext } from './lib/sky'
 import { detectTiming, timingText } from './lib/timing'
-import { fmtLocal, fmtOffset, jdToLocal, localToJd, nowJd, offsetAt, stepJd, systemZone, tzLabel, type StepUnit } from './lib/time'
+import { fmtLocal, fmtOffset, jdToLocal, localNoons, localToJd, nowJd, offsetAt, stepJd, systemZone, tzLabel, type StepUnit } from './lib/time'
 import { pickLocale } from '@shared/i18n'
 import { parseKnowledge, type KbFile } from '@shared/knowledge'
 import Knowledge from './components/Knowledge'
@@ -299,6 +301,7 @@ export default function App() {
   const [printing, setPrinting] = useState(false)
   const [showBirthday, setShowBirthday] = useState(false)
   const [showNight, setShowNight] = useState(false)
+  const [showSolar, setShowSolar] = useState(false)
   const [showPeople, setShowPeople] = useState(false)
   const [showRectify, setShowRectify] = useState(false)
   const [importing, setImporting] = useState<Extract<ImportResult, { kind: 'preview' }> | 'blank' | null>(null)
@@ -545,7 +548,7 @@ export default function App() {
       // Slow transits only for ranges the chart's "coming days" do not cover already.
       const longRange = ask.start + ask.days > today + TIMING_DAYS
       const [facts, slow] = await Promise.all([
-        window.astro.tools.timing(ask.start, ask.days, sid),
+        window.astro.tools.timing(localNoons(ask.start, ask.days, eventTz, eventPlace.lon), sid),
         own.length && longRange && (!ask.topic || ask.topic === 'health')
           ? window.astro.tools.transits({ start: ask.start, end: ask.start + ask.days, bodies: [5, 6, 7, 8, 9], natal: own, aspects: TIMING_ASPECTS, sidMode: sid })
           : Promise.resolve([] as TransitHit[])
@@ -998,6 +1001,12 @@ export default function App() {
               <Icon name="telescope" size={18} />
             </span>
             <span className="rail-lbl">{t('Bu gece')}</span>
+          </button>
+          <button className="rail-btn tile t-solar" onClick={() => setShowSolar(true)} title={t('Gezegenlerin üç boyutlu görünümü: yörüngeler, burçlar ve retro döngüleri')}>
+            <span className="rail-badge plain" aria-hidden>
+              <Icon name="ringed" size={18} />
+            </span>
+            <span className="rail-lbl">{t('Güneş Sistemi')}</span>
           </button>
         </div>
         <div className="rail-group rail-layers" role="group" aria-label={t('Katmanlar')}>
@@ -1621,125 +1630,127 @@ export default function App() {
           </button>
         </div>
 
-        {calcError && <div className="error pad">{t('Hesaplama hatası')}: {calcError}</div>}
-        {view === 'info' && computed && (
-          <NatalInfo
-            natal={computed.natal}
-            rec={working}
-            settings={settings}
-            natalJd={natalJd}
-            eventJd={eventJd}
-            patterns={patterns}
-            stars={starConj}
-            partner={(() => {
-              const l = computed.outers.find((o) => o.kind === 'synastry')
-              return l ? { name: partner?.name || l.label, layer: l } : null
-            })()}
-          />
-        )}
-        {view === 'today' && (
-          <TodayView natal={computed?.natal ?? null} rec={working} settings={settings} tz={eventTz} isNow={working.id === NOW_ID} onAsk={ask} onJump={(jd) => {
-            jumpTo(jd)
-            setView('chart')
-          }} />
-        )}
-        {view === 'journal' && computed && working.id !== NOW_ID && (
-          <Journal natal={computed.natal} rec={working} settings={settings} onSave={saveJournal} onAsk={ask} onRectify={() => setShowRectify(true)} />
-        )}
-        {view === 'days' && eventPlace && <GoodDays natal={goodDaysNatal} tz={eventTz} lon={eventPlace.lon} settings={settings} onAsk={ask} />}
-        {view === 'moon' && eventPlace && <MoonCalendar tz={eventTz} lat={eventPlace.lat} lon={eventPlace.lon} settings={settings} onAsk={ask} />}
-        {view === 'reading' && computed && <BasicReading natal={computed.natal} rec={working} settings={settings} onAsk={ask} synastry={computed.outers.find((o) => o.kind === 'synastry') ?? null} partner={partner} onBirthday={working.id !== NOW_ID ? () => setShowBirthday(true) : undefined} />}
-        {view === 'calendar' && computed && (
-          <TransitCalendar
-            natal={computed.natal}
-            settings={settings}
-            startJd={eventJd}
-            tz={working.tz}
-            lon={working.place.lon}
-            onJump={jumpTo}
-            onHits={setCalHits}
-          />
-        )}
-        {view === 'ephem' && computed && (
-          <GraphicEphemeris natal={computed.natal} startJd={eventJd} tz={working.tz} lon={working.place.lon} settings={settings} onJump={jumpTo} />
-        )}
-        {view === 'election' && (
-          <ElectionalSearch startJd={eventJd} place={settings.defaultPlace} tz={eventTz} settings={settings} onJump={jumpTo} onAsk={ask} />
-        )}
-        {view === 'acg' && computed && (
-          <Astrocartography
-            natal={computed.natal}
-            rec={working}
-            onAsk={ask}
-            onRelocate={(place) => {
-              const tz: TzSpec = place.zone ? { kind: 'zone', zone: place.zone } : { kind: 'lmt' }
-              openChart(
-                {
-                  ...working,
-                  id: `reloc-${working.id}-${place.lat.toFixed(2)}-${place.lon.toFixed(2)}`,
-                  name: `${working.name} — ${place.name.split(',')[0]} (${t('taşınmış')})`,
-                  local: jdToLocal(natalJd, tz, place.lon),
-                  tz,
-                  place: { name: place.name, lat: place.lat, lon: place.lon, cc: place.cc, country: place.country, zone: place.zone },
-                  notes: t('{name} haritasının {place} konumuna taşınmış hâli (aynı doğum anı).', { name: working.name, place: place.name }),
-                  createdAt: 0,
-                  updatedAt: 0
-                },
-                'natal'
-              )
-            }}
-          />
-        )}
-        {view === 'notes' && (
-          <Interpretations
-            items={chartInterps}
-            onUpdate={async (id, patch) => setInterps(await window.astro.interp.update(id, patch))}
-            onRemove={async (id) => setInterps(await window.astro.interp.remove(id))}
-          />
-        )}
-        {view === 'kb' && <Knowledge files={kbFiles} entries={kbEntries} matches={kbMatches} starNames={starPos.map((st) => st.name)} onReload={reloadKb} onAsk={ask} />}
-        {view === 'chart' && computed && (
-          <ChartWheel natal={shown!.natal} outers={shown!.outers} settings={settings} aspectLayer={aspectLayer} onWheel={onWheel} onAsk={ask} timeKnown={!working.timeUnknown} hiddenAspects={hiddenAspects} />
-        )}
-
-        {view === 'chart' && <div className="bottom">
-          <div className="tabs">
-            {(
-              [
-                ['positions', 'Konumlar'],
-                ['aspects', 'Açı listesi'],
-                ['grid', 'Açı tablosu'],
-                ['houses', 'Evler']
-              ] as [BottomTab, string][]
-            ).filter(([k]) => !amateur || AMATEUR_TABS.includes(k)).map(([k, l]) => (
-              <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
-                {t(l)}
-              </button>
-            ))}
-            {outers.length > 0 && !amateur && (
-              <Select value={aspectLayer} onChange={(e) => setAspectLayer(Number(e.target.value))} title={t('Çarkta ve tabloda gösterilen açılar')}>
-                <option value={-1}>{t('Açılar: Natal ↔ Natal')}</option>
-                {computed?.outers.map((o, i) => (
-                  <option key={i} value={i}>
-                    {t('Açılar')}: {t(o.label)} → Natal
-                  </option>
-                ))}
-              </Select>
-            )}
-            <span className="grow" />
-            <span className="muted small">
-              {HOUSE_SYSTEMS.find((h) => h[0] === settings.houseSystem)?.[1]} · {settings.zodiac === 'tropical' ? 'Tropikal' : 'Sidereal'}
-            </span>
-          </div>
-          {computed && (
-            <div className="table-wrap">
-              {tab === 'positions' && <PositionsTable natal={shown!.natal} outers={shown!.outers} />}
-              {tab === 'aspects' && <AspectList natal={computed.natal} outer={aspectLayer >= 0 ? computed.outers[aspectLayer] ?? null : null} settings={settings} hidden={hiddenAspects} onHidden={setHiddenAspects} />}
-              {tab === 'grid' && <AspectGrid natal={computed.natal} outer={aspectLayer >= 0 ? computed.outers[aspectLayer] ?? null : null} settings={settings} />}
-              {tab === 'houses' && <HousesTable natal={computed.natal} />}
-            </div>
+        <ErrorBoundary resetKey={`${view}|${working.id}`}>
+          {calcError && <div className="error pad">{t('Hesaplama hatası')}: {calcError}</div>}
+          {view === 'info' && computed && (
+            <NatalInfo
+              natal={computed.natal}
+              rec={working}
+              settings={settings}
+              natalJd={natalJd}
+              eventJd={eventJd}
+              patterns={patterns}
+              stars={starConj}
+              partner={(() => {
+                const l = computed.outers.find((o) => o.kind === 'synastry')
+                return l ? { name: partner?.name || l.label, layer: l } : null
+              })()}
+            />
           )}
-        </div>}
+          {view === 'today' && (
+            <TodayView natal={computed?.natal ?? null} rec={working} settings={settings} tz={eventTz} isNow={working.id === NOW_ID} onAsk={ask} onJump={(jd) => {
+              jumpTo(jd)
+              setView('chart')
+            }} />
+          )}
+          {view === 'journal' && computed && working.id !== NOW_ID && (
+            <Journal natal={computed.natal} rec={working} settings={settings} onSave={saveJournal} onAsk={ask} onRectify={() => setShowRectify(true)} />
+          )}
+          {view === 'days' && eventPlace && <GoodDays natal={goodDaysNatal} tz={eventTz} lon={eventPlace.lon} settings={settings} onAsk={ask} />}
+          {view === 'moon' && eventPlace && <MoonCalendar tz={eventTz} lat={eventPlace.lat} lon={eventPlace.lon} settings={settings} onAsk={ask} />}
+          {view === 'reading' && computed && <BasicReading natal={computed.natal} rec={working} settings={settings} onAsk={ask} synastry={computed.outers.find((o) => o.kind === 'synastry') ?? null} partner={partner} onBirthday={working.id !== NOW_ID ? () => setShowBirthday(true) : undefined} />}
+          {view === 'calendar' && computed && (
+            <TransitCalendar
+              natal={computed.natal}
+              settings={settings}
+              startJd={eventJd}
+              tz={working.tz}
+              lon={working.place.lon}
+              onJump={jumpTo}
+              onHits={setCalHits}
+            />
+          )}
+          {view === 'ephem' && computed && (
+            <GraphicEphemeris natal={computed.natal} startJd={eventJd} tz={working.tz} lon={working.place.lon} settings={settings} onJump={jumpTo} />
+          )}
+          {view === 'election' && (
+            <ElectionalSearch startJd={eventJd} place={settings.defaultPlace} tz={eventTz} settings={settings} onJump={jumpTo} onAsk={ask} />
+          )}
+          {view === 'acg' && computed && (
+            <Astrocartography
+              natal={computed.natal}
+              rec={working}
+              onAsk={ask}
+              onRelocate={(place) => {
+                const tz: TzSpec = place.zone ? { kind: 'zone', zone: place.zone } : { kind: 'lmt' }
+                openChart(
+                  {
+                    ...working,
+                    id: `reloc-${working.id}-${place.lat.toFixed(2)}-${place.lon.toFixed(2)}`,
+                    name: `${working.name} — ${place.name.split(',')[0]} (${t('taşınmış')})`,
+                    local: jdToLocal(natalJd, tz, place.lon),
+                    tz,
+                    place: { name: place.name, lat: place.lat, lon: place.lon, cc: place.cc, country: place.country, zone: place.zone },
+                    notes: t('{name} haritasının {place} konumuna taşınmış hâli (aynı doğum anı).', { name: working.name, place: place.name }),
+                    createdAt: 0,
+                    updatedAt: 0
+                  },
+                  'natal'
+                )
+              }}
+            />
+          )}
+          {view === 'notes' && (
+            <Interpretations
+              items={chartInterps}
+              onUpdate={async (id, patch) => setInterps(await window.astro.interp.update(id, patch))}
+              onRemove={async (id) => setInterps(await window.astro.interp.remove(id))}
+            />
+          )}
+          {view === 'kb' && <Knowledge files={kbFiles} entries={kbEntries} matches={kbMatches} starNames={starPos.map((st) => st.name)} onReload={reloadKb} onAsk={ask} />}
+          {view === 'chart' && computed && (
+            <ChartWheel natal={shown!.natal} outers={shown!.outers} settings={settings} aspectLayer={aspectLayer} onWheel={onWheel} onAsk={ask} timeKnown={!working.timeUnknown} hiddenAspects={hiddenAspects} />
+          )}
+
+          {view === 'chart' && <div className="bottom">
+            <div className="tabs">
+              {(
+                [
+                  ['positions', 'Konumlar'],
+                  ['aspects', 'Açı listesi'],
+                  ['grid', 'Açı tablosu'],
+                  ['houses', 'Evler']
+                ] as [BottomTab, string][]
+              ).filter(([k]) => !amateur || AMATEUR_TABS.includes(k)).map(([k, l]) => (
+                <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
+                  {t(l)}
+                </button>
+              ))}
+              {outers.length > 0 && !amateur && (
+                <Select value={aspectLayer} onChange={(e) => setAspectLayer(Number(e.target.value))} title={t('Çarkta ve tabloda gösterilen açılar')}>
+                  <option value={-1}>{t('Açılar: Natal ↔ Natal')}</option>
+                  {computed?.outers.map((o, i) => (
+                    <option key={i} value={i}>
+                      {t('Açılar')}: {t(o.label)} → Natal
+                    </option>
+                  ))}
+                </Select>
+              )}
+              <span className="grow" />
+              <span className="muted small">
+                {HOUSE_SYSTEMS.find((h) => h[0] === settings.houseSystem)?.[1]} · {settings.zodiac === 'tropical' ? 'Tropikal' : 'Sidereal'}
+              </span>
+            </div>
+            {computed && (
+              <div className="table-wrap">
+                {tab === 'positions' && <PositionsTable natal={shown!.natal} outers={shown!.outers} />}
+                {tab === 'aspects' && <AspectList natal={computed.natal} outer={aspectLayer >= 0 ? computed.outers[aspectLayer] ?? null : null} settings={settings} hidden={hiddenAspects} onHidden={setHiddenAspects} />}
+                {tab === 'grid' && <AspectGrid natal={computed.natal} outer={aspectLayer >= 0 ? computed.outers[aspectLayer] ?? null : null} settings={settings} />}
+                {tab === 'houses' && <HousesTable natal={computed.natal} />}
+              </div>
+            )}
+          </div>}
+        </ErrorBoundary>
       </main>
 
       {skyFull && (
@@ -1775,23 +1786,25 @@ export default function App() {
         />}
       {showChat && (
         <aside className="chatside">
-          <ChatPanel
-            chatKey={working.id}
-            context={context}
-            live={live}
-            layers={working.id === NOW_ID ? ['sky', ...outers] : ['natal', ...outers]}
-            settings={settings}
-            onSettings={saveSettings}
-            onSave={saveInterpretation}
-            inject={inject}
-            knowledge={knowledgeFor}
-            timing={timingFor}
-            knowledgeCount={kbFiles.length}
-            onOpenSettings={(f) => {
-              setSettingsFocus(f)
-              setShowSettings(true)
-            }}
-          />
+          <ErrorBoundary resetKey={working.id}>
+            <ChatPanel
+              chatKey={working.id}
+              context={context}
+              live={live}
+              layers={working.id === NOW_ID ? ['sky', ...outers] : ['natal', ...outers]}
+              settings={settings}
+              onSettings={saveSettings}
+              onSave={saveInterpretation}
+              inject={inject}
+              knowledge={knowledgeFor}
+              timing={timingFor}
+              knowledgeCount={kbFiles.length}
+              onOpenSettings={(f) => {
+                setSettingsFocus(f)
+                setShowSettings(true)
+              }}
+            />
+          </ErrorBoundary>
         </aside>
       )}
       {showRectify && working.id !== NOW_ID && (
@@ -1826,6 +1839,16 @@ export default function App() {
         />
       )}
       {showNight && eventPlace && <NightSky place={eventPlace} tz={eventTz} sidMode={settings.zodiac === 'sidereal' ? settings.sidMode : null} onClose={() => setShowNight(false)} />}
+      {showSolar && eventPlace && (
+        <SolarSystem
+          startJd={skyJd}
+          chart={working.id !== NOW_ID ? { name: working.name, jd: natalJd, event: working.kind === 'event' } : null}
+          tz={eventTz}
+          lon={eventPlace.lon}
+          sidMode={settings.zodiac === 'sidereal' ? settings.sidMode : null}
+          onClose={() => setShowSolar(false)}
+        />
+      )}
       {showBirthday && computed && working.id !== NOW_ID && (
         <BirthdayReport natal={computed.natal} rec={working} settings={settings} onAsk={ask} onClose={() => setShowBirthday(false)} />
       )}

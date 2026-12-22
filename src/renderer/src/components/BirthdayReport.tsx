@@ -8,7 +8,7 @@ import type { AppSettings, ChartRecord, TimingFacts, TransitHit } from '@shared/
 import { houseOf, SIGNS, splitDeg, type Layer } from '../lib/astro'
 import { monthsLong, t } from '../lib/i18n'
 import { M } from '../lib/meanings'
-import { fmtDate, jdToLocal, julday } from '../lib/time'
+import { fmtDate, jdToLocal, julday, localNoons } from '../lib/time'
 import { bodyName, retroPeriods } from '../lib/timing'
 import { PractitionerLine } from './PrintReport'
 
@@ -77,7 +77,7 @@ export default function BirthdayReport({
         const srMoon = chart.bodies.find((b) => b.id === 1)!.lon
         const own = natal.points.filter((p) => YEAR_NATAL.includes(p.key) && (timeKnown || (p.key !== 'asc' && p.key !== 'mc'))).map((p) => ({ key: p.key, lon: p.lon }))
         const [facts, hits] = await Promise.all([
-          window.astro.tools.timing(Math.floor(jd + 0.5) - 0.5, 366, sid),
+          window.astro.tools.timing(localNoons(jd - 0.5, 366, tz, place.lon), sid),
           window.astro.tools.transits({ start: jd, end: jd + 365.25, bodies: [5, 6], natal: own, aspects: ASPECTS, sidMode: sid })
         ])
         if (!alive) return

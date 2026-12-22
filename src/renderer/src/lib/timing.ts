@@ -6,7 +6,7 @@ import type { DayFact, TimingFacts, TzSpec } from '@shared/types'
 import { LOCALES } from '@shared/i18n'
 import { POINT, POINTS, SIGNS } from './astro'
 import { t, weekdays } from './i18n'
-import { fmtDate, jdToLocal, localToJd } from './time'
+import { fmtDate, jdToLocal, localToJd, sameLocalDay } from './time'
 
 export type Topic = 'wedding' | 'diet' | 'hair' | 'purchase' | 'contract' | 'start' | 'travel' | 'move' | 'health' | 'medical'
 
@@ -298,7 +298,7 @@ export function timingText(
     out.push(t('## Aday günler (puana göre seçildi, tarih sırasıyla)'))
     if (best.length) for (const s of best) out.push(`- ${day(s.day.jd)}: ${s.notes.join('; ')}`)
     else out.push(t('- Bu aralıkta tüm ölçütlere uyan gün yok; ölçütler gevşetilerek Zaman Seçimi sekmesinde aranabilir.'))
-    const today = scored.find((s) => todayJd >= s.day.jd - 0.5 && todayJd < s.day.jd + 0.5)
+    const today = scored.find((s) => sameLocalDay(todayJd, s.day.jd, tz, lon))
     if (today)
       out.push(
         t('## Bugün ({date})', { date: day(today.day.jd) }),

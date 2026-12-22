@@ -39,7 +39,8 @@ async function searchOnline(q: string, lang: string): Promise<GeoResult[]> {
     country: r.country,
     admin: r.admin1,
     zone: r.timezone || zoneAt(r.latitude, r.longitude) || undefined,
-    population: r.population
+    population: r.population,
+    online: true
   }))
 }
 

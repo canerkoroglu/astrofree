@@ -292,15 +292,16 @@ const TIMING_RETRO = [2, 3, 4] // Mercury, Venus, Mars
  * Facts for timing questions over a longer range than the chart's "coming days":
  * per local day the Moon's sign and phase, its void-of-course-free daytime hours
  * and which of Mercury, Venus and Mars are retrograde; plus stations and eclipses.
- * `dayStart` is local midnight of the first day as a UT Julian day (one offset for
- * the whole range: close enough for daytime hours across a DST change).
+ * `noons` is local noon of each day as a UT Julian day: daytime hours are counted from
+ * it, so they stay right after a daylight-saving change (which happens at night).
  */
-export async function timingFacts(dayStart: number, days: number, sidMode: number | null): Promise<TimingFacts> {
+export async function timingFacts(noons: number[], sidMode: number | null): Promise<TimingFacts> {
   const swe = await getSwe()
   const calc = lonFn(swe, sidMode)
   const lon = lonOnlyFn(swe, sidMode)
-  const n = Math.max(1, Math.min(Math.round(days), 560))
-  const end = dayStart + n
+  const days = noons.slice(0, 560)
+  const dayStart = days[0] - 0.5
+  const end = days[days.length - 1] + 0.5
 
   const voc: { start: number; end: number }[] = []
   let t = dayStart - 3
@@ -317,10 +318,8 @@ export async function timingFacts(dayStart: number, days: number, sidMode: numbe
   }
 
   const out: DayFact[] = []
-  for (let d = 0; d < n; d++) {
-    const midnight = dayStart + d
-    const noon = midnight + 0.5
-    const free = DAY_HOURS.filter((h) => !inVoc(midnight + h / 24))
+  for (const noon of days) {
+    const free = DAY_HOURS.filter((h) => !inVoc(noon + (h - 12) / 24))
     out.push({
       jd: noon,
       moonLon: lon(noon, 1),
@@ -370,6 +369,29 @@ export async function ephemSeries(start: number, days: number, stepDays: number,
     for (const b of bodies) lon[b].push(calc(t, b))
   }
   return { jd, lon }
+}
+
+/** Sun-centred bodies of the Solar System view, then the Moon around the Earth (order used by lib/solar.ts). */
+const SOLAR_BODIES = [2, 3, 14, 4, 5, 6, 7, 8, 9] // Mercury, Venus, Earth, Mars … Pluto
+const SEFLG_HELCTR = 8
+const SEFLG_TRUEPOS = 16
+const SEFLG_XYZ = 4096
+
+/**
+ * Position and velocity (AU, AU/day; ecliptic of date) of the nine planets from the Sun and of the
+ * Moon from the Earth at `count` moments, `step` days apart: count × 10 bodies × [x, y, z, vx, vy, vz].
+ */
+export async function solarStates(start: number, step: number, count: number): Promise<number[]> {
+  const swe = await getSwe()
+  const base = SEFLG_SWIEPH | SEFLG_SPEED | SEFLG_XYZ | SEFLG_TRUEPOS
+  const out: number[] = []
+  const n = Math.max(1, Math.min(Math.round(count), 1000))
+  for (let i = 0; i < n; i++) {
+    const t = start + i * step
+    for (const b of SOLAR_BODIES) out.push(...(swe.calc_ut(t, b, base | SEFLG_HELCTR) as ArrayLike<number> as number[]))
+    out.push(...(swe.calc_ut(t, 1, base) as ArrayLike<number> as number[]))
+  }
+  return out
 }
 
 /** Exact new, first-quarter, full and last-quarter Moons from jd over `days`. */

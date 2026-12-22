@@ -115,6 +115,23 @@ export function jdToLocal(jdUT: number, tz: TzSpec, lon: number): LocalDateTime 
   return revjul(jdUT + offsetAt(tz, jdUT, lon) / 1440)
 }
 
+/**
+ * Local noon (UT Julian day) of `days` calendar days, from the day that begins at `start`.
+ * Each day gets its own offset, so days keep their borders after a daylight-saving change.
+ */
+export function localNoons(start: number, days: number, tz: TzSpec, lon: number): number[] {
+  const l = jdToLocal(start + 0.5, tz, lon)
+  const first = julday(l.y, l.m, l.d, 12)
+  return Array.from({ length: days }, (_, i) => localToJd({ ...revjul(first + i), h: 12, mi: 0, s: 0 }, tz, lon))
+}
+
+/** Whether two moments fall on the same local calendar day. */
+export function sameLocalDay(a: number, b: number, tz: TzSpec, lon: number): boolean {
+  const x = jdToLocal(a, tz, lon)
+  const y = jdToLocal(b, tz, lon)
+  return x.y === y.y && x.m === y.m && x.d === y.d
+}
+
 const pad = (n: number, w = 2) => String(Math.abs(n)).padStart(w, '0')
 
 export function fmtOffset(minutes: number): string {

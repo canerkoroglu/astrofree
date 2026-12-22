@@ -4,7 +4,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { AppSettings, TimingFacts, TzSpec } from '@shared/types'
 import { dowMonFirst, monthsLong, t, weekdays } from '../lib/i18n'
-import { fmtDate, jdToLocal, localToJd, nowJd } from '../lib/time'
+import { fmtDate, jdToLocal, localNoons, localToJd, nowJd, sameLocalDay } from '../lib/time'
 import { bodyName, criteria, pick, retroPeriods, RULES, scoreDay, TOPIC_LABEL, type Scored, type Topic } from '../lib/timing'
 
 const TOPICS: Topic[] = ['wedding', 'start', 'contract', 'purchase', 'travel', 'move', 'hair', 'diet']
@@ -71,7 +71,7 @@ export default function GoodDays({ natal, tz, lon, settings, onAsk }: Props) {
     let alive = true
     setError('')
     window.astro.tools
-      .timing(start, days, sid)
+      .timing(localNoons(start, days, tz, lon), sid)
       .then((f) => alive && setFacts({ key, f }))
       .catch((e) => alive && setError(String(e)))
     return () => {
@@ -87,7 +87,7 @@ export default function GoodDays({ natal, tz, lon, settings, onAsk }: Props) {
   const periods = ready ? retroPeriods(ready, start, start + days) : []
   const eclipses = ready ? ready.eclipses.filter((e) => e.jd >= start && e.jd < start + days) : []
   const nowJ = nowJd()
-  const todayScore = scored.find((s) => nowJ >= s.day.jd - 0.5 && nowJ < s.day.jd + 0.5)
+  const todayScore = scored.find((s) => sameLocalDay(nowJ, s.day.jd, tz, lon))
   const shown = scored.find((s) => s.day.jd === selected) ?? null
 
   const local = (jd: number) => jdToLocal(jd, tz, lon)

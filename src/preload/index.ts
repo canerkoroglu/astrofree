@@ -43,9 +43,10 @@ const api = {
     hours: (jd: number, lat: number, lon: number, tzOffset: number): Promise<PlanetaryHours | null> =>
       ipcRenderer.invoke('tools:hours', jd, lat, lon, tzOffset),
     moon: (jd: number, days: number, sid: number | null): Promise<MoonStay[]> => ipcRenderer.invoke('tools:moon', jd, days, sid),
-    timing: (dayStart: number, days: number, sid: number | null): Promise<TimingFacts> => ipcRenderer.invoke('tools:timing', dayStart, days, sid),
+    timing: (noons: number[], sid: number | null): Promise<TimingFacts> => ipcRenderer.invoke('tools:timing', noons, sid),
     phases: (jd: number, days: number): Promise<LunarPhase[]> => ipcRenderer.invoke('tools:phases', jd, days),
     night: (jd: number, lat: number, lon: number, sid: number | null): Promise<NightSky> => ipcRenderer.invoke('tools:night', jd, lat, lon, sid),
+    solar: (start: number, step: number, count: number): Promise<number[]> => ipcRenderer.invoke('tools:solar', start, step, count),
     rectify: (req: RectifyRequest): Promise<RectifyResult> => ipcRenderer.invoke('tools:rectify', req)
   },
 

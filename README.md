@@ -135,6 +135,9 @@ SmartScreen uyarısında **Ek bilgi → Yine de çalıştır** gerekir. Rehberle
   ve Son Dördün anları, tutulmalar. Geleneksel bahçe takvimlerinin kök/yaprak/çiçek/meyve günleri (Ay'ın burcunun
   elementine göre) ve büyüyen/küçülen Ay'ın ekim, budama ve saç kesimiyle ilişkilendirilmesi, bilimsel dayanağı
   olmadığı belirtilerek. Güney yarımkürede Ay simgeleri ters döner. PDF ve `.ics` olarak alınabilir.
+- **Güneş Sistemi (3D)** (kenar çubuğu): gezegenler seçilen anda, sürükleyerek döndürülen görünümde. Güneş merkezli bakış
+  yörüngeleri, Dünya merkezli bakış her gezegenin göründüğü burcu ve retro döngüsünü gösterir. Zaman oynatılabilir;
+  uzaklıklar sıkıştırılmıştır, istenirse gerçek oranında gösterilir.
 - **Bu gece gökyüzünde** (kenar çubuğundaki 🔭): bulunduğunuz yerden gün batımı, tam karanlık ve gün doğumu; çıplak
   gözle görülebilecek Ay ve gezegenlerin hangi saatler arasında, hangi yönde ve ne yükseklikte görülebileceği,
   parlaklıkları ve bulundukları burç; birbirine 4°'den yakın görünen çiftler; yaklaşan meteor yağmurları ve oradan

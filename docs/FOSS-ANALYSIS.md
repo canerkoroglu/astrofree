@@ -1,6 +1,6 @@
 # FOSS lisans raporu
 
-AstroFree **0.7.2** · 22 Aralık 2026 · AstroFree'nin lisansı: **AGPL-3.0-or-later**
+AstroFree **0.8.0** · 22 Aralık 2026 · AstroFree'nin lisansı: **AGPL-3.0-or-later**
 
 Bu rapor, uygulamayla dağıtılan her parçanın lisansını ve kullanılan hizmetlerin koşullarını; dağıtım, kurulum ve kullanım
 açısından değerlendirir. Lisans dosyaları ve resmî sayfalar okunarak hazırlandı. Hukuki görüş değildir.
@@ -135,7 +135,7 @@ sınırlamaz. Paketin yazarı bunu 1.0.0'da AGPL-3.0-or-later olarak düzeltti.
 
 | Hizmet | Ne zaman | Koşul |
 |---|---|---|
-| Open-Meteo yer arama | Çevrimdışı listede olmayan yer arandığında | Yalnız ticari olmayan kullanım. **Abonelik veya reklam** eklenirse ücretsiz kullanım hakkı biter. Günde 10.000 istekten az. Lisans sayfası, verinin gösterildiği yerin yanında bağlantı ister; şu an bağlantı yalnız Hakkında ekranında. |
+| Open-Meteo yer arama | Çevrimdışı listede olmayan yer arandığında | Yalnız ticari olmayan kullanım. **Abonelik veya reklam** eklenirse ücretsiz kullanım hakkı biter. Günde 10.000 istekten az. Lisans sayfası, verinin gösterildiği yerin yanında bağlantı ister: çevrimiçi sonuçların altında ve Hakkında ekranında var (0.8.0). |
 | GitHub API | Güncelleme denetimi | GitHub kullanım koşulları |
 | Anthropic, OpenAI, Google, DeepSeek API | Kullanıcı kendi anahtarıyla mesaj gönderdiğinde | Sağlayıcının koşulları ve ücretleri |
 

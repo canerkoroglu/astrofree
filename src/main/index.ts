@@ -142,10 +142,11 @@ function registerIpc(): void {
   ipcMain.handle('tools:election', (_e, req: ElectionRequest) => engine.electionalSearch(req))
   ipcMain.handle('tools:stars', (_e, jd: number, sid: number | null) => engine.fixedStars(jd, sid))
   ipcMain.handle('tools:hours', (_e, jd: number, lat: number, lon: number, tz: number) => engine.planetaryHours(jd, lat, lon, tz))
-  ipcMain.handle('tools:timing', (_e, start: number, days: number, sid: number | null) => engine.timingFacts(start, days, sid))
+  ipcMain.handle('tools:timing', (_e, noons: number[], sid: number | null) => engine.timingFacts(noons, sid))
   ipcMain.handle('tools:moon', (_e, jd: number, days: number, sid: number | null) => engine.moonStays(jd, days, sid))
   ipcMain.handle('tools:phases', (_e, jd: number, days: number) => engine.lunarPhases(jd, days))
   ipcMain.handle('tools:night', (_e, jd: number, lat: number, lon: number, sid: number | null) => engine.nightSky(jd, lat, lon, sid))
+  ipcMain.handle('tools:solar', (_e, start: number, step: number, count: number) => engine.solarStates(start, step, count))
   ipcMain.handle('tools:rectify', (_e, req: RectifyRequest) => engine.rectify(req))
 
   ipcMain.handle('interp:list', () => store.listInterpretations())

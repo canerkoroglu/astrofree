@@ -4897,20 +4897,18 @@ button.head-edit {
 .gd-today.no {
   border-color: var(--warn);
 }
+/* Side by side while both fit in the space the open panels leave; otherwise the notes go below. */
 .gd-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  display: flex;
+  flex-wrap: wrap;
   gap: 16px;
-  align-items: start;
-}
-@media (max-width: 900px) {
-  .gd-layout {
-    grid-template-columns: 1fr;
-  }
+  align-items: flex-start;
 }
 .gd-months {
+  flex: 999 1 210px;
+  min-width: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr));
   gap: 14px;
 }
 .gd-month h4 {
@@ -4919,7 +4917,7 @@ button.head-edit {
 }
 .gd-grid {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
 }
 .gd-dow {
@@ -4968,6 +4966,8 @@ button.gd-day {
   font-size: 9px;
 }
 .gd-side {
+  flex: 1 1 260px;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -5130,6 +5130,11 @@ button.gd-day {
 .moon-cal .gd-layout {
   margin-top: 10px;
 }
+/* One month here: it takes the whole column instead of one of several. */
+.moon-cal .gd-months {
+  flex-basis: 380px;
+  grid-template-columns: minmax(0, 1fr);
+}
 .moon-grid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -5202,16 +5207,16 @@ button.moon-day {
   height: 10px;
   border-radius: 3px;
 }
-.el-earth {
+.moon-grid button.moon-day.el-earth {
   border-left-color: #8a6a3d;
 }
-.el-water {
+.moon-grid button.moon-day.el-water {
   border-left-color: #3d7fb8;
 }
-.el-air {
+.moon-grid button.moon-day.el-air {
   border-left-color: #b68ad6;
 }
-.el-fire {
+.moon-grid button.moon-day.el-fire {
   border-left-color: #d9603b;
 }
 .moon-chip.el-earth {
@@ -8678,16 +8683,19 @@ button.add-new {
 .rail button.rail-btn.tile.t-event { --hue: #8a5cc7; }
 .rail button.rail-btn.tile.t-today { --hue: #c98316; }
 .rail button.rail-btn.tile.t-night { --hue: #3d4fa8; }
+.rail button.rail-btn.tile.t-solar { --hue: #b8662a; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .rail button.rail-btn.tile.t-person { --hue: #4cc38f; }
   :root:not([data-theme='light']) .rail button.rail-btn.tile.t-event { --hue: #ad86ea; }
   :root:not([data-theme='light']) .rail button.rail-btn.tile.t-today { --hue: #e8a73a; }
   :root:not([data-theme='light']) .rail button.rail-btn.tile.t-night { --hue: #8796f0; }
+  :root:not([data-theme='light']) .rail button.rail-btn.tile.t-solar { --hue: #ee9a5c; }
 }
 :root[data-theme='dark'] .rail button.rail-btn.tile.t-person { --hue: #4cc38f; }
 :root[data-theme='dark'] .rail button.rail-btn.tile.t-event { --hue: #ad86ea; }
 :root[data-theme='dark'] .rail button.rail-btn.tile.t-today { --hue: #e8a73a; }
 :root[data-theme='dark'] .rail button.rail-btn.tile.t-night { --hue: #8796f0; }
+:root[data-theme='dark'] .rail button.rail-btn.tile.t-solar { --hue: #ee9a5c; }
 
 /* ---- Sohbet: kısayollar çizgiden ayrık; yazma alanı tek kart ---- */
 .chat .quick {
@@ -9255,4 +9263,223 @@ button.send-btn {
   display: inline-flex;
   align-items: baseline;
   gap: 8px;
+}
+
+/* ---- Something failed to render ------------------------------------------------ */
+.crash {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 48px 24px;
+}
+.crash h2 {
+  margin: 0 0 8px;
+}
+.crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+/* ---- Güneş Sistemi (3D) --------------------------------------------------------- */
+/* one wide, low tile under the four square ones */
+.app:not(.rail-mini) .rail button.rail-btn.tile.t-solar {
+  grid-column: 1 / -1;
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: 46px;
+  gap: 10px;
+  padding: 5px 10px;
+}
+/* there is room for two lines, so a long name wraps instead of being cut */
+.app:not(.rail-mini) .rail button.rail-btn.tile.t-solar .rail-lbl {
+  overflow: visible;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.25;
+}
+.modal.solar-modal {
+  width: min(1280px, calc(100vw - 32px));
+  max-width: none;
+  height: min(860px, calc(100vh - 32px));
+  max-height: none;
+  gap: var(--s4);
+}
+.solar-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  padding-right: 48px;
+}
+.solar-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.solar-head p {
+  margin: 2px 0 0;
+}
+.solar-head .seg {
+  margin-left: auto;
+}
+.solar-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 270px;
+  gap: var(--s5);
+  flex: 1;
+  min-height: 0;
+}
+.solar-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-width: 0;
+  min-height: 0;
+}
+.solar-view {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+}
+.solar-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  background: #070b1a;
+  touch-action: none;
+}
+.solar-view canvas:active {
+  cursor: grabbing !important;
+}
+.solar-view canvas:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.solar-zoom {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 6px;
+}
+.solar-zoom button {
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 10px;
+  background: rgb(16 22 46 / 0.8);
+  color: #e6eafc;
+  font-size: 16px;
+  line-height: 1;
+}
+.solar-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s2) var(--s3);
+}
+.solar-day {
+  min-width: 78px;
+}
+.solar-cap {
+  margin: 0;
+}
+.solar-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.solar-card {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-left-width: 3px;
+  border-radius: 12px;
+}
+.solar-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 15px;
+}
+.solar-card p {
+  margin: 4px 0 0;
+}
+.solar-card dl {
+  display: grid;
+  gap: 1px;
+  margin: 10px 0 0;
+}
+.solar-card dt {
+  color: var(--muted);
+  font-size: 12px;
+}
+.solar-card dd {
+  margin: 0 0 6px;
+  font-weight: 600;
+}
+.solar-retro {
+  margin-left: auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--error) 16%, transparent);
+  color: var(--error);
+  font-size: 11px;
+}
+.solar-dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+.solar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.solar-list button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 32px;
+  padding: 4px 10px;
+  border-color: transparent;
+  border-radius: 9px;
+  background: transparent;
+  text-align: left;
+}
+.solar-list button:hover {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+.solar-list button.on {
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+  font-weight: 650;
+}
+.solar-name {
+  flex: 1;
+}
+.modal .solar-scale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 860px) {
+  .solar-grid {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: auto;
+  }
+  .solar-view {
+    min-height: 340px;
+  }
 }

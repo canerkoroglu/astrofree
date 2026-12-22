@@ -287,6 +287,8 @@ export interface ProviderStatus {
 
 export interface GeoResult extends Place {
   population?: number
+  /** From Open-Meteo, not the bundled list: its licence asks for a link next to the results. */
+  online?: boolean
 }
 
 /** Old single-conversation format (before 0.2.1); read and converted on load. */

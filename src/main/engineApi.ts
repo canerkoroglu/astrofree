@@ -2,7 +2,7 @@
 import { cityForZone, nearestCity, searchCities } from './cities'
 import { computeMany, withSwe } from './ephemeris'
 import { skyReport } from './events'
-import { electionalSearch, ephemSeries, findReturn, fixedStars, lunarPhases, moonStays, nightSky, planetaryHours, rectify, timingFacts, transitSearch } from './tools'
+import { electionalSearch, ephemSeries, findReturn, fixedStars, lunarPhases, moonStays, nightSky, planetaryHours, rectify, solarStates, timingFacts, transitSearch } from './tools'
 
 const api = {
   computeMany,
@@ -16,6 +16,7 @@ const api = {
   nightSky,
   planetaryHours,
   rectify,
+  solarStates,
   timingFacts,
   transitSearch,
   searchCities,

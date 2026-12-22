@@ -7,7 +7,7 @@ import { createPortal } from 'react-dom'
 import type { AppSettings, DayFact, LunarPhase, MoonStay, TimingFacts, TzSpec } from '@shared/types'
 import { SIGNS, splitDeg } from '../lib/astro'
 import { dowMonFirst, monthsLong, t, weekdays } from '../lib/i18n'
-import { jdToLocal, localToJd, nowJd } from '../lib/time'
+import { jdToLocal, localNoons, localToJd, nowJd } from '../lib/time'
 
 // i18n-ignore-start (labels go through t() where shown)
 const PHASE_NAME = ['Yeni Ay', 'İlk Dördün', 'Dolunay', 'Son Dördün']
@@ -55,13 +55,14 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
   const midnight = (y: number, m: number, d: number) => localToJd({ y, m, d, h: 0, mi: 0, s: 0 }, tz, lon)
   const start = midnight(ym.y, ym.m, 1)
   const next = ym.m === 12 ? { y: ym.y + 1, m: 1 } : { y: ym.y, m: ym.m + 1 }
-  const days = Math.round(midnight(next.y, next.m, 1) - start)
+  const monthLen = midnight(next.y, next.m, 1) - start
+  const days = Math.round(monthLen)
   const key = `${start.toFixed(3)}|${days}|${sid}`
 
   useEffect(() => {
     let alive = true
     setError('')
-    void Promise.all([window.astro.tools.timing(start, days, sid), window.astro.tools.moon(start - 3, days + 6, sid), window.astro.tools.phases(start - 1, days + 2)])
+    void Promise.all([window.astro.tools.timing(localNoons(start, days, tz, lon), sid), window.astro.tools.moon(start - 3, days + 6, sid), window.astro.tools.phases(start - 1, days + 2)])
       .then(([facts, stays, phases]) => alive && setData({ key, facts, stays, phases }))
       .catch((e) => alive && setError(String(e)))
     return () => {
@@ -71,7 +72,8 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
 
   const ready = data?.key === key ? data : null
   const local = (jd: number) => jdToLocal(jd, tz, lon)
-  const dayOf = (jd: number) => Math.floor(jd - start)
+  // The Moon's sign at an exact moment: at a lunation it can differ from that day's midday sign.
+  const signAt = (jd: number) => ready?.stays.find((s) => jd >= s.start && jd < s.end)?.sign ?? 0
   const longDate = (jd: number) => {
     const l = local(jd)
     return `${l.d} ${monthsLong()[l.m - 1]} ${l.y}, ${weekdays()[new Date(Date.UTC(l.y, l.m - 1, l.d)).getUTCDay()]}`
@@ -81,8 +83,8 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
   const info = useMemo(() => {
     if (!ready) return []
     return ready.facts.days.map((f, i) => {
-      const from = start + i
-      const to = from + 1
+      const from = midnight(ym.y, ym.m, i + 1)
+      const to = i + 1 < days ? midnight(ym.y, ym.m, i + 2) : start + monthLen
       const phase = ready.phases.find((p) => p.jd >= from && p.jd < to) ?? null
       const ingress = ready.stays.find((s) => s.end >= from && s.end < to) ?? null
       const voc = ready.stays
@@ -119,12 +121,12 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
     const utc = (jd: number) => new Date((jd - 2440587.5) * 86400000).toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
     const note = t('Geleneksel ölçütlere göre hesaplanmıştır; kesinlik taşımaz. AstroFree')
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AstroFree//Ay Takvimi//EN', 'CALSCALE:GREGORIAN']
-    for (const p of ready.phases.filter((p) => p.jd >= start && p.jd < start + days)) {
-      const sign = SIGNS[splitDeg(info[dayOf(p.jd)]?.f.moonLon ?? 0).sign].name
+    for (const p of ready.phases.filter((p) => p.jd >= start && p.jd < start + monthLen)) {
+      const sign = SIGNS[signAt(p.jd)].name
       lines.push('BEGIN:VEVENT', `UID:phase-${p.phase}-${ymd(local(p.jd))}@astrofree`, `DTSTAMP:${stamp}`, `DTSTART:${utc(p.jd)}`, `DTEND:${utc(p.jd + 1 / 96)}`)
       lines.push(`SUMMARY:${icsText(`${ICON_N[p.phase * 2]} ${t(PHASE_NAME[p.phase])} (${sign})`)}`, `DESCRIPTION:${icsText(note)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT')
     }
-    for (const e of ready.facts.eclipses.filter((e) => e.jd >= start && e.jd < start + days)) {
+    for (const e of ready.facts.eclipses.filter((e) => e.jd >= start && e.jd < start + monthLen)) {
       lines.push('BEGIN:VEVENT', `UID:eclipse-${ymd(local(e.jd))}@astrofree`, `DTSTAMP:${stamp}`, `DTSTART:${utc(e.jd)}`, `DTEND:${utc(e.jd + 1 / 48)}`)
       lines.push(`SUMMARY:${icsText(e.solar ? t('Güneş tutulması') : t('Ay tutulması'))}`, `DESCRIPTION:${icsText(note)}`, 'TRANSP:TRANSPARENT', 'END:VEVENT')
     }
@@ -165,7 +167,8 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
               {c.phase ? icons[c.phase.phase * 2] : icon(c.f)}
             </span>
             <span className="md-sign">
-              {SIGNS[s].glyph}
+              {/* s is the midday sign: after an early change it is already the new one. */}
+              {SIGNS[c.ingress ? c.ingress.sign : s].glyph}
               {c.ingress ? <span className="md-arrow">→{SIGNS[(c.ingress.sign + 1) % 12].glyph}</span> : null}
             </span>
             {c.voc.length > 0 && <span className="md-voc" title={t('Ay boşlukta')} />}
@@ -175,14 +178,14 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
     </div>
   )
 
-  const lunations = ready ? ready.phases.filter((p) => p.jd >= start && p.jd < start + days) : []
-  const eclipses = ready ? ready.facts.eclipses.filter((e) => e.jd >= start && e.jd < start + days) : []
+  const lunations = ready ? ready.phases.filter((p) => p.jd >= start && p.jd < start + monthLen) : []
+  const eclipses = ready ? ready.facts.eclipses.filter((e) => e.jd >= start && e.jd < start + monthLen) : []
 
   const summary = (
     <ul className="small moon-list">
       {lunations.map((p) => (
         <li key={p.jd}>
-          {icons[p.phase * 2]} <strong>{t(PHASE_NAME[p.phase])}</strong> · {longDate(p.jd)} {hm(local(p.jd))} · {SIGNS[splitDeg(info[dayOf(p.jd)]?.f.moonLon ?? 0).sign].name}
+          {icons[p.phase * 2]} <strong>{t(PHASE_NAME[p.phase])}</strong> · {longDate(p.jd)} {hm(local(p.jd))} · {SIGNS[signAt(p.jd)].name}
         </li>
       ))}
       {eclipses.map((e) => (
@@ -193,18 +196,18 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
     </ul>
   )
 
-  const detail = (c: (typeof info)[number], i: number) => {
+  const detail = (c: (typeof info)[number]) => {
     const s = signOf(c.f)
     const waxing = c.f.elong < 180
     const el = ELEMENT_DAY[SIGNS[s].element]
     return (
       <div className="gd-detail">
-        <h3>{longDate(start + i + 0.5)}</h3>
+        <h3>{longDate(c.f.jd)}</h3>
         <p>
           <span className="md-big" aria-hidden>
             {c.phase ? icons[c.phase.phase * 2] : icon(c.f)}
           </span>{' '}
-          {c.phase ? `${t(PHASE_NAME[c.phase.phase])} ${hm(local(c.phase.jd))}` : waxing ? t('Büyüyen Ay') : t('Küçülen Ay')} · {t('Ay {sign} burcunda', { sign: SIGNS[s].name })}
+          {c.phase ? `${t(PHASE_NAME[c.phase.phase])} ${hm(local(c.phase.jd))}` : waxing ? t('Büyüyen Ay') : t('Küçülen Ay')} · {t('Ay {sign} burcunda', { sign: SIGNS[c.phase ? signAt(c.phase.jd) : s].name })}
         </p>
         <ul className="small">
           {c.ingress && <li>{t('{time} itibarıyla Ay {sign} burcuna geçiyor.', { time: hm(local(c.ingress.end)), sign: SIGNS[(c.ingress.sign + 1) % 12].name })}</li>}
@@ -223,7 +226,7 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
               : t('Küçülen Ay: gelenekte budama, hasat, ot temizliği ve kök bitkiler için tercih edilir; saç kesimi için daha yavaş uzama ile ilişkilendirilir.')}
           </li>
         </ul>
-        <button onClick={() => onAsk(t('{date} günü Ay nasıl bir etki gösterebilir? Kısa ve sade anlat.', { date: longDate(start + i + 0.5) }))}>{t('Yapay zekâya sor')}</button>
+        <button onClick={() => onAsk(t('{date} günü Ay nasıl bir etki gösterebilir? Kısa ve sade anlat.', { date: longDate(c.f.jd) }))}>{t('Yapay zekâya sor')}</button>
       </div>
     )
   }
@@ -276,7 +279,7 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
             </div>
           </div>
           <div className="gd-side">
-            {shown ? detail(shown, selected!) : (
+            {shown ? detail(shown) : (
               <div className="gd-detail">
                 <h3>{t('Bu ayın Ay evreleri')}</h3>
                 {summary}

@@ -8,6 +8,67 @@ export interface WhatsNew {
 // i18n-ignore-start (each entry carries its own translations)
 export const WHATS_NEW: WhatsNew[] = [
   {
+    version: '0.8.0',
+    items: {
+      tr: [
+        'Yeni: üç boyutlu Güneş Sistemi (sol menüde). Gezegenleri seçtiğiniz anda, bugün ya da doğum anında görün; sürükleyerek döndürün, zamanı oynatın.',
+        'Güneş Sistemi’nde “Dünya merkezli” bakış, her gezegenin hangi burçta göründüğünü ve retro döngüsünü çizer.',
+        'Düzeltme: Ay Takvimi’nde bazı yeni ay ve dolunayların burcu yanlış yazılıyordu; yaz saati uygulanan yerlerde bazı günlerin sınırı kayıyordu. İkisi de düzeltildi.',
+        'Ay Takvimi’nde gün renkleri açıklamadaki renklerle aynı; Uygun Günler dar pencerede takvimi sıkıştırmıyor.',
+        'Bir bölümde hata çıkarsa uygulamanın tamamı kapanmıyor; yalnızca o bölüm yeniden açılıyor.'
+      ],
+      en: [
+        'New: the Solar System in 3D (in the left menu). See the planets at any moment, today or at birth; drag to turn, and play time.',
+        'In the Solar System, “From the Earth” draws the sign each planet is seen in and its retrograde loop.',
+        'Fix: the Moon Calendar gave the wrong sign for some new and full Moons, and some day borders were shifted in places with daylight saving time. Both are corrected.',
+        'Day colours in the Moon Calendar now match its legend, and Good Days no longer squeezes the calendar in a narrow window.',
+        'If one section runs into an error, the whole app no longer goes down; only that section is reopened.'
+      ],
+      es: [
+        'Nuevo: el Sistema Solar en 3D (en el menú de la izquierda). Vea los planetas en cualquier momento, hoy o al nacer; arrastre para girar y reproduzca el tiempo.',
+        'En el Sistema Solar, «Desde la Tierra» dibuja el signo en el que se ve cada planeta y su bucle retrógrado.',
+        'Corrección: el Calendario lunar indicaba mal el signo de algunas lunas nuevas y llenas, y algunos límites de día se desplazaban en lugares con horario de verano. Ambos están corregidos.',
+        'Los colores de los días del Calendario lunar coinciden ahora con su leyenda, y Días favorables ya no comprime el calendario en una ventana estrecha.',
+        'Si una sección falla, ya no se cae toda la aplicación; solo se vuelve a abrir esa sección.'
+      ],
+      pt: [
+        'Novo: o Sistema Solar em 3D (no menu à esquerda). Veja os planetas em qualquer momento, hoje ou no nascimento; arraste para girar e reproduza o tempo.',
+        'No Sistema Solar, “A partir da Terra” desenha o signo em que cada planeta é visto e seu laço retrógrado.',
+        'Correção: o Calendário lunar mostrava o signo errado de algumas luas novas e cheias, e alguns limites de dia se deslocavam em lugares com horário de verão. Ambos foram corrigidos.',
+        'As cores dos dias no Calendário lunar agora correspondem à legenda, e Dias favoráveis não comprime mais o calendário em uma janela estreita.',
+        'Se uma seção falhar, o aplicativo inteiro não cai mais; apenas essa seção é reaberta.'
+      ],
+      de: [
+        'Neu: das Sonnensystem in 3D (im linken Menü). Sehen Sie die Planeten zu jedem Zeitpunkt, heute oder bei der Geburt; ziehen Sie zum Drehen und spielen Sie die Zeit ab.',
+        'Im Sonnensystem zeichnet „Von der Erde aus“, in welchem Zeichen jeder Planet erscheint, und seine Rückläufigkeitsschleife.',
+        'Korrektur: Der Mondkalender nannte bei einigen Neu- und Vollmonden das falsche Zeichen, und an Orten mit Sommerzeit waren manche Tagesgrenzen verschoben. Beides ist behoben.',
+        'Die Tagesfarben im Mondkalender entsprechen jetzt der Legende, und Gute Tage staucht den Kalender in einem schmalen Fenster nicht mehr.',
+        'Tritt in einem Bereich ein Fehler auf, fällt nicht mehr die ganze App aus; nur dieser Bereich wird neu geöffnet.'
+      ],
+      fr: [
+        'Nouveau : le Système solaire en 3D (dans le menu de gauche). Voyez les planètes à tout moment, aujourd’hui ou à la naissance ; glissez pour tourner et faites défiler le temps.',
+        'Dans le Système solaire, « Depuis la Terre » dessine le signe où l’on voit chaque planète et sa boucle rétrograde.',
+        'Correction : le Calendrier lunaire donnait un signe erroné pour certaines nouvelles et pleines lunes, et certaines limites de jour étaient décalées dans les lieux qui appliquent l’heure d’été. Les deux sont corrigés.',
+        'Les couleurs des jours du Calendrier lunaire correspondent maintenant à la légende, et Jours favorables ne comprime plus le calendrier dans une fenêtre étroite.',
+        'Si une section rencontre une erreur, toute l’application ne s’arrête plus ; seule cette section est rouverte.'
+      ],
+      ru: [
+        'Новое: Солнечная система в 3D (в меню слева). Смотрите планеты в любой момент, сегодня или при рождении; перетаскивайте, чтобы повернуть, и запускайте время.',
+        'В Солнечной системе вид «От Земли» показывает, в каком знаке видна каждая планета, и её петлю ретроградности.',
+        'Исправление: Лунный календарь указывал неверный знак для некоторых новолуний и полнолуний, а в местах с летним временем границы некоторых дней смещались. Обе ошибки исправлены.',
+        'Цвета дней в Лунном календаре теперь совпадают с легендой, а Удачные дни больше не сжимают календарь в узком окне.',
+        'Если в одном разделе возникает ошибка, всё приложение больше не закрывается; заново открывается только этот раздел.'
+      ],
+      hi: [
+        'नया: 3D में सौर मंडल (बाएँ मेनू में)। ग्रहों को किसी भी क्षण, आज या जन्म के समय देखें; खींचकर घुमाएँ और समय चलाएँ।',
+        'सौर मंडल में “पृथ्वी से” दृश्य दिखाता है कि हर ग्रह किस राशि में दिखता है और उसका वक्री लूप कैसा है।',
+        'सुधार: चंद्र कैलेंडर कुछ अमावस्या और पूर्णिमा की राशि गलत बताता था, और डेलाइट सेविंग वाले स्थानों में कुछ दिनों की सीमा खिसक जाती थी। दोनों ठीक कर दिए गए हैं।',
+        'चंद्र कैलेंडर में दिनों के रंग अब उसकी व्याख्या से मेल खाते हैं, और शुभ दिन सँकरी विंडो में कैलेंडर को नहीं दबाता।',
+        'किसी एक भाग में त्रुटि आने पर पूरा ऐप बंद नहीं होता; केवल वही भाग फिर से खुलता है।'
+      ]
+    }
+  },
+  {
     version: '0.7.1',
     items: {
       tr: [
