@@ -8,6 +8,59 @@ export interface WhatsNew {
 // i18n-ignore-start (each entry carries its own translations)
 export const WHATS_NEW: WhatsNew[] = [
   {
+    version: '0.7.1',
+    items: {
+      tr: [
+        'Düzeltme: Ay’ın boşlukta olduğu süre bazı günlerde olduğundan erken başlıyor görünüyordu; Ay Takvimi ve Uygun Günler artık doğru saati gösteriyor.',
+        'Sohbet: yanıt, siz başka bir haritaya geçseniz ya da paneli kapatsanız da sorulduğu haritanın sohbetine kaydediliyor; yukarı kaydırınca sohbet yerinde kalıyor.',
+        'Sohbet daha az token harcıyor: harita verisi ve bilgi bankası kayıtları her soruda yeniden gönderilmiyor.',
+        'Uzun hesaplar (Transit Takvimi, Uygun Günler gibi) sürerken uygulama takılmıyor.'
+      ],
+      en: [
+        'Fix: on some days the void-of-course Moon appeared to begin earlier than it really does; the Moon Calendar and Good Days now show the right time.',
+        'Chat: an answer is saved in the chat of the chart it was asked in, even if you switch charts or close the panel; the chat stays where it is when you scroll up.',
+        'Chat uses fewer tokens: chart data and knowledge base entries are no longer sent again with every question.',
+        'The app stays responsive during long calculations (such as the Transit Calendar and Good Days).'
+      ],
+      es: [
+        'Corrección: algunos días la Luna vacía de curso parecía empezar antes de lo real; el Calendario lunar y Días favorables muestran ahora la hora correcta.',
+        'Chat: la respuesta se guarda en el chat de la carta en la que se hizo la pregunta, aunque cambie de carta o cierre el panel; al desplazarse hacia arriba, el chat se queda en su sitio.',
+        'El chat gasta menos tokens: los datos de la carta y las entradas de la base de conocimiento ya no se envían de nuevo con cada pregunta.',
+        'La aplicación no se bloquea durante los cálculos largos (como el Calendario de tránsitos y Días favorables).'
+      ],
+      pt: [
+        'Correção: em alguns dias a Lua fora de curso parecia começar antes da hora real; o Calendário lunar e Dias favoráveis mostram agora a hora certa.',
+        'Chat: a resposta é salva no chat do mapa em que a pergunta foi feita, mesmo que você mude de mapa ou feche o painel; ao rolar para cima, o chat fica no lugar.',
+        'O chat gasta menos tokens: os dados do mapa e as entradas da base de conhecimento não são mais enviados de novo a cada pergunta.',
+        'O aplicativo não trava durante cálculos longos (como o Calendário de trânsitos e Dias favoráveis).'
+      ],
+      de: [
+        'Korrektur: An manchen Tagen schien der leerlaufende Mond früher zu beginnen, als es tatsächlich der Fall ist; Mondkalender und Gute Tage zeigen jetzt die richtige Zeit.',
+        'Chat: Eine Antwort wird im Chat des Horoskops gespeichert, in dem gefragt wurde, auch wenn Sie das Horoskop wechseln oder den Bereich schließen; beim Hochscrollen bleibt der Chat an seiner Stelle.',
+        'Der Chat verbraucht weniger Tokens: Horoskopdaten und Einträge der Wissensbasis werden nicht mehr mit jeder Frage neu gesendet.',
+        'Die App bleibt bei langen Berechnungen (etwa Transitkalender und Gute Tage) flüssig bedienbar.'
+      ],
+      fr: [
+        'Correction : certains jours, la Lune vide de course semblait commencer plus tôt qu’en réalité ; le Calendrier lunaire et Jours favorables affichent maintenant la bonne heure.',
+        'Chat : la réponse est enregistrée dans le chat du thème où la question a été posée, même si vous changez de thème ou fermez le panneau ; le chat reste en place quand vous remontez.',
+        'Le chat consomme moins de tokens : les données du thème et les entrées de la base de connaissances ne sont plus renvoyées à chaque question.',
+        'L’application reste fluide pendant les longs calculs (comme le Calendrier des transits et Jours favorables).'
+      ],
+      ru: [
+        'Исправление: в некоторые дни Луна без курса начиналась раньше, чем на самом деле; Лунный календарь и Удачные дни теперь показывают верное время.',
+        'Чат: ответ сохраняется в чате той карты, в которой задан вопрос, даже если открыть другую карту или закрыть панель; при прокрутке вверх чат остаётся на месте.',
+        'Чат расходует меньше токенов: данные карты и записи базы знаний больше не отправляются заново с каждым вопросом.',
+        'Приложение не подвисает во время долгих расчётов (например, Календарь транзитов и Удачные дни).'
+      ],
+      hi: [
+        'सुधार: कुछ दिनों में चंद्र शून्य मार्ग असल समय से पहले शुरू होता दिखता था; चंद्र कैलेंडर और शुभ दिन अब सही समय दिखाते हैं।',
+        'चैट: उत्तर उसी कुंडली की चैट में सहेजा जाता है जिसमें प्रश्न पूछा गया था, चाहे आप दूसरी कुंडली खोलें या पैनल बंद करें; ऊपर स्क्रॉल करने पर चैट अपनी जगह रहती है।',
+        'चैट कम टोकन खर्च करती है: कुंडली का डेटा और ज्ञान आधार की प्रविष्टियाँ हर प्रश्न के साथ दोबारा नहीं भेजी जातीं।',
+        'लंबी गणनाओं (जैसे गोचर कैलेंडर और शुभ दिन) के दौरान ऐप अटकता नहीं।'
+      ]
+    }
+  },
+  {
     version: '0.7.0',
     items: {
       tr: [
