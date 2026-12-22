@@ -61,13 +61,13 @@ async function renameRetry(from: string, to: string): Promise<void> {
 }
 
 // Write to a temp file and rename so a crash never leaves half a file behind.
-// The previous version is kept as <name>.bak.
-async function writeJson(name: string, data: unknown, opts: { secret?: boolean } = {}): Promise<void> {
+// The previous version is kept as <name>.bak. `compact`: no indentation, for the large chat file.
+async function writeJson(name: string, data: unknown, opts: { secret?: boolean; compact?: boolean } = {}): Promise<void> {
   await fs.mkdir(dir(), { recursive: true })
   const target = file(name)
   const tmp = `${target}.${process.pid}.tmp`
   // Secrets: readable by this user only, and no .bak copy (a removed key must not linger in one).
-  await fs.writeFile(tmp, JSON.stringify(data, null, 2), { encoding: 'utf8', ...(opts.secret ? { mode: 0o600 } : {}) })
+  await fs.writeFile(tmp, JSON.stringify(data, null, opts.compact ? undefined : 2), { encoding: 'utf8', ...(opts.secret ? { mode: 0o600 } : {}) })
   if (opts.secret) await fs.rm(`${target}.bak`, { force: true }).catch(() => undefined)
   else await fs.copyFile(target, `${target}.bak`).catch(() => undefined)
   await renameRetry(tmp, target)
@@ -132,7 +132,7 @@ export const removeChart = (id: string) =>
     const chats = await readJson<ChatFile>('chats.json', {})
     if (chats[id]) {
       delete chats[id]
-      await writeJson('chats.json', chats)
+      await writeJson('chats.json', chats, { compact: true })
     }
     scheduleBackup()
     return all
@@ -193,7 +193,7 @@ export const removeCharts = (ids: string[]) =>
         delete chats[id]
         changed = true
       }
-    if (changed) await writeJson('chats.json', chats)
+    if (changed) await writeJson('chats.json', chats, { compact: true })
     scheduleBackup()
     return all
   })
@@ -238,7 +238,7 @@ export const importData = (data: unknown) =>
         const add = normalizeChats(v).sessions.filter((x) => !have.has(x.id) && Array.isArray(x.messages))
         if (add.length) file[key] = { sessions: [...cur.sessions, ...add], activeId: cur.activeId ?? add[0].id }
       }
-      await writeJson('chats.json', file)
+      await writeJson('chats.json', file, { compact: true })
     }
     if (backup?.knowledge?.length) {
       // Restore knowledge files that are missing; never overwrite the user's current ones.
@@ -297,7 +297,7 @@ export const saveChatSession = (key: string, session: ChatSession) =>
     const sessions = session.messages.length ? [{ ...session, title: session.title || sessionTitle(session.messages) }, ...rest] : rest
     all[key] = { sessions, activeId: session.id }
     if (!sessions.length) delete all[key]
-    await writeJson('chats.json', all)
+    await writeJson('chats.json', all, { compact: true })
     scheduleBackup()
     return normalizeChats(all[key])
   })
@@ -307,7 +307,7 @@ export const renameChatSession = (key: string, id: string, title: string) =>
     const all = await readJson<ChatFile>('chats.json', {})
     const cur = normalizeChats(all[key])
     all[key] = { ...cur, sessions: cur.sessions.map((x) => (x.id === id ? { ...x, title: title.trim().slice(0, 120) || x.title } : x)) }
-    await writeJson('chats.json', all)
+    await writeJson('chats.json', all, { compact: true })
     scheduleBackup()
     return normalizeChats(all[key])
   })
@@ -319,7 +319,7 @@ export const removeChatSession = (key: string, id: string) =>
     const sessions = cur.sessions.filter((x) => x.id !== id)
     if (sessions.length) all[key] = { sessions, activeId: cur.activeId === id ? sessions[0].id : cur.activeId }
     else delete all[key]
-    await writeJson('chats.json', all)
+    await writeJson('chats.json', all, { compact: true })
     scheduleBackup()
     return normalizeChats(all[key])
   })
@@ -328,9 +328,9 @@ export const setActiveChatSession = (key: string, id: string | null) =>
   serial(async () => {
     const all = await readJson<ChatFile>('chats.json', {})
     const cur = normalizeChats(all[key])
-    if (cur.sessions.length) {
+    if (cur.sessions.length && cur.activeId !== id) {
       all[key] = { ...cur, activeId: id }
-      await writeJson('chats.json', all)
+      await writeJson('chats.json', all, { compact: true })
     }
   })
 

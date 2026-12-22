@@ -31,10 +31,13 @@ export function buildTranscript(req: AiChatRequest, includeSystem: boolean): str
   return parts.join('\n\n')
 }
 
-/** Claude Code's system prompt for one request, written next to the other temporary files. */
+/** Claude Code's system prompt: the instructions and the chart data. */
+export const claudeSystem = (req: AiChatRequest): string => (req.context ? `${req.system}\n\n<chart_data>\n${req.context}\n</chart_data>` : req.system)
+
+/** …written next to the other temporary files for one request. */
 function systemFile(req: AiChatRequest): string {
   const f = join(workDir(), `system-${req.id.replace(/[^\w-]/g, '')}.txt`)
-  writeFileSync(f, req.context ? `${req.system}\n\n<chart_data>\n${req.context}\n</chart_data>` : req.system, 'utf8')
+  writeFileSync(f, claudeSystem(req), 'utf8')
   return f
 }
 
@@ -75,7 +78,7 @@ function claudeSpec(req: AiChatRequest, cfg: ProviderConfig): CliSpec {
     '--disable-slash-commands',
     '--no-session-persistence',
     '--setting-sources', '',
-    // Instructions plus the newest chart data, from a file: the system prompt is its own block
+    // Instructions plus the chart data (its first full copy), from a file: the system prompt is its own block
     // in Claude's prompt cache, so follow-up questions about the same chart read it from the cache.
     '--system-prompt-file', systemFile(req)
   ]

@@ -9,7 +9,8 @@ import { marked } from 'marked'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { aiLanguageOf, aiSystemPrompt, PROVIDERS } from '@shared/defaults'
 import { checkAnswer } from '@shared/answerCheck'
-import { buildConversation, lastSentContext, requestTokens } from '@shared/aiHistory'
+import { claimInject, clearError, endRun, isBusy, isRunning, startRun, updateRun, useChatRun } from '../lib/chatRun'
+import { lastSentContext, requestTokens } from '@shared/aiHistory'
 import type { AiLevel, AiMessage, AppSettings, ChatSession, ProviderId, ProviderStatus } from '@shared/types'
 
 interface Props {
@@ -104,32 +105,38 @@ const newSessionMeta = () => ({ id: crypto.randomUUID(), createdAt: Date.now(), 
 export default function ChatPanel({ chatKey, context, live = false, layers, settings, onSettings, onSave, inject, knowledge, timing, knowledgeCount = 0, onOpenSettings }: Props) {
   const [lastKb, setLastKb] = useState('')
   const [savedIdx, setSavedIdx] = useState<Set<number>>(new Set())
-  const [messages, setMessages] = useState<AiMessage[]>([])
+  const [stored, setStored] = useState<AiMessage[]>([])
   const [input, setInput] = useState('')
-  const [runId, setRunId] = useState<string | null>(null)
-  const [status, setStatus] = useState('')
-  const [started, setStarted] = useState(0)
+  const [statuses, setStatuses] = useState<ProviderStatus[]>([])
+  const [showCtx, setShowCtx] = useState(false)
+  const [guide, setGuide] = useState(false)
+  const [attach, setAttach] = useState(true)
+  const listRef = useRef<HTMLDivElement>(null)
+  const atBottom = useRef(true)
+  const loadedKey = useRef<string | null>(null)
+  // Chat sessions of this chart; the open one is `session`.
+  const [sessions, setSessions] = useState<ChatSession[]>([])
+  const [openedSession, setSession] = useState<{ id: string; createdAt: number; title: string }>(() => newSessionMeta())
+  const [renaming, setRenaming] = useState<string | null>(null)
+  // An answer being written for this chart shows its own conversation until it is stored.
+  const { run, error } = useChatRun(chatKey, (ended, chats) => {
+    if (ended.key !== chatKey) return
+    loadedKey.current = chatKey
+    setSession(ended.session)
+    setStored(ended.messages)
+    if (chats) setSessions(chats.sessions)
+  })
+  const runId = run?.id ?? null
+  const messages = run?.messages ?? stored
+  const session = run?.session ?? openedSession
+  const status = run?.status ?? ''
+  const started = run?.started ?? 0
   const [, tick] = useState(0)
   useEffect(() => {
     if (!started) return
     const id = window.setInterval(() => tick((n) => n + 1), 1000)
     return () => window.clearInterval(id)
   }, [started])
-  const [error, setError] = useState('')
-  const [statuses, setStatuses] = useState<ProviderStatus[]>([])
-  const [showCtx, setShowCtx] = useState(false)
-  const [guide, setGuide] = useState(false)
-  const [attach, setAttach] = useState(true)
-  const listRef = useRef<HTMLDivElement>(null)
-  const loadedKey = useRef<string | null>(null)
-  // Chat sessions of this chart; the open one is `session`.
-  const [sessions, setSessions] = useState<ChatSession[]>([])
-  const [session, setSession] = useState<{ id: string; createdAt: number; title: string }>(() => newSessionMeta())
-  const [renaming, setRenaming] = useState<string | null>(null)
-  const loadedMessages = useRef<AiMessage[] | null>(null)
-  const runIdRef = useRef<string | null>(null)
-  /** Dates are being computed: the request has not gone out yet. */
-  const preparing = useRef(false)
 
   const provider = settings.ai.provider
   const cfg = settings.ai.providers[provider]
@@ -141,42 +148,37 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     setStatuses([])
     void window.astro.ai.detect().then(setStatuses)
   }
-  useEffect(recheck, [settings.ai.providers])
+  // Choosing another model changes the settings but not which providers are available.
+  const modelOnly = useRef(false)
+  useEffect(() => {
+    if (modelOnly.current) modelOnly.current = false
+    else recheck()
+  }, [settings.ai.providers])
 
   // Load this chart's sessions and open the last active one.
   const openSession = (s: ChatSession | null) => {
     setSavedIdx(new Set())
-    setError('')
     setRenaming(null)
-    if (s) {
-      setSession({ id: s.id, createdAt: s.createdAt, title: s.title })
-      setMessages(s.messages)
-      loadedMessages.current = s.messages
-    } else {
-      setSession(newSessionMeta())
-      setMessages([])
-      loadedMessages.current = []
-    }
+    atBottom.current = true
+    setSession(s ? { id: s.id, createdAt: s.createdAt, title: s.title } : newSessionMeta())
+    setStored(s?.messages ?? [])
   }
   useEffect(() => {
+    let alive = true
     loadedKey.current = null
     setSessions([])
     openSession(null)
     void window.astro.chats.list(chatKey).then((c) => {
+      // Another chart was opened, or an answer ended meanwhile and brought the newer list.
+      if (!alive || loadedKey.current === chatKey) return
       setSessions(c.sessions)
       openSession(c.sessions.find((x) => x.id === c.activeId) ?? null)
       loadedKey.current = chatKey
     })
+    return () => {
+      alive = false
+    }
   }, [chatKey])
-
-  // Save the open session after each completed exchange (not on load, not mid-stream).
-  useEffect(() => {
-    if (loadedKey.current !== chatKey || runId || !messages.length || messages === loadedMessages.current) return
-    loadedMessages.current = messages
-    void window.astro.chats
-      .save(chatKey, { id: session.id, title: session.title, createdAt: session.createdAt, updatedAt: Date.now(), provider, messages })
-      .then((c) => setSessions(c.sessions))
-  }, [messages, runId, chatKey])
 
   // When to attach chart data to the next question: when it differs from what the conversation
   // already has. In live mode the clock alone changes it every minute; then it is refreshed at
@@ -198,15 +200,13 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     const system = aiSystemPrompt(settings)
     const ctx = contextToAttach()
     const next: AiMessage[] = [...messages, { role: 'user', content: input || ' ', ...(ctx ? { context: ctx } : {}) }]
-    const sent = requestTokens(system, next)
-    // Everything before the new question was in the previous request too: likely served from the cache.
-    const repeat = messages.length ? requestTokens(system, messages) : 0
-    return { tokens: sent, repeat: Math.min(repeat, sent), withChart: !!ctx, shortened: buildConversation(next).shortened }
+    return { ...requestTokens(system, next), withChart: !!ctx }
   }, [messages, input, attach, context, live, settings.ai.systemPrompt, settings.ai.level, settings.ai.language, settings.uiLanguage])
   const fmtK = (n: number) => (n >= 1000 ? `${(n / 1000).toLocaleString(document.documentElement.lang || undefined, { maximumFractionDigits: 1 })}k` : String(n))
 
   const newSession = () => {
     if (runId) return
+    clearError(chatKey)
     openSession(null)
     void window.astro.chats.setActive(chatKey, null)
   }
@@ -214,6 +214,7 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     if (runId) return
     const s = sessions.find((x) => x.id === id)
     if (!s) return newSession()
+    clearError(chatKey)
     openSession(s)
     void window.astro.chats.setActive(chatKey, id)
   }
@@ -222,6 +223,7 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     if (!confirm(t('Bu sohbet oturumu silinsin mi?'))) return
     const c = await window.astro.chats.remove(chatKey, session.id)
     setSessions(c.sessions)
+    clearError(chatKey)
     openSession(null)
   }
   const renameSession = async (title: string) => {
@@ -232,41 +234,16 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     setSessions(c.sessions)
   }
   const sessionLabel = (s: ChatSession) => `${s.title || t('Adsız sohbet')} · ${new Date(s.updatedAt).toLocaleDateString(document.documentElement.lang || undefined)}`
-  const stored = sessions.some((x) => x.id === session.id)
+  const inList = sessions.some((x) => x.id === session.id)
 
+  // Follow the answer as it grows, unless the reader has scrolled up.
   useEffect(() => {
-    return window.astro.ai.onEvent((e) => {
-      if (e.id !== runIdRef.current) return
-      if (e.type === 'delta') {
-        setStatus('')
-        setMessages((m) => {
-          const last = m[m.length - 1]
-          if (last?.role === 'assistant') return [...m.slice(0, -1), { ...last, content: last.content + e.text }]
-          return [...m, { role: 'assistant', content: e.text }]
-        })
-      } else if (e.type === 'status') setStatus(e.text)
-      else if (e.type === 'usage') {
-        setMessages((m) => {
-          const last = m[m.length - 1]
-          return last?.role === 'assistant' ? [...m.slice(0, -1), { ...last, usage: e.usage }] : m
-        })
-      } else {
-        if (e.type === 'error') setError(e.message)
-        setStatus('')
-        setStarted(0)
-        setRunId(null)
-        runIdRef.current = null
-      }
-    })
-  }, [])
-
-  useEffect(() => {
-    listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
+    if (atBottom.current) listRef.current?.scrollTo({ top: listRef.current.scrollHeight })
   }, [messages, status])
 
   const send = async (text: string) => {
     const msg = text.trim()
-    if (!msg || runIdRef.current) return
+    if (!msg || isBusy(chatKey)) return
     const kb = attach && settings.ai.useKnowledge && knowledge ? knowledge(msg) : ''
     setLastKb(kb)
     // Chart data rides on the question only when it differs from what this conversation already has,
@@ -274,31 +251,25 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     const ctx = contextToAttach()
     if (ctx) ctxSentAt.current = Date.now()
     const question: AiMessage = { role: 'user', content: msg, ...(ctx ? { context: ctx } : {}), ...(kb ? { knowledge: kb } : {}) }
-    setMessages([...messages, question])
     setInput('')
-    setError('')
+    atBottom.current = true
     const id = crypto.randomUUID()
-    runIdRef.current = id
-    setRunId(id)
-    setStarted(Date.now())
+    const asked: AiMessage[] = [...messages, question]
+    startRun({ id, key: chatKey, session, provider, messages: asked, status: '', started: Date.now() })
     // "When…?" questions: compute candidate days for the range they name (a second or two at most).
     let dates = ''
     if (timing && attach) {
-      setStatus(t('Tarihler hesaplanıyor…'))
-      preparing.current = true
+      updateRun(id, { status: t('Tarihler hesaplanıyor…') })
       dates = await Promise.race([timing(msg).catch(() => ''), new Promise<string>((r) => window.setTimeout(() => r(''), 15000))])
-      preparing.current = false
-      if (runIdRef.current !== id) return // stopped meanwhile
+      if (!isRunning(id)) return // stopped meanwhile
     }
-    const next: AiMessage[] = [...messages, dates ? { ...question, timing: dates } : question]
-    if (dates) setMessages(next)
-    setStatus(t('{p} yanıtlıyor…', { p: info.label }))
-    const system = aiSystemPrompt(settings)
+    const next: AiMessage[] = dates ? [...messages, { ...question, timing: dates }] : asked
+    updateRun(id, { messages: next, status: t('{p} yanıtlıyor…', { p: info.label }), sent: true })
     window.astro.ai.start({
       id,
       provider,
       model: cfg.model || undefined,
-      system,
+      system: aiSystemPrompt(settings),
       context: '',
       messages: next
     })
@@ -312,28 +283,26 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
     // overwrite the message we are about to send.
     let timer = 0
     const go = () => {
-      if (loadedKey.current === chatKey) void sendRef.current(inject.text)
-      else timer = window.setTimeout(go, 80)
+      if (loadedKey.current === chatKey) {
+        if (claimInject(inject.id)) void sendRef.current(inject.text)
+      } else timer = window.setTimeout(go, 80)
     }
     go()
     return () => window.clearTimeout(timer)
   }, [inject?.id]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const stop = () => {
-    if (!runId) return
-    window.astro.ai.cancel(runId)
-    // Still computing dates: nothing was sent yet, so no 'done' event will clear the run.
-    if (preparing.current) {
-      runIdRef.current = null
-      setRunId(null)
-      setStatus('')
-      setStarted(0)
-    }
+    if (!run) return
+    // Still computing dates: nothing was sent yet, so no 'done' event will end the run.
+    if (run.sent) window.astro.ai.cancel(run.id)
+    else void endRun(run.id)
   }
 
   const setProvider = (id: ProviderId) => onSettings({ ...settings, ai: { ...settings.ai, provider: id } })
-  const setModel = (model: string) =>
+  const setModel = (model: string) => {
+    modelOnly.current = true
     onSettings({ ...settings, ai: { ...settings.ai, providers: { ...settings.ai.providers, [provider]: { ...cfg, model } } } })
+  }
   const setLevel = (level: AiLevel) => onSettings({ ...settings, ai: { ...settings.ai, level } })
 
   return (
@@ -404,8 +373,8 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
               }}
             />
           ) : (
-            <Select value={stored ? session.id : ''} disabled={!!runId} onChange={(e) => switchSession(e.target.value)} title={`${t('Bu haritanın sohbet oturumları')} · ${t('{n} oturum', { n: sessions.length })}`}>
-              {!stored && <option value="">{t('Yeni sohbet')}</option>}
+            <Select value={inList ? session.id : ''} disabled={!!runId} onChange={(e) => switchSession(e.target.value)} title={`${t('Bu haritanın sohbet oturumları')} · ${t('{n} oturum', { n: sessions.length })}`}>
+              {!inList && <option value="">{t('Yeni sohbet')}</option>}
               {sessions.map((x) => (
                 <option key={x.id} value={x.id}>
                   {sessionLabel(x)}
@@ -413,10 +382,10 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
               ))}
             </Select>
           )}
-          <button className="ghost-icon" disabled={!!runId || !stored} title={t('Oturumun adını değiştir')} aria-label={t('Oturumun adını değiştir')} onClick={() => setRenaming(session.title)}>
+          <button className="ghost-icon" disabled={!!runId || !inList} title={t('Oturumun adını değiştir')} aria-label={t('Oturumun adını değiştir')} onClick={() => setRenaming(session.title)}>
             <Icon name="edit" />
           </button>
-          <button className="ghost-icon" disabled={!!runId || !stored} title={t('Oturumu sil')} aria-label={t('Oturumu sil')} onClick={() => void deleteSession()}>
+          <button className="ghost-icon" disabled={!!runId || !inList} title={t('Oturumu sil')} aria-label={t('Oturumu sil')} onClick={() => void deleteSession()}>
             <Icon name="trash" />
           </button>
           <button className="ghost-icon new" disabled={!!runId || !messages.length} onClick={newSession} title={t('Bu sohbet saklanır; yeni, boş bir oturum açılır')} aria-label={t('Yeni sohbet')}>
@@ -447,7 +416,14 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
         ))}
       </div>
 
-      <div className="messages" ref={listRef}>
+      <div
+        className="messages"
+        ref={listRef}
+        onScroll={(e) => {
+          const el = e.currentTarget
+          atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 40
+        }}
+      >
         {messages.length === 0 && (
           <div className="muted pad">
             {t('Haritayı yorumlatmak için yukarıdaki kısayollardan birini seçin ya da soru yazın. Ekrandaki harita (ve zamanı ilerlettiğinizde güncel transitler) her mesajla birlikte gönderilir.')}

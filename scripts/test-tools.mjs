@@ -1,6 +1,7 @@
 // Checks the newer sky calculations against known values, without Electron:
 // exact Moon phases (Ay Takvimi), tonight's sky (Bu gece) and birth-time rectification
-// (a chart whose time is known must come out first from events made from that time).
+// (a chart whose time is known must come out first from events made from that time), and the
+// void-of-course Moon.
 //   npm run test:tools
 import { registerHooks } from 'node:module'
 import { existsSync } from 'node:fs'
@@ -18,6 +19,7 @@ registerHooks({
   }
 })
 const { lunarPhases, nightSky, rectify } = await import(pathToFileURL(join(src, 'main/tools.ts')).href)
+const { voidOfCourse } = await import(pathToFileURL(join(src, 'main/events.ts')).href)
 const { getSwe } = await import(pathToFileURL(join(src, 'main/ephemeris.ts')).href)
 const swe = await getSwe()
 
@@ -73,6 +75,51 @@ const r = await rectify({ candidates: cands, lat, lon, events: events.slice(0, 7
 const bestMin = r.best[0] ? Math.round((cands[r.best[0].index] - dayStart) * 1440) : null
 check('Saat düzeltme: bilinen saat (10:20) ±8 dk içinde birinci', bestMin !== null && Math.abs(bestMin - 620) <= 8, r.best.map((b) => Math.round((cands[b.index] - dayStart) * 1440)))
 check('Saat düzeltme: adaylar en az 20 dk arayla', r.best.every((b, i) => r.best.every((c, j) => i === j || Math.abs(b.index - c.index) * 4 >= 20)))
+
+// Void-of-course Moon. Reference spans (2000: the last aspect falls two hours before the ingress,
+// which an earlier version missed):
+// date, sidereal mode, start, end, last body, last aspect.
+const VOC = [
+  ['1942-01-18T00:35Z', null, '1942-01-19T00:32:45Z', '1942-01-19T06:43:09Z', 7, 90],
+  ['1985-05-12T11:20Z', null, '1985-05-14T12:11:45Z', '1985-05-14T22:25:09Z', 6, 120],
+  ['2000-01-01T12:00Z', null, '2000-01-02T19:28:19Z', '2000-01-02T21:31:46Z', 4, 90],
+  ['2026-12-22T00:00Z', null, '2026-12-23T17:00:56Z', '2026-12-23T21:58:13Z', 5, 60],
+  ['2026-12-22T00:00Z', 1, '2026-12-22T11:46:30Z', '2026-12-23T12:55:58Z', 4, 90],
+  ['2050-07-04T06:00Z', null, '2050-07-05T18:42:11Z', '2050-07-05T22:43:13Z', 8, 120],
+]
+const moonLon = (sid) => {
+  if (sid !== null) swe.set_sid_mode(sid, 0, 0)
+  return (t, b) => swe.calc_ut(t, b, sid === null ? 2 : 2 | 65536)[0]
+}
+for (const [at, sid, start, end, body, aspect] of VOC) {
+  const v = voidOfCourse(jdOf(at), moonLon(sid))
+  check(`Ay boşluğu ${at.slice(0, 10)}${sid === null ? '' : ' (sidereal)'}`, v && near(v.start, jdOf(start), 0.1) && near(v.end, jdOf(end), 0.1) && v.lastBody === body && v.lastAspect === aspect, v)
+}
+// And by definition, over a year: the Moon makes an exact aspect at the start, changes sign at
+// the end, and makes no other aspect in between.
+{
+  const lonAt = moonLon(null)
+  const gaps = (t) =>
+    [0, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((b) => [0, 60, -60, 90, -90, 120, -120, 180].map((a) => d180(lonAt(t, 1) - lonAt(t, b) - a)))
+  const bad = []
+  let n = 0
+  for (let t = jdOf('2026-01-01T00:00Z'); t < jdOf('2027-01-01T00:00Z'); n++) {
+    const v = voidOfCourse(t, lonAt)
+    const min = 1 / 1440
+    const d = d180(lonAt(v.start, 1) - lonAt(v.start, v.lastBody))
+    if (Math.abs(Math.abs(d) - v.lastAspect) > 0.02) bad.push(['açı tam değil', v])
+    if (Math.floor(lonAt(v.end - 2 * min, 1) / 30) === Math.floor(lonAt(v.end + 2 * min, 1) / 30)) bad.push(['burç değişmiyor', v])
+    let prev = gaps(v.start + 3 * min)
+    for (let x = v.start + 3 * min; x < v.end - 3 * min; ) {
+      x = Math.min(x + 0.05, v.end - 3 * min)
+      const cur = gaps(x)
+      if (cur.some((g, i) => Math.sign(g) !== Math.sign(prev[i]) && Math.abs(g) < 20 && Math.abs(prev[i]) < 20)) bad.push(['arada açı var', v])
+      prev = cur
+    }
+    t = v.end + 0.05
+  }
+  check(`Ay boşluğu 2026: ${n} dönem tanıma uyuyor`, n > 150 && !bad.length, bad.slice(0, 3))
+}
 
 console.log(failed ? `\n${failed} test başarısız` : '\nTüm gökyüzü araçları testleri geçti')
 process.exit(failed ? 1 : 0)

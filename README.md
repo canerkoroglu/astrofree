@@ -220,7 +220,9 @@ ayrıca kurulması gerekir.
 - Yanıt düzeyi ilk açılış rehberinde de sorulur (Amatör önceden seçili). Ücretli API'lerde varsayılan modeller uygun
   fiyatlıdır (Claude Sonnet, GPT-5 mini, Gemini Flash); daha güçlü modeller sohbetteki model listesinden seçilebilir.
 - Sohbetler harita başına **oturumlar** olarak saklanır (yeni sohbet, ad değiştirme, silme) ve otomatik yedeğe dahildir.
-- Uzun sohbetlerde son 12 mesaj tam, daha eskileri kısaltılarak gönderilir; talimat ve geçmiş isteğin başında sabit
+- Aynı metin iki kez gönderilmez: harita verisi bir kez tam gider, zaman ilerleyince yalnızca değişen bölümler eklenir;
+  sohbette daha önce verilen bilgi bankası kayıtları yalnızca adıyla anılır.
+- Uzun sohbetlerde en az son 10 mesaj tam, daha eskileri kısaltılarak gönderilir; talimat ve geçmiş isteğin başında sabit
   durduğu için sağlayıcıların önbelleği (prompt caching) tekrar eden kısmı daha hızlı ve ucuz işler. Gönder düğmesinin
   yanında bir sonraki isteğin yaklaşık token boyutu görünür.
 - CLI sağlayıcıları bilgisayarınızdaki mevcut oturumu kullanır; AstroFree hiçbir kimlik bilgisini görmez.
@@ -307,7 +309,9 @@ npm run dev
 | `npm run test:engine` | Efemeris doğruluk testi |
 | `npm run test:timing` | Zamanlama motoru (8 dilde konu ve tarih algılama, gün kuralları) ve Amatör yanıt denetimi testleri |
 | `npm run test:import` | AAF/CSV okuma ve yazma (yaz-oku), kopya tespiti ve arama testleri |
-| `npm run test:tools` | Ay evreleri, bu gecenin gökyüzü ve doğum saati bulma (bilinen saatli bir haritada) testleri |
+| `npm run test:tools` | Ay evreleri, bu gecenin gökyüzü ve doğum saati bulma (bilinen saatli bir haritada) ve Ay boşluğu testleri |
+| `npm run test:chat` | Sohbet isteği: aynı veri iki kez gitmiyor, hiçbir veri eksilmiyor, önbellek bozulmuyor |
+| `npm run test:draw` | Çizim doğruluğu: çark, astrokartografi ve dünya haritası çizimden geri okunup gök konumlarıyla karşılaştırılır |
 | `npm run test:e2e` | Uçtan uca arayüz testleri (`E2E_AI=1` ile yerel Claude Code / Codex de denenir) |
 | `npm run i18n:check` | Dillerdeki eksik çevirileri listeler |
 | `npm run dist:mac` / `dist:win` / `dist:linux` | Paketleme (her sistem kendi üzerinde) |
@@ -353,7 +357,8 @@ değişkenlerinin eklenmesi ve iş akışındaki ad-hoc bayraklarının kaldır�
 ```
 src/
   main/        Electron ana süreç: efemeris (Swiss Ephemeris WASM), gökyüzü olayları, arama araçları,
-               depolama, yer arama, yapay zekâ sağlayıcıları, bildirimler, güncelleme
+               depolama, yer arama, yapay zekâ sağlayıcıları, bildirimler, güncelleme;
+               hesaplar ve şehir araması ayrı iş parçacıklarında (engine.ts)
   preload/     Güvenli köprü (window.astro)
   renderer/    React arayüzü: çark, tablolar, paneller, sohbet
   shared/      Ortak tipler, varsayılanlar, dil dosyaları (i18n)

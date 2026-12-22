@@ -30,20 +30,6 @@ const d180 = (x: number) => {
   return v > 180 ? v - 360 : v
 }
 
-/**
- * The void-of-course search asks for the same moments again and again (the Moon against nine
- * bodies and five aspects on one 0.1-day grid): remember each longitude once.
- */
-function memoLon(lon: (t: number, b: number) => number): (t: number, b: number) => number {
-  const seen = new Map<string, number>()
-  return (t, b) => {
-    const k = `${b}|${t}`
-    let v = seen.get(k)
-    if (v === undefined) seen.set(k, (v = lon(t, b)))
-    return v
-  }
-}
-
 function bisect(a: number, b: number, f: (t: number) => boolean, tol = 1 / 1440): number {
   const fa = f(a)
   while (b - a > tol) {
@@ -64,6 +50,14 @@ function lonFn(swe: any, sidMode: number | null) {
   }
 }
 
+/** Longitude alone: about half the cost of lonFn, which also works out the speed. */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function lonOnlyFn(swe: any, sidMode: number | null) {
+  if (sidMode !== null) swe.set_sid_mode(sidMode, 0, 0)
+  const flags = SEFLG_SWIEPH | (sidMode !== null ? SEFLG_SIDEREAL : 0)
+  return (t: number, body: number): number => swe.calc_ut(t, body, flags)[0]
+}
+
 /**
  * Every period in which a transiting body is within orb of an aspect to a
  * natal point, with the exact hits inside it (up to three with retrogrades).
@@ -71,6 +65,7 @@ function lonFn(swe: any, sidMode: number | null) {
 export async function transitSearch(req: TransitSearchRequest): Promise<TransitHit[]> {
   const swe = await getSwe()
   const calc = lonFn(swe, req.sidMode)
+  const lon = lonOnlyFn(swe, req.sidMode)
   const hits: TransitHit[] = []
   const step = 1
   for (const body of req.bodies) {
@@ -84,7 +79,7 @@ export async function transitSearch(req: TransitSearchRequest): Promise<TransitH
       lons.push(l)
       speeds.push(s)
     }
-    const lonAt = (t: number) => calc(t, body)[0]
+    const lonAt = (t: number) => lon(t, body)
     for (const np of req.natal) {
       for (const asp of req.aspects) {
         const targets = asp.angle === 0 || asp.angle === 180 ? [np.lon + asp.angle] : [np.lon + asp.angle, np.lon - asp.angle]
@@ -135,14 +130,14 @@ export async function transitSearch(req: TransitSearchRequest): Promise<TransitH
 /** Next moment after jdStart when `body` reaches `targetLon` (direct motion). */
 export async function findReturn(body: number, targetLon: number, jdStart: number, sidMode: number | null): Promise<number | null> {
   const swe = await getSwe()
-  const calc = lonFn(swe, sidMode)
+  const lon = lonOnlyFn(swe, sidMode)
   const step = body === 1 ? 0.25 : 1
   const limit = body === 1 ? 35 : 400
-  let prev = d180(calc(jdStart, body)[0] - targetLon)
+  let prev = d180(lon(jdStart, body) - targetLon)
   for (let t = jdStart + step; t <= jdStart + limit; t += step) {
-    const g = d180(calc(t, body)[0] - targetLon)
+    const g = d180(lon(t, body) - targetLon)
     if (prev < 0 && g >= 0 && Math.abs(g - prev) < 90) {
-      return bisect(t - step, t, (x) => d180(calc(x, body)[0] - targetLon) >= 0, 1 / 86400)
+      return bisect(t - step, t, (x) => d180(lon(x, body) - targetLon) >= 0, 1 / 86400)
     }
     prev = g
   }
@@ -152,9 +147,7 @@ export async function findReturn(body: number, targetLon: number, jdStart: numbe
 /** The Moon's sign stays from jd over `days`, each with the time it turns void of course. */
 export async function moonStays(jd: number, days: number, sidMode: number | null): Promise<MoonStay[]> {
   const swe = await getSwe()
-  const calc = lonFn(swe, sidMode)
-  const lon = (t: number, b: number) => calc(t, b)[0]
-  const vocLon = memoLon(lon)
+  const lon = lonOnlyFn(swe, sidMode)
   const sign = (t: number) => Math.floor(norm(lon(t, 1)) / 30)
   const out: MoonStay[] = []
   let start = jd
@@ -162,7 +155,7 @@ export async function moonStays(jd: number, days: number, sidMode: number | null
   for (let t = jd + 0.1; start < jd + days; t += 0.1) {
     if (sign(t) === s) continue
     const end = bisect(t - 0.1, t, (x) => sign(x) !== s)
-    const v = voidOfCourse(end - 0.2, vocLon)
+    const v = voidOfCourse(end - 0.2, lon)
     out.push({ start, end, sign: s, voc: Math.max(v?.start ?? end, start) })
     start = end
     s = sign(t)
@@ -239,17 +232,16 @@ export async function planetaryHours(jd: number, lat: number, lon: number, tzOff
 export async function electionalSearch(req: ElectionRequest): Promise<ElectionWindow[]> {
   const swe = await getSwe()
   const calc = lonFn(swe, req.sidMode)
-  const lon = (t: number, b: number) => calc(t, b)[0]
+  const lon = lonOnlyFn(swe, req.sidMode)
   const { cond } = req
   const step = Math.max(5, req.stepMinutes) / 1440
 
   // Void-of-course spans across the range, found once.
-  const vocLon = memoLon(lon)
   const voc: { start: number; end: number }[] = []
   if (cond.moonNotVoc) {
     let t = req.start - 3
     for (let guard = 0; guard < 400 && t < req.end; guard++) {
-      const v = voidOfCourse(t, vocLon)
+      const v = voidOfCourse(t, lon)
       if (!v) break
       voc.push({ start: v.start, end: v.end })
       t = v.end + 0.05
@@ -306,15 +298,14 @@ const TIMING_RETRO = [2, 3, 4] // Mercury, Venus, Mars
 export async function timingFacts(dayStart: number, days: number, sidMode: number | null): Promise<TimingFacts> {
   const swe = await getSwe()
   const calc = lonFn(swe, sidMode)
-  const lon = (t: number, b: number) => calc(t, b)[0]
-  const lonMemo = memoLon(lon)
+  const lon = lonOnlyFn(swe, sidMode)
   const n = Math.max(1, Math.min(Math.round(days), 560))
   const end = dayStart + n
 
   const voc: { start: number; end: number }[] = []
   let t = dayStart - 3
   for (let guard = 0; guard < 600 && t < end; guard++) {
-    const v = voidOfCourse(t, lonMemo)
+    const v = voidOfCourse(t, lon)
     if (!v) break
     if (v.start < v.end) voc.push({ start: v.start, end: v.end })
     t = v.end + 0.05
@@ -371,12 +362,12 @@ export async function timingFacts(dayStart: number, days: number, sidMode: numbe
 /** Longitudes of several bodies sampled over a range (graphic ephemeris). */
 export async function ephemSeries(start: number, days: number, stepDays: number, bodies: number[], sidMode: number | null) {
   const swe = await getSwe()
-  const calc = lonFn(swe, sidMode)
+  const calc = lonOnlyFn(swe, sidMode)
   const jd: number[] = []
   const lon: Record<number, number[]> = Object.fromEntries(bodies.map((b) => [b, []]))
   for (let t = start; t <= start + days + 1e-9; t += stepDays) {
     jd.push(t)
-    for (const b of bodies) lon[b].push(calc(t, b)[0])
+    for (const b of bodies) lon[b].push(calc(t, b))
   }
   return { jd, lon }
 }
@@ -384,8 +375,8 @@ export async function ephemSeries(start: number, days: number, stepDays: number,
 /** Exact new, first-quarter, full and last-quarter Moons from jd over `days`. */
 export async function lunarPhases(jd: number, days: number): Promise<LunarPhase[]> {
   const swe = await getSwe()
-  const calc = lonFn(swe, null)
-  const elong = (t: number) => norm(calc(t, 1)[0] - calc(t, 0)[0])
+  const calc = lonOnlyFn(swe, null)
+  const elong = (t: number) => norm(calc(t, 1) - calc(t, 0))
   const out: LunarPhase[] = []
   const end = jd + Math.min(days, 800)
   let prev = Math.floor(elong(jd) / 90)

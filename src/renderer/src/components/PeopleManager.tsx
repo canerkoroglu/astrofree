@@ -2,6 +2,7 @@
 // events and sessions; filters and sorting; actions on many at once (group, tags, export,
 // delete); merging copies; and for astrologers a client card with contact details,
 // a consultation log, follow-ups and upcoming birthdays.
+import { dropRuns } from '../lib/chatRun'
 import Select from './Select'
 import ModalClose from './ModalClose'
 import { useMemo, useState } from 'react'
@@ -138,7 +139,9 @@ export default function PeopleManager({
 
   const removeSel = async () => {
     if (!selected.length || !confirm(t('{n} kayıt silinsin mi? Bu işlem geri alınamaz.', { n: selected.length }))) return
-    onChange(await window.astro.charts.removeMany(selected.map((c) => c.id)))
+    const ids = selected.map((c) => c.id)
+    dropRuns(ids)
+    onChange(await window.astro.charts.removeMany(ids))
     setSel(new Set())
     if (focus && sel.has(focus)) setFocus(null)
   }
@@ -148,6 +151,7 @@ export default function PeopleManager({
     const [keep, ...rest] = [...g].sort((a, b) => a.createdAt - b.createdAt)
     const merged = rest.reduce(mergeCharts, keep)
     await window.astro.charts.saveMany([merged])
+    dropRuns(rest.map((c) => c.id))
     onChange(await window.astro.charts.removeMany(rest.map((c) => c.id)))
     flash(t('{name} için {n} kopya birleştirildi.', { name: keep.name, n: rest.length }))
   }

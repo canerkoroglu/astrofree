@@ -216,10 +216,11 @@ async function anthropic(req: AiChatRequest, cfg: ProviderConfig, key: string, e
         max_tokens: cfg.maxTokens || 16000,
         ...(cfg.temperature !== undefined ? { temperature: cfg.temperature } : {}),
         stream: true,
-        // Cache breakpoints: the instructions, and the history up to the message before the new question.
+        // Cache breakpoints: the instructions, and everything up to and including the new question, so
+        // the chart data sent with a first question is already read from the cache by the second.
         system: [{ type: 'text', text: req.system, cache_control: { type: 'ephemeral' } }],
         messages: messagesWithContext(req, cfg).map((m, i, all) =>
-          i === all.length - 2
+          i === all.length - 1
             ? { role: m.role, content: [{ type: 'text', text: m.content, cache_control: { type: 'ephemeral' } }] }
             : { role: m.role, content: m.content }
         )

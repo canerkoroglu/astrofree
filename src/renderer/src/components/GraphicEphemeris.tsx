@@ -1,4 +1,5 @@
 import Select from './Select'
+import { useThrottled } from '../lib/useThrottled'
 import { monthsShort, t } from '../lib/i18n'
 import { useEffect, useMemo, useState } from 'react'
 import type { AppSettings, TzSpec } from '@shared/types'
@@ -38,7 +39,7 @@ export default function GraphicEphemeris({
   const [data, setData] = useState<{ jd: number[]; lon: Record<number, number[]> } | null>(null)
   const [hover, setHover] = useState<number | null>(null)
   const [focus, setFocus] = useState<number | null>(null)
-  const start = Math.floor(startJd) + 0.5
+  const start = useThrottled(Math.floor(startJd) + 0.5)
 
   useEffect(() => {
     let alive = true

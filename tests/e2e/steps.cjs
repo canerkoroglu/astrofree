@@ -135,7 +135,7 @@ function steps({ ai, tmp, mock }) {
   step('whole sign', `window.astro.settings.get().then(s=>{s.houseSystem='W';return window.astro.settings.set(s)}).then(()=>{location.reload();return 1})`, 3000)
   step('helpers4', HELPERS, 100)
   step('whole sign open', `(()=>{c('.chart-list .item .nm','Muhammad');return 1})()`, 1500)
-  step('whole sign check', `(()=>{const l=[...document.querySelectorAll('svg .w-anglelabel')].map(x=>x.textContent.trim());const ac=l.find(x=>x.startsWith('AC'))||'';return ok('Tam burç: AC gerçek derecede',ac.startsWith('AC 19°'),l.join(' | '))})()`)
+  step('whole sign check', `(()=>{const l=[...document.querySelectorAll('svg .w-anglelabel')].map(x=>[...x.childNodes].filter(n=>n.nodeName!=='title').map(n=>n.textContent).join('').trim());const ac=l.find(x=>x.startsWith('AC'))||'';return ok('Tam burç: AC gerçek derecede',ac.startsWith('AC 19°'),l.join(' | '))})()`)
   step('sunrise open', `(()=>{c('.chart-list .item .nm','Gün doğumu');return 1})()`, 1500)
   step('sunrise info', `c('.view-tabs button','Natal Bilgiler')`, 900)
   step('sunrise sect', `(()=>{const t=document.querySelector('.natal-info').innerText;const rows=[...[...document.querySelectorAll('.natal-info table.data')].find(tb=>tb.innerText.includes('Yöneticinin evi')).querySelectorAll('tbody tr')].map(r=>r.cells[0].innerText);return ok('Tam burç: ufkun üstündeki Güneş gündüz haritası, 1. ev ASC diye etiketlenmiyor',t.includes('Gündüz haritası')&&!rows[0].includes('ASC'),rows[0])})()`)

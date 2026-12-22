@@ -1,5 +1,5 @@
-// Swiss Ephemeris (WASM build) wrapper. Runs in the main process because the
-// package resolves its .wasm/.data files through Node's fs there.
+// Swiss Ephemeris (WASM build) wrapper. Runs in the calculation threads (engine.ts):
+// the package resolves its .wasm/.data files through Node's fs there.
 import type { EphemBody, EphemRequest, EphemResult } from '@shared/types'
 
 const SEFLG_SWIEPH = 2

@@ -16,16 +16,14 @@ import type {
 } from '@shared/types'
 import { apiKeyTest, cancelChat, detectProviders, serverModels, startChat } from './ai'
 import { ensureShellPath } from './ai/proc'
-import { computeMany, withSwe } from './ephemeris'
-import { skyReport } from './events'
-import { nearestPlace, placeForZone, searchPlaces, zoneAt } from './geo'
-import { setMainLang, tm } from './i18n'
+import { engine } from './engine'
+import { resourcesDir, searchPlaces, zoneAt } from './geo'
+import { mainLocale, setMainLang, tm } from './i18n'
 import { parseChartsFile } from './importers'
 import { startNotifier } from './notifier'
 import { startAutoUpdate } from './updater'
 import * as store from './store'
 import { issueUrl, logError, reportInfo, watchErrors } from './errorlog'
-import { electionalSearch, ephemSeries, findReturn, fixedStars, lunarPhases, moonStays, nightSky, planetaryHours, rectify, timingFacts, transitSearch } from './tools'
 
 /** LICENSE and notices ship as extraResources; in dev they sit in the project root. */
 const bundledDoc = (name: string) => join(app.isPackaged ? process.resourcesPath : join(__dirname, '../..'), name)
@@ -77,8 +75,8 @@ function createWindow(): void {
 }
 
 function registerIpc(): void {
-  ipcMain.handle('ephem:compute', (_e, reqs: EphemRequest[]) => withSwe(() => computeMany(reqs)))
-  ipcMain.handle('ephem:sky', (_e, jd: number, days: number, sidMode: number | null) => withSwe(() => skyReport(jd, days, sidMode)))
+  ipcMain.handle('ephem:compute', (_e, reqs: EphemRequest[]) => engine.computeMany(reqs))
+  ipcMain.handle('ephem:sky', (_e, jd: number, days: number, sidMode: number | null) => engine.skyReport(jd, days, sidMode))
 
   ipcMain.handle('charts:list', () => store.listCharts())
   ipcMain.handle('charts:save', (_e, rec: ChartRecord) => store.saveChart(rec))
@@ -136,19 +134,19 @@ function registerIpc(): void {
     return true
   })
 
-  ipcMain.handle('tools:transits', (_e, req: TransitSearchRequest) => withSwe(() => transitSearch(req)))
-  ipcMain.handle('tools:return', (_e, body: number, lon: number, jd: number, sid: number | null) => withSwe(() => findReturn(body, lon, jd, sid)))
+  ipcMain.handle('tools:transits', (_e, req: TransitSearchRequest) => engine.transitSearch(req))
+  ipcMain.handle('tools:return', (_e, body: number, lon: number, jd: number, sid: number | null) => engine.findReturn(body, lon, jd, sid))
   ipcMain.handle('tools:series', (_e, start: number, days: number, step: number, bodies: number[], sid: number | null) =>
-    withSwe(() => ephemSeries(start, days, step, bodies, sid))
+    engine.ephemSeries(start, days, step, bodies, sid)
   )
-  ipcMain.handle('tools:election', (_e, req: ElectionRequest) => withSwe(() => electionalSearch(req)))
-  ipcMain.handle('tools:stars', (_e, jd: number, sid: number | null) => withSwe(() => fixedStars(jd, sid)))
-  ipcMain.handle('tools:hours', (_e, jd: number, lat: number, lon: number, tz: number) => withSwe(() => planetaryHours(jd, lat, lon, tz)))
-  ipcMain.handle('tools:timing', (_e, start: number, days: number, sid: number | null) => withSwe(() => timingFacts(start, days, sid)))
-  ipcMain.handle('tools:moon', (_e, jd: number, days: number, sid: number | null) => withSwe(() => moonStays(jd, days, sid)))
-  ipcMain.handle('tools:phases', (_e, jd: number, days: number) => withSwe(() => lunarPhases(jd, days)))
-  ipcMain.handle('tools:night', (_e, jd: number, lat: number, lon: number, sid: number | null) => withSwe(() => nightSky(jd, lat, lon, sid)))
-  ipcMain.handle('tools:rectify', (_e, req: RectifyRequest) => withSwe(() => rectify(req)))
+  ipcMain.handle('tools:election', (_e, req: ElectionRequest) => engine.electionalSearch(req))
+  ipcMain.handle('tools:stars', (_e, jd: number, sid: number | null) => engine.fixedStars(jd, sid))
+  ipcMain.handle('tools:hours', (_e, jd: number, lat: number, lon: number, tz: number) => engine.planetaryHours(jd, lat, lon, tz))
+  ipcMain.handle('tools:timing', (_e, start: number, days: number, sid: number | null) => engine.timingFacts(start, days, sid))
+  ipcMain.handle('tools:moon', (_e, jd: number, days: number, sid: number | null) => engine.moonStays(jd, days, sid))
+  ipcMain.handle('tools:phases', (_e, jd: number, days: number) => engine.lunarPhases(jd, days))
+  ipcMain.handle('tools:night', (_e, jd: number, lat: number, lon: number, sid: number | null) => engine.nightSky(jd, lat, lon, sid))
+  ipcMain.handle('tools:rectify', (_e, req: RectifyRequest) => engine.rectify(req))
 
   ipcMain.handle('interp:list', () => store.listInterpretations())
   ipcMain.handle('interp:add', (_e, it: Interpretation) => store.addInterpretation(it))
@@ -251,10 +249,10 @@ function registerIpc(): void {
   ipcMain.handle('chats:remove', (_e, key: string, id: string) => store.removeChatSession(key, id))
   ipcMain.handle('chats:active', (_e, key: string, id: string | null) => store.setActiveChatSession(key, id))
 
-  ipcMain.handle('geo:search', (_e, q: string, lang: string) => searchPlaces(q, lang))
+  ipcMain.handle('geo:search', (_e, q: string, lang: string) => searchPlaces(q, lang, (text) => engine.searchCities(resourcesDir(), mainLocale().intl, text)))
   ipcMain.handle('geo:zone', (_e, lat: number, lon: number) => zoneAt(lat, lon))
-  ipcMain.handle('geo:placeForZone', (_e, zone: string) => placeForZone(zone))
-  ipcMain.handle('geo:nearest', (_e, lat: number, lon: number) => nearestPlace(lat, lon))
+  ipcMain.handle('geo:placeForZone', (_e, zone: string) => engine.cityForZone(resourcesDir(), mainLocale().intl, zone))
+  ipcMain.handle('geo:nearest', (_e, lat: number, lon: number) => engine.nearestCity(resourcesDir(), mainLocale().intl, lat, lon))
 
   ipcMain.handle('ai:detect', () => detectProviders())
   ipcMain.handle('ai:models', (_e, baseUrl: string, key: string | null, headers?: string) => serverModels(baseUrl, key, headers))

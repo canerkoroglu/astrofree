@@ -51,6 +51,8 @@ import Knowledge from './components/Knowledge'
 import Logo from './components/Logo'
 import TermsDialog, { termsAccepted } from './components/TermsAck'
 import { knowledgeText, matchKnowledge } from './lib/kb'
+import { dropRuns } from './lib/chatRun'
+import { useThrottled } from './lib/useThrottled'
 
 const NOW_ID = 'now'
 
@@ -404,7 +406,8 @@ export default function App() {
 
   // Sky events follow the transit date, or the clock of the "today" chart.
   const skyJd = working ? (working.id === NOW_ID ? chartJd(working) : eventJd) : eventJd
-  const skyHour = Math.floor(skyJd * 24)
+  // While time is played or stepped quickly these follow a few times a second, not at every step.
+  const skyHour = useThrottled(Math.floor(skyJd * 24))
   useEffect(() => {
     if (!settings) return
     let alive = true
@@ -423,29 +426,46 @@ export default function App() {
     computed && working && working.id !== NOW_ID
       ? computed.natal.points.filter((p) => STAR_POINTS.includes(p.key) && !(working.timeUnknown && (p.key === 'asc' || p.key === 'mc')))
       : []
-  const timingKey = `${today}|${timingPoints.map((p) => `${p.key}:${p.lon.toFixed(3)}`).join(',')}`
-  const [upcoming, setUpcoming] = useState<{ key: string; sky: SkyReport; moon: MoonStay[]; hits: TransitHit[] } | null>(null)
+  const timingSid = settings?.zodiac === 'sidereal' ? settings.sidMode : null
+  const comingKey = `${today}|${timingSid}`
+  const timingKey = `${comingKey}|${timingPoints.map((p) => `${p.key}:${p.lon.toFixed(3)}`).join(',')}`
+  // The sky of those days is the same for every chart; only the transits depend on the birth time.
+  const [comingSky, setComingSky] = useState<{ key: string; sky: SkyReport; moon: MoonStay[] } | null>(null)
   useEffect(() => {
     if (!settings) return
     let alive = true
-    const sid = settings.zodiac === 'sidereal' ? settings.sidMode : null
-    const natal = timingPoints.map((p) => ({ key: p.key, lon: p.lon }))
-    Promise.all([
-      window.astro.sky(today, TIMING_DAYS, sid),
-      window.astro.tools.moon(today, SHORT_DAYS, sid),
-      natal.length ? window.astro.tools.transits({ start: today, end: today + TIMING_DAYS, bodies: TIMING_BODIES, natal, aspects: TIMING_ASPECTS, sidMode: sid }) : []
-    ])
-      .then(([sky, moon, all]) => {
-        const hits = all.filter((h) => !FAST_BODIES.includes(h.body) || (h.exacts[0]?.jd ?? h.start) < today + SHORT_DAYS)
-        if (alive) setUpcoming({ key: timingKey, sky, moon, hits })
-      })
-      .catch(() => alive && setUpcoming(null))
+    Promise.all([window.astro.sky(today, TIMING_DAYS, timingSid), window.astro.tools.moon(today, SHORT_DAYS, timingSid)])
+      .then(([sky, moon]) => alive && setComingSky({ key: comingKey, sky, moon }))
+      .catch(() => alive && setComingSky(null))
     return () => {
       alive = false
     }
-  }, [timingKey, settings?.zodiac, settings?.sidMode]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [comingKey, !settings]) // eslint-disable-line react-hooks/exhaustive-deps
+  const [comingHits, setComingHits] = useState<{ key: string; hits: TransitHit[] } | null>(null)
+  const timingSettled = useThrottled(timingKey) === timingKey
+  useEffect(() => {
+    if (!settings || !timingSettled) return
+    let alive = true
+    const natal = timingPoints.map((p) => ({ key: p.key, lon: p.lon }))
+    Promise.resolve(
+      natal.length ? window.astro.tools.transits({ start: today, end: today + TIMING_DAYS, bodies: TIMING_BODIES, natal, aspects: TIMING_ASPECTS, sidMode: timingSid }) : []
+    )
+      .then((all) => {
+        const hits = all.filter((h) => !FAST_BODIES.includes(h.body) || (h.exacts[0]?.jd ?? h.start) < today + SHORT_DAYS)
+        if (alive) setComingHits({ key: timingKey, hits })
+      })
+      .catch(() => alive && setComingHits(null))
+    return () => {
+      alive = false
+    }
+  }, [timingKey, timingSettled, !settings]) // eslint-disable-line react-hooks/exhaustive-deps
+  const upcoming = useMemo(
+    () => (comingSky?.key === comingKey && comingHits?.key === timingKey ? { sky: comingSky.sky, moon: comingSky.moon, hits: comingHits.hits } : null),
+    [comingSky, comingHits, comingKey, timingKey]
+  )
 
   // Planetary hours for the sky date at the default place.
+  const skyQuarter = useThrottled(Math.floor(skyJd * 96))
   useEffect(() => {
     if (!settings) return
     const place = settings.defaultPlace
@@ -458,10 +478,11 @@ export default function App() {
     return () => {
       alive = false
     }
-  }, [Math.floor(skyJd * 96), settings?.defaultPlace, settings?.defaultZone]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [skyQuarter, settings?.defaultPlace, settings?.defaultZone]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const natalJdNow = working ? chartJd(working) : 0
   const sidMode = settings?.zodiac === 'sidereal' ? settings.sidMode : null
+  const natalHour = useThrottled(Math.round(natalJdNow * 24))
   useEffect(() => {
     if (!working) return
     let alive = true
@@ -469,7 +490,7 @@ export default function App() {
     return () => {
       alive = false
     }
-  }, [Math.round(natalJdNow * 24), sidMode]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [natalHour, sidMode]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // Transit calendar results belong to the chart they were computed for.
   useEffect(() => setCalHits([]), [working?.id])
@@ -569,7 +590,7 @@ export default function App() {
     if (st) parts.push(st)
     if (working.id !== NOW_ID) parts.push(traditionalText(computed.natal, computed.natalJd, eventJd))
     // Coming days (only once computed for this chart and day).
-    const up = upcoming?.key === timingKey ? upcoming : null
+    const up = upcoming
     const showSky = sky && (working.id === NOW_ID || outers.includes('transit'))
     if (showSky && !(up && Math.abs(sky.jd - up.sky.jd) < 1)) parts.push(skyContext(sky, eventTz, eventPlace.lon))
     if (up) {
@@ -583,7 +604,7 @@ export default function App() {
           shown.natal.points.map((p) => `- ${POINT[p.key]?.name ?? p.key}: ${fmtPosText(p.lon)}`).join('\n')
       )
     return parts.join('\n\n')
-  }, [computed, working, settings, eventJd, eventTz, eventPlace, partner, sky, upcoming, timingKey, outers, patterns, starConj, calHits, harmonic, shown])
+  }, [computed, working, settings, eventJd, eventTz, eventPlace, partner, sky, upcoming, outers, patterns, starConj, calHits, harmonic, shown])
 
   // ---- time --------------------------------------------------------------------
   const effTarget = outers.length ? target : 'natal'
@@ -773,6 +794,7 @@ export default function App() {
 
   const removeChart = async (c: ChartRecord) => {
     if (!confirm(`"${c.name}" — ${t('haritası silinsin mi?')}`)) return
+    dropRuns([c.id])
     setCharts(await window.astro.charts.remove(c.id))
     if (working?.id === c.id && settings) {
       setWorking(nowChart(settings))

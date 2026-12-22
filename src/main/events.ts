@@ -37,12 +37,9 @@ export async function skyReport(jd: number, days: number, sidMode: number | null
   const sidereal = sidMode !== null
   if (sidereal) swe.set_sid_mode(sidMode, 0, 0)
   const flags = SEFLG_SWIEPH | SEFLG_SPEED | (sidereal ? SEFLG_SIDEREAL : 0)
-  const calc = (t: number, body: number): [number, number] => {
-    const r = swe.calc_ut(t, body, flags)
-    return [r[0], r[3]]
-  }
-  const lon = (t: number, b: number) => calc(t, b)[0]
-  const speed = (t: number, b: number) => calc(t, b)[1]
+  // Longitude alone costs about half of a call that also works out the speed.
+  const lon = (t: number, b: number): number => swe.calc_ut(t, b, flags & ~SEFLG_SPEED)[0]
+  const speed = (t: number, b: number): number => swe.calc_ut(t, b, flags)[3]
   const end = jd + days
   const events: SkyEvent[] = []
 
@@ -138,6 +135,10 @@ export async function skyReport(jd: number, days: number, sidMode: number | null
   return { jd, retro, events, previousLunation, nextEclipses, moonLon: lon(jd, 1), sunLon: lon(jd, 0), voc: voidOfCourse(jd, lon) }
 }
 
+const VOC_BODIES = [0, 2, 3, 4, 5, 6, 7, 8, 9] // Sun, Mercury..Pluto
+/** Ptolemaic aspects as [aspect, signed Moon-planet distance]. */
+const VOC_ANGLES = [[0, 0], [60, 60], [60, -60], [90, 90], [90, -90], [120, 120], [120, -120], [180, 180]] as const
+
 /**
  * Void-of-course Moon around jd: from the Moon's last Ptolemaic aspect to a
  * planet (Sun..Pluto) until it leaves its sign.
@@ -154,33 +155,41 @@ export function voidOfCourse(jd: number, lon: (t: number, b: number) => number) 
     }
   }
   if (ingress === null) return null
-  let last = -Infinity
-  let lastBody = -1
-  let lastAspect = -1
+  const at = ingress
   const d180 = (x: number) => {
     const v = norm(x)
     return v > 180 ? v - 360 : v
   }
-  for (const body of [0, 2, 3, 4, 5, 6, 7, 8, 9]) {
-    for (const a of [0, 60, 90, 120, 180]) {
-      for (const sgn of a === 0 || a === 180 ? [1] : [1, -1]) {
-        const g = (t: number) => d180(lon(t, 1) - lon(t, body) - sgn * a)
-        let prev = g(ingress - 3)
-        for (let t = ingress - 3 + 0.1; t <= ingress + 1e-9; t += 0.1) {
-          const cur = g(Math.min(t, ingress))
-          if (Math.sign(prev) !== Math.sign(cur) && Math.abs(prev) < 20 && Math.abs(cur) < 20) {
-            const at = refine(t - 0.1, Math.min(t, ingress), (x) => g(x) > 0)
-            if (at > last && at <= ingress) {
-              last = at
-              lastBody = body
-              lastAspect = a
-            }
-          }
-          prev = cur
+  // The last aspect is what counts, so walk back from the ingress in 0.1-day steps and stop at the
+  // first step with one in it. Each moment's longitudes are read once, whatever the aspect.
+  // Steps are counted, not added up: rounding used to drop the last one, and with it any aspect in
+  // the final 2.4 hours before the ingress.
+  const ts = Array.from({ length: 31 }, (_, i) => at - (30 - i) / 10)
+  const row = (t: number) => {
+    const moon = lon(t, 1)
+    return VOC_BODIES.map((b) => moon - lon(t, b))
+  }
+  let later = row(ts[ts.length - 1])
+  for (let i = ts.length - 1; i > 0; i--) {
+    const earlier = row(ts[i - 1])
+    let last = -Infinity
+    let lastBody = -1
+    let lastAspect = -1
+    VOC_BODIES.forEach((body, k) => {
+      for (const [aspect, angle] of VOC_ANGLES) {
+        const g0 = d180(earlier[k] - angle)
+        const g1 = d180(later[k] - angle)
+        if (Math.sign(g0) === Math.sign(g1) || Math.abs(g0) >= 20 || Math.abs(g1) >= 20) continue
+        const hit = refine(ts[i - 1], ts[i], (x) => d180(lon(x, 1) - lon(x, body) - angle) > 0)
+        if (hit > last) {
+          last = hit
+          lastBody = body
+          lastAspect = aspect
         }
       }
-    }
+    })
+    if (lastBody >= 0) return { start: last, end: at, lastBody, lastAspect }
+    later = earlier
   }
-  if (!Number.isFinite(last)) return { start: ingress - 2.5, end: ingress, lastBody: -1, lastAspect: -1 }
-  return { start: last, end: ingress, lastBody, lastAspect }
+  return { start: at - 2.5, end: at, lastBody: -1, lastAspect: -1 }
 }

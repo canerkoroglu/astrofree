@@ -5,11 +5,9 @@ import { promises as fs } from 'node:fs'
 import { join } from 'node:path'
 import type { AppSettings, ChartRecord, EphemRequest, SkyEvent } from '@shared/types'
 import { meaningsFor } from '@shared/meanings'
-import { computeMany } from './ephemeris'
-import { skyReport } from './events'
+import { engine } from './engine'
 import { mainLocale, setMainLang, tm } from './i18n'
 import { getSettings, listCharts } from './store'
-import { transitSearch } from './tools'
 
 const SLOW = [4, 5, 6, 7, 8, 9] // Mars..Pluto
 const NATAL: Record<number, string> = { 0: 'sun', 1: 'moon', 2: 'mercury', 3: 'venus', 4: 'mars', 5: 'jupiter', 6: 'saturn', 7: 'uranus', 8: 'neptune', 9: 'pluto' }
@@ -46,7 +44,7 @@ function chartJd(c: ChartRecord): number {
 async function natalPoints(c: ChartRecord, settings: AppSettings): Promise<{ key: string; lon: number }[] | null> {
   const sid = settings.zodiac === 'sidereal' ? settings.sidMode : null
   const req: EphemRequest = { jdUT: chartJd(c), lat: c.place.lat, lon: c.place.lon, houseSystem: settings.houseSystem, sidMode: sid, bodies: Object.keys(NATAL).map(Number) }
-  const [r] = await computeMany([req])
+  const [r] = await engine.computeMany([req])
   if (r.error) return null
   return [...r.bodies.map((b) => ({ key: NATAL[b.id], lon: b.lon })), ...(c.timeUnknown ? [] : [{ key: 'asc', lon: r.asc }, { key: 'mc', lon: r.mc }])]
 }
@@ -93,7 +91,7 @@ async function weeklyDigest(settings: AppSettings, charts: ChartRecord[]): Promi
   const sign = (lon: number) => loc.signs[Math.floor((((lon % 360) + 360) % 360) / 30)]
 
   const lines: string[] = []
-  const sky = await skyReport(now, 7, sid)
+  const sky = await engine.skyReport(now, 7, sid)
   const text = (e: SkyEvent): string | null => {
     switch (e.kind) {
       case 'station-r':
@@ -122,7 +120,7 @@ async function weeklyDigest(settings: AppSettings, charts: ChartRecord[]): Promi
   if (me) {
     const natal = (await natalPoints(me, settings))?.filter((p) => WEEKLY_NATAL.includes(p.key))
     if (natal?.length) {
-      const hits = await transitSearch({ start: now, end: now + 7, bodies: WEEKLY_BODIES, natal, aspects: WEEKLY_ASPECTS, sidMode: sid })
+      const hits = await engine.transitSearch({ start: now, end: now + 7, bodies: WEEKLY_BODIES, natal, aspects: WEEKLY_ASPECTS, sidMode: sid })
       const exact = hits.filter((h) => h.exacts.some((x) => x.jd >= now && x.jd <= now + 7))
       // Slow planets first: their themes last longer than a week.
       exact.sort((a, b) => b.body - a.body)
@@ -171,7 +169,7 @@ async function checkOnce(): Promise<void> {
   for (const c of charts.slice(0, 200)) {
     const natal = await natalPoints(c, settings)
     if (!natal) continue
-    const hits = await transitSearch({
+    const hits = await engine.transitSearch({
       start: now,
       end: now + 3,
       bodies: SLOW,

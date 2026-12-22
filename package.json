@@ -1,7 +1,7 @@
 {
   "name": "astro-free",
   "productName": "AstroFree",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "Doğum haritası, transit ve progresyon analizi; Claude Code / Codex / Gemini / DeepSeek ile yorum ve sohbet.",
   "main": "./out/main/index.js",
   "author": {
@@ -28,6 +28,8 @@
     "test:timing": "node --no-warnings scripts/test-timing.mjs",
     "test:import": "node --no-warnings scripts/test-import.mjs",
     "test:tools": "node --no-warnings scripts/test-tools.mjs",
+    "test:chat": "node --no-warnings scripts/test-chat.mjs",
+    "test:draw": "node --no-warnings scripts/test-draw.mjs",
     "dist": "electron-vite build && electron-builder",
     "dist:mac": "electron-vite build && electron-builder --mac",
     "dist:win": "electron-vite build && electron-builder --win",
