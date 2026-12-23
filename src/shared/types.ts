@@ -205,7 +205,7 @@ export interface AppSettings {
   /** Version of the licence/disclaimer notice the user acknowledged, and when. */
   termsAccepted?: string
   termsAcceptedAt?: string
-  /** The warning at every start: when it was last accepted, and the version ticked "don't show again". */
+  /** The warning at every start: when it was last accepted, and the app version in which "don't show again" was ticked. */
   disclaimerAcceptedAt?: string
   disclaimerHidden?: string
   /** User colours for aspect lines and glyphs (hex); missing keys use the theme default. */

@@ -125,5 +125,5 @@ export const de: MeaningSet = {
     ['Rückläufig', 'Wenn ein Planet von der Erde aus rückwärts zu laufen scheint; traditionell eine Zeit des Überprüfens.']
   ],
   disclaimer:
-    'Diese Texte geben allgemeine Tendenzen aus der astrologischen Tradition wieder. Sie dienen der persönlichen Erkundung und Unterhaltung, nicht als Gewissheit oder Vorhersage, und ersetzen keine medizinische, rechtliche, psychologische oder finanzielle Beratung.'
+    'Diese Texte geben allgemeine Tendenzen aus der astrologischen Tradition wieder; sie dienen der Unterhaltung und entsprechen möglicherweise nicht der Wirklichkeit. Sie ersetzen keine medizinische, rechtliche, psychologische oder finanzielle Beratung. Ziehen Sie vor persönlichen Entscheidungen eine Fachperson zurate; die Verantwortung für Ihre Entscheidungen liegt bei Ihnen.'
 }

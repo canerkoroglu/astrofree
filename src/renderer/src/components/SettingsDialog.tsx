@@ -111,6 +111,7 @@ function About() {
         © 2026 Caner Köroğlu · {WEBSITE}.{' '}
         {t('AstroFree özgür yazılımdır; GNU Affero Genel Kamu Lisansı 3. sürüm veya sonrası koşullarıyla dağıtabilir ve değiştirebilirsiniz. Hiçbir garanti verilmez. Değiştirilmiş sürümler bu bilgiyi korumalı, farklı bir ad ve logo kullanmalıdır.')}
       </p>
+      <p className="muted small">{t('“Uygun” gösterilen günler dahil hiçbir yazı, tarih ya da yanıt bir tavsiye ya da yönlendirme değildir. Kararlarınızın ve sonuçlarının sorumluluğu size aittir; AstroFree ve geliştiricileri, yasaların izin verdiği ölçüde, sorumluluk kabul etmez.')}</p>
       <p className="muted small">
         {t('Astrolojik hesaplar, yorumlar ve yapay zekâ çıktıları kişisel keşif amaçlıdır; tıbbi, hukuki, finansal ya da başka bir profesyonel tavsiye değildir. Web sitesindeki kullanım koşulları resmi sürümler için geçerlidir.')}
       </p>

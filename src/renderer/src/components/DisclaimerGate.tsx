@@ -1,8 +1,8 @@
-// The warning shown every time the app is opened, until "Don't show again" is ticked: the texts and
-// AI answers may not be true, are for entertainment, and are no basis for personal decisions.
+// The warning shown every time the app is opened, until "Don't show again for this version" is ticked
+// (a new version asks again): the texts and AI answers may not be true, are for entertainment and are
+// no advice, and the user answers for their own decisions.
 // The app itself is not started before it is accepted, so no shortcut or menu can go around it.
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { DISCLAIMER_VERSION } from '@shared/defaults'
 import { LOCALES } from '@shared/i18n'
 import type { AppSettings } from '@shared/types'
 import App from '../App'
@@ -14,7 +14,7 @@ import Select from './Select'
 const SESSION_KEY = 'astrofree:disclaimer'
 const acceptedNow = () => {
   try {
-    return sessionStorage.getItem(SESSION_KEY) === DISCLAIMER_VERSION
+    return sessionStorage.getItem(SESSION_KEY) === '1'
   } catch {
     return false
   }
@@ -23,6 +23,7 @@ const acceptedNow = () => {
 export default function DisclaimerGate() {
   const [settings, setSettings] = useState<AppSettings | null>(null)
   const [open, setOpen] = useState(acceptedNow)
+  const [version, setVersion] = useState('')
   // An update can finish downloading while the warning is still on screen; the app is told afterwards.
   const [updateReady, setUpdateReady] = useState<string | null>(null)
   useEffect(() => (open ? undefined : window.astro.onUpdateReady(setUpdateReady)), [open])
@@ -30,10 +31,11 @@ export default function DisclaimerGate() {
   useEffect(() => {
     if (open) return
     void (async () => {
-      const [saved, charts] = await Promise.all([window.astro.settings.get(), window.astro.charts.list()])
-      if (saved.disclaimerHidden === DISCLAIMER_VERSION) return setOpen(true)
+      const [saved, charts, info] = await Promise.all([window.astro.settings.get(), window.astro.charts.list(), window.astro.info()])
+      if (saved.disclaimerHidden === info.version) return setOpen(true)
       const s = withSystemLanguage(saved, charts.length)
       if (s.theme !== 'system') document.documentElement.setAttribute('data-theme', s.theme)
+      setVersion(info.version)
       setSettings(s)
     })()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
@@ -44,13 +46,13 @@ export default function DisclaimerGate() {
 
   const accept = async (hide: boolean) => {
     try {
-      sessionStorage.setItem(SESSION_KEY, DISCLAIMER_VERSION)
+      sessionStorage.setItem(SESSION_KEY, '1')
     } catch {
       /* storage unavailable */
     }
     // The app reads the settings again when it starts, so they are written first.
     await window.astro.settings
-      .set({ ...settings, disclaimerAcceptedAt: new Date().toISOString(), disclaimerHidden: hide ? DISCLAIMER_VERSION : undefined })
+      .set({ ...settings, disclaimerAcceptedAt: new Date().toISOString(), disclaimerHidden: hide ? version : undefined })
       .catch(() => undefined)
     setOpen(true)
   }
@@ -97,6 +99,11 @@ function Disclaimer({ language, onLanguage, onAccept }: { language: string; onLa
             <li>{t('Bu uygulamadaki yazılar, yorumlar ve yapay zekâ sohbetleri gerçeği yansıtmayabilir ve hata içerebilir.')}</li>
             <li>{t('Yorumlar eğlence amaçlıdır; kesin bilgi, kehanet ya da profesyonel tavsiye değildir.')}</li>
             <li>{t('Sağlık, hukuk, para, ilişkiler ya da başka bir konuda kişisel bir karar almadan önce mutlaka alanında uzman birine danışın.')}</li>
+            <li>
+              {t(
+                '“Uygun” gösterilen günler dahil hiçbir yazı, tarih ya da yanıt bir tavsiye ya da yönlendirme değildir. Kararlarınızın ve sonuçlarının sorumluluğu size aittir; AstroFree ve geliştiricileri, yasaların izin verdiği ölçüde, sorumluluk kabul etmez.'
+              )}
+            </li>
           </ul>
         </div>
         <div className="terms-ack">
@@ -104,7 +111,7 @@ function Disclaimer({ language, onLanguage, onAccept }: { language: string; onLa
             <input ref={check} type="checkbox" checked={ok} onChange={(e) => setOk(e.target.checked)} />
             <span>
               {t(
-                'Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini ve kişisel kararlarımdan önce bir uzmana danışmam gerektiğini kabul ediyorum.'
+                'Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.'
               )}
             </span>
           </label>
@@ -112,7 +119,7 @@ function Disclaimer({ language, onLanguage, onAccept }: { language: string; onLa
         <footer className="actions">
           <label className="terms-check">
             <input type="checkbox" checked={hide} onChange={(e) => setHide(e.target.checked)} />
-            <span>{t('Bir daha gösterme')}</span>
+            <span>{t('Bu sürümde bir daha gösterme')}</span>
           </label>
           <span className="grow" />
           <button type="submit" className="primary" disabled={!ok || busy}>

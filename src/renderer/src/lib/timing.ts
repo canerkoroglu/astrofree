@@ -320,6 +320,6 @@ export function timingText(
   }
 
   if (transits) out.push(transits)
-  out.push(t('Not: Bu tarihler yalnızca geleneksel ölçütlere göre hesaplanmıştır; kesinlik taşımaz ve kişinin kendi koşulları her zaman önce gelir.'))
+  out.push(t('Not: Bu tarihler yalnızca geleneksel ölçütlere göre hesaplanmıştır; kesinlik taşımaz ve kişinin kendi koşulları her zaman önce gelir. Yanıtta bunlar tavsiye olarak değil, gelenekte uygun sayılan günler olarak aktarılır ve kararın kişiye ait olduğu belirtilir.'))
   return out.join('\n')
 }

@@ -211,5 +211,5 @@ export const tr: MeaningSet = {
     ['Retro', 'Bir gezegenin Dünya\'dan bakıldığında geri gidiyormuş gibi görünmesi; geleneksel olarak gözden geçirme dönemleri sayılır.']
   ],
   disclaimer:
-    'Bu metinler astroloji geleneğindeki genel eğilimleri aktarır; kişisel keşif ve eğlence amaçlıdır, kesin bilgi ya da kehanet değildir. Tıbbi, hukuki, psikolojik veya finansal tavsiye yerine geçmez.'
+    'Bu metinler astroloji geleneğindeki genel eğilimleri aktarır; eğlence amaçlıdır ve gerçeği yansıtmayabilir. Tıbbi, hukuki, psikolojik veya finansal tavsiye yerine geçmez. Kişisel kararlar almadan önce bir uzmana danışın; kararlarınızın sorumluluğu size aittir.'
 }

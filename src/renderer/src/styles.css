@@ -4072,7 +4072,7 @@ button.head-edit {
   background: var(--paper);
 }
 .modal.disclaimer {
-  width: min(600px, calc(100vw - 32px));
+  width: min(700px, calc(100vw - 32px));
 }
 .disclaimer-head {
   display: flex;
@@ -4089,8 +4089,8 @@ button.head-edit {
   gap: var(--s3);
   margin: var(--s3) 0 0;
   padding-left: 20px;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.5;
 }
 .disclaimer .terms-ack {
   margin-top: 0;
@@ -5028,6 +5028,9 @@ button.gd-day {
 }
 .gd-note {
   margin-top: 14px;
+}
+.gd-warning {
+  margin: 0 0 12px;
 }
 /* Amatör / Profesyonel switch in the toolbar */
 .tg-mode button {

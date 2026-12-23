@@ -269,6 +269,11 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
       {error && <p className="error small">{error}</p>}
       {!ready && !error && <p className="muted">{t('Hesaplanıyor…')}</p>}
 
+      <p className="reading-disclaimer gd-warning" role="note">
+        {t('Bahçe ve saç notları geleneksel Ay takvimlerinden derlenmiştir; bilimsel bir dayanağı yoktur ve bir tavsiye değildir.')}{' '}
+        {t('Bir işi hangi gün yapacağınıza siz karar verirsiniz; kararınızın ve sonuçlarının sorumluluğu size aittir. Önemli konularda bir uzmana danışın.')}
+      </p>
+
       {ready && (
         <div className="gd-layout">
           <div className="gd-months">
@@ -289,7 +294,6 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
           </div>
         </div>
       )}
-      <p className="muted small gd-note">{t('Bahçe ve saç notları geleneksel Ay takvimlerinden derlenmiştir; bilimsel bir dayanağı yoktur ve bir tavsiye değildir.')}</p>
 
       {printing &&
         ready &&
@@ -300,7 +304,9 @@ export default function MoonCalendar({ tz, lat, lon, settings, onAsk }: Props) {
             </h2>
             {grid}
             {summary}
-            <p className="small">{t('Bahçe ve saç notları geleneksel Ay takvimlerinden derlenmiştir; bilimsel bir dayanağı yoktur ve bir tavsiye değildir.')}</p>
+            <p className="small">
+              {t('Bahçe ve saç notları geleneksel Ay takvimlerinden derlenmiştir; bilimsel bir dayanağı yoktur ve bir tavsiye değildir.')} {t('Bir işi hangi gün yapacağınıza siz karar verirsiniz; kararınızın ve sonuçlarının sorumluluğu size aittir. Önemli konularda bir uzmana danışın.')}
+            </p>
             <p className="small">AstroFree · astrofree.cklabs.tr</p>
           </div>,
           document.body

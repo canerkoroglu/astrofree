@@ -588,7 +588,7 @@ export default function ChatPanel({ chatKey, context, live = false, layers, sett
             </span>
           </div>
         </div>
-        <div className="ai-disclaimer">{t('Yapay zekâ yanıtları hata içerebilir; kişisel keşif amaçlıdır, kesin bilgi ya da profesyonel tavsiye değildir.')}</div>
+        <div className="ai-disclaimer">{t('Yapay zekâ hata yapabilir. Yanıtlar eğlence amaçlıdır; kişisel kararlar almadan önce bir uzmana danışın.')}</div>
         {showCtx && <pre className="ctx">{lastKb ? `${context}\n\n${lastKb}` : context}</pre>}
       </div>
     </div>

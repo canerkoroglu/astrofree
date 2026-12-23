@@ -1,4 +1,5 @@
 import { t } from '../lib/i18n'
+import { M } from '../lib/meanings'
 import type { AppSettings, ChartRecord, Interpretation } from '@shared/types'
 import type { Pattern } from '../lib/patterns'
 import type { Computed } from '../lib/chart'
@@ -46,7 +47,8 @@ export default function PrintReport({
             ))}
         </section>
       )}
-      <p className="print-foot">{t('Astrolojik yorumlar kişisel keşif amaçlıdır; kesin bilgi ya da tıbbi, hukuki, psikolojik veya finansal tavsiye değildir.')}</p>
+      <p className="print-foot">{M().disclaimer}</p>
+      {interpretations.length > 0 && <p className="print-foot">{t('Yapay zekâ hata yapabilir. Yanıtlar eğlence amaçlıdır; kişisel kararlar almadan önce bir uzmana danışın.')}</p>}
       <p className="print-foot">AstroFree · Swiss Ephemeris</p>
     </div>
   )

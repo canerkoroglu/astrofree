@@ -125,5 +125,5 @@ export const fr: MeaningSet = {
     ['Rétrograde', 'Quand une planète semble reculer vue de la Terre ; traditionnellement, un temps de révision.']
   ],
   disclaimer:
-    'Ces textes décrivent des tendances générales de la tradition astrologique. Ils servent à l’exploration personnelle et au divertissement, non à la certitude ou à la prédiction, et ne remplacent pas un conseil médical, juridique, psychologique ou financier.'
+    'Ces textes décrivent des tendances générales de la tradition astrologique ; ils sont destinés au divertissement et peuvent ne pas refléter la réalité. Ils ne remplacent pas un conseil médical, juridique, psychologique ou financier. Consultez un spécialiste avant toute décision personnelle ; la responsabilité de vos décisions vous appartient.'
 }

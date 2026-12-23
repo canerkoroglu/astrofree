@@ -139,8 +139,10 @@ export default function GoodDays({ natal, tz, lon, settings, onAsk }: Props) {
       ]
     }
     const note = t('Geleneksel ölçütlere göre hesaplanmıştır; kesinlik taşımaz. AstroFree')
+    // The entry is read in another program, away from this screen: it carries the warning itself.
+    const warning = `${t('Bu tarihler yalnızca geleneksel seçim astrolojisi ölçütlerine göre hesaplanmıştır; bilimsel bir dayanağı yoktur, eğlence amaçlıdır ve bir tavsiye değildir.')} ${t('Bir işi hangi gün yapacağınıza siz karar verirsiniz; kararınızın ve sonuçlarının sorumluluğu size aittir. Önemli konularda bir uzmana danışın.')} AstroFree`
     const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//AstroFree//Uygun Gunler//EN', 'CALSCALE:GREGORIAN']
-    for (const b of best) lines.push(...ev(b.day.jd, b.day.jd, t('{topic} için uygun olabilir', { topic: label }), `${b.notes.join('; ')}\n${note}`, `${topic}-${ymd(local(b.day.jd))}`))
+    for (const b of best) lines.push(...ev(b.day.jd, b.day.jd, t('{topic} için uygun olabilir', { topic: label }), `${b.notes.join('; ')}\n\n${warning}`, `${topic}-${ymd(local(b.day.jd))}`))
     for (const p of periods)
       if (p.from && p.to) lines.push(...ev(p.from, p.to, t('{p} retro', { p: bodyName(p.body) }), note, `retro-${p.body}-${ymd(local(p.from))}`))
     for (const e of eclipses) lines.push(...ev(e.jd, e.jd, e.solar ? t('Güneş tutulması') : t('Ay tutulması'), note, `eclipse-${ymd(local(e.jd))}`))
@@ -192,6 +194,10 @@ export default function GoodDays({ natal, tz, lon, settings, onAsk }: Props) {
 
       {ready && (
         <>
+          <p className="reading-disclaimer gd-warning" role="note">
+            {t('Bu tarihler yalnızca geleneksel seçim astrolojisi ölçütlerine göre hesaplanmıştır; bilimsel bir dayanağı yoktur, eğlence amaçlıdır ve bir tavsiye değildir.')}{' '}
+            {t('Bir işi hangi gün yapacağınıza siz karar verirsiniz; kararınızın ve sonuçlarının sorumluluğu size aittir. Önemli konularda bir uzmana danışın.')}
+          </p>
           {todayScore && (
             <div className={`gd-today ${todayScore.reasons.length ? 'no' : 'yes'}`}>
               <strong>{t('Bugün')}:</strong> {verdict(todayScore)}
@@ -300,9 +306,6 @@ export default function GoodDays({ natal, tz, lon, settings, onAsk }: Props) {
               </details>
             </div>
           </div>
-          <p className="muted small gd-note">
-            {t('Bu günler yalnızca geleneksel seçim astrolojisi ölçütlerine göre hesaplanmıştır; kesinlik taşımaz ve bir tavsiye değildir. Kararlarınızda kendi koşullarınız her zaman önce gelir.')}
-          </p>
         </>
       )}
     </div>

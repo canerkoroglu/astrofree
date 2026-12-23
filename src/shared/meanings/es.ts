@@ -125,5 +125,5 @@ export const es: MeaningSet = {
     ['Retrógrado', 'Cuando un planeta parece moverse hacia atrás visto desde la Tierra; tradicionalmente, un tiempo de revisión.']
   ],
   disclaimer:
-    'Estos textos describen tendencias generales de la tradición astrológica. Son para la exploración personal y el entretenimiento, no certezas ni predicciones, y no sustituyen el consejo médico, legal, psicológico o financiero.'
+    'Estos textos describen tendencias generales de la tradición astrológica; tienen fines de entretenimiento y pueden no reflejar la realidad. No sustituyen el consejo médico, legal, psicológico o financiero. Consulte a un experto antes de tomar decisiones personales; la responsabilidad de sus decisiones es suya.'
 }

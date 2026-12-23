@@ -126,5 +126,5 @@ export const en: MeaningSet = {
     ['Retrograde', 'When a planet appears to move backwards as seen from Earth; traditionally a time of review.']
   ],
   disclaimer:
-    'These texts describe general tendencies from the astrological tradition. They are for personal exploration and entertainment, not certainty or prediction, and are not a substitute for medical, legal, psychological or financial advice.'
+    'These texts describe general tendencies from the astrological tradition; they are for entertainment and may not reflect reality. They are not a substitute for medical, legal, psychological or financial advice. Consult an expert before making personal decisions; the responsibility for your decisions is yours.'
 }

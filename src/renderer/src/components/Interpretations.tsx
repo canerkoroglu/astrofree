@@ -32,7 +32,7 @@ export default function Interpretations({
   }
   return (
     <div className="interp">
-      <p className="ai-disclaimer">{t('Kaydedilen yorumlar kişisel keşif amaçlıdır; kesin bilgi ya da profesyonel tavsiye değildir.')}</p>
+      <p className="ai-disclaimer">{t('Yapay zekâ hata yapabilir. Yanıtlar eğlence amaçlıdır; kişisel kararlar almadan önce bir uzmana danışın.')}</p>
       {[...items]
         .sort((a, b) => b.createdAt - a.createdAt)
         .map((it) => (

@@ -8,6 +8,43 @@ export interface WhatsNew {
 // i18n-ignore-start (each entry carries its own translations)
 export const WHATS_NEW: WhatsNew[] = [
   {
+    version: '0.8.2',
+    items: {
+      tr: [
+        'Genel sorumluluk reddi: “uygun” gösterilen günler dahil hiçbir yazı, tarih ya da yanıt tavsiye değildir; kararların sorumluluğu size aittir. Uygun Günler, Zaman Seçimi ve Ay Takvimi’nde tarihlerin üstünde, takvime aktarılan uygun günlerde ve PDF’lerde de yazar.',
+        'Açılış uyarısı her yeni sürümde bir kez daha onay ister; “Bu sürümde bir daha gösterme” işaretlenebilir.'
+      ],
+      en: [
+        'General disclaimer: no text, date or answer, including days shown as “suitable”, is advice; the responsibility for your decisions is yours. It also appears above the dates in Good Days, Electional Search and the Moon Calendar, in suitable days exported to your calendar and in PDFs.',
+        'The notice at start asks for your acceptance again with each new version; you can tick “Don’t show again for this version”.'
+      ],
+      es: [
+        'Descargo de responsabilidad general: ningún texto, fecha o respuesta, incluidos los días mostrados como «favorables», es un consejo; la responsabilidad de sus decisiones es suya. También aparece sobre las fechas en las pantallas de días favorables, búsqueda de momentos y calendario lunar, en los días exportados a su calendario y en los PDF.',
+        'El aviso inicial vuelve a pedir su aceptación con cada nueva versión; puede marcar «No volver a mostrar en esta versión».'
+      ],
+      pt: [
+        'Isenção geral de responsabilidade: nenhum texto, data ou resposta, incluindo os dias mostrados como “favoráveis”, é um conselho; a responsabilidade pelas suas decisões é sua. Também aparece acima das datas nas telas de dias favoráveis, busca de momentos e calendário lunar, nos dias exportados para a sua agenda e nos PDFs.',
+        'O aviso inicial pede sua aceitação novamente a cada nova versão; você pode marcar “Não mostrar novamente nesta versão”.'
+      ],
+      de: [
+        'Allgemeiner Haftungsausschluss: Kein Text, kein Termin und keine Antwort ist eine Empfehlung, auch nicht die als „günstig“ angezeigten Tage; die Verantwortung für Ihre Entscheidungen liegt bei Ihnen. Er steht auch über den Terminen bei den günstigen Tagen, der Zeitwahl und im Mondkalender, in exportierten günstigen Tagen und in PDFs.',
+        'Der Hinweis beim Start verlangt bei jeder neuen Version erneut Ihre Zustimmung; Sie können „In dieser Version nicht mehr anzeigen“ ankreuzen.'
+      ],
+      fr: [
+        'Clause générale de non-responsabilité : aucun texte, aucune date et aucune réponse, y compris les jours présentés comme « favorables », ne constitue un conseil ; la responsabilité de vos décisions vous appartient. Elle figure aussi au-dessus des dates dans les jours favorables, la recherche de moments et le calendrier lunaire, dans les jours exportés vers votre agenda et dans les PDF.',
+        'L’avertissement au démarrage redemande votre accord à chaque nouvelle version ; vous pouvez cocher « Ne plus afficher pour cette version ».'
+      ],
+      ru: [
+        'Общий отказ от ответственности: никакой текст, дата или ответ, включая дни, показанные как «подходящие», не является советом; ответственность за решения лежит на вас. Он также указан над датами в подходящих днях, выборе времени и лунном календаре, в днях, экспортированных в календарь, и в PDF.',
+        'Предупреждение при запуске снова запрашивает согласие с каждой новой версией; можно отметить «Больше не показывать в этой версии».'
+      ],
+      hi: [
+        'सामान्य अस्वीकरण: “अनुकूल” दिखाए गए दिनों सहित कोई भी पाठ, तारीख़ या उत्तर सलाह नहीं है; आपके निर्णयों की ज़िम्मेदारी आपकी है। यह अनुकूल दिनों, समय चयन और चंद्र कैलेंडर में तारीख़ों के ऊपर, आपके कैलेंडर में निर्यात किए गए अनुकूल दिनों में और PDF में भी लिखा है।',
+        'शुरुआती सूचना हर नए संस्करण में फिर से आपकी स्वीकृति माँगती है; आप “इस संस्करण में फिर न दिखाएँ” चुन सकते हैं।'
+      ]
+    }
+  },
+  {
     version: '0.8.1',
     items: {
       tr: [

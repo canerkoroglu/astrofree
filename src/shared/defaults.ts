@@ -109,9 +109,6 @@ export const DEFAULT_ASPECTS: Record<AspectKey, AspectSetting> = {
 /** Bump when NOTICE.md's terms change: everyone is asked to acknowledge them again. */
 export const TERMS_VERSION = '2026-11-03'
 
-/** Bump when the warning shown at every start changes: "don't show again" then counts for the old text only. */
-export const DISCLAIMER_VERSION = '1'
-
 export const DEFAULT_SETTINGS: AppSettings = {
   settingsVersion: 5,
   mode: 'amateur',

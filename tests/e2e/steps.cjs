@@ -192,6 +192,7 @@ function steps({ ai, tmp, mock }) {
   step('mode amateur check', `window.astro.settings.get().then(s=>{const tabs=[...document.querySelectorAll('.view-tabs button')].map(b=>b.textContent);const layers=[...document.querySelectorAll('.rail-layers .rail-lbl')].map(b=>b.textContent);return ok('Amatör mod: sade sekmeler ve katmanlar, yanıt düzeyi de Amatör',s.mode==='amateur'&&s.ai.level==='amateur'&&tabs.some(x=>x.startsWith('Uygun Günler'))&&!tabs.some(x=>x.startsWith('Transit Takvimi')||x.startsWith('Grafik Efemeris'))&&layers.join(',')==='Transit,Sinastri'&&!document.querySelector('.tg-harmonic'),tabs.join(',')+' | '+layers.join(','))})`)
   step('good days', `c('.view-tabs button','Uygun Günler')`, 3500)
   step('good days check', `ok('Uygun Günler: ay takvimi ve öne çıkan günler',document.querySelectorAll('.gd-month').length>=3&&document.querySelectorAll('.gd-day.best').length>=1&&!!document.querySelector('.gd-today'),document.querySelectorAll('.gd-month').length+' ay, '+document.querySelectorAll('.gd-day.best').length+' öne çıkan')`)
+  step('good days warning', `ok('Uygun Günler: tarihlerin üstünde sorumluluk uyarısı',/tavsiye değildir[^]*sorumluluğu size aittir/.test(document.querySelector('.good-days .gd-warning')?.innerText||''))`)
   step('good days year', `c('.gd-range button','12 ay')`, 4000)
   step('good days year check', `ok('Uygun Günler: 12 aylık aralık',document.querySelectorAll('.gd-month').length>=12&&document.querySelectorAll('.gd-day.best').length>=4)`)
   step('good days pick', `(()=>{document.querySelector('.gd-day.best').click();return 1})()`, 400)
@@ -224,6 +225,7 @@ function steps({ ai, tmp, mock }) {
   step('moon check', `(()=>{const d=document.querySelectorAll('.moon-day');const ex=document.querySelectorAll('.moon-day.exact');return ok('Ay Takvimi: ayın tüm günleri, evre anları ve evre listesi',d.length>=28&&d.length<=31&&ex.length>=3&&document.querySelectorAll('.moon-list li').length>=3,d.length+' gün, '+ex.length+' evre')})()`)
   step('moon day', `(()=>{document.querySelectorAll('.moon-day')[10].click();return 1})()`, 400)
   step('moon detail', `ok('Ay Takvimi: gün ayrıntısı (burç, bahçe notu)',/Ay .* burcunda/.test(document.querySelector('.moon-cal .gd-side')?.innerText||'')&&/günü/.test(document.querySelector('.moon-cal .gd-side')?.innerText||''))`)
+  step('moon warning', `ok('Ay Takvimi: sorumluluk uyarısı',/tavsiye değildir[^]*sorumluluğu size aittir/.test(document.querySelector('.moon-cal .gd-warning')?.innerText||''))`)
   step('moon next', `(()=>{c('.moon-cal .bday-nav button','▶');return 1})()`, 3000)
   step('moon next check', `ok('Ay Takvimi: sonraki aya geçiliyor',document.querySelectorAll('.moon-day').length>=28&&!!document.querySelector('.moon-cal .bday-nav .link'))`)
   // Tonight's sky.

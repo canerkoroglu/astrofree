@@ -187,6 +187,10 @@ export default function ElectionalSearch({
 
       {res && (
         <section className="el-results">
+          <p className="reading-disclaimer gd-warning" role="note">
+            {t('Bu tarihler yalnızca geleneksel seçim astrolojisi ölçütlerine göre hesaplanmıştır; bilimsel bir dayanağı yoktur, eğlence amaçlıdır ve bir tavsiye değildir.')}{' '}
+            {t('Bir işi hangi gün yapacağınıza siz karar verirsiniz; kararınızın ve sonuçlarının sorumluluğu size aittir. Önemli konularda bir uzmana danışın.')}
+          </p>
           <div className="el-res-head">
             <h3>
               {t('{n} uygun aralık', { n: res.length })} <span className="muted small">— {describe() || t('koşul yok')}</span>
