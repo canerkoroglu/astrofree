@@ -244,13 +244,6 @@ h2 {
   background: var(--panel);
   min-height: 0;
 }
-.side-actions {
-  display: flex;
-  gap: 6px;
-}
-.side-actions button {
-  flex: 1;
-}
 .search {
   width: 100%;
 }
@@ -516,17 +509,6 @@ table.grid td.empty {
   display: flex;
   flex-direction: column;
   height: 100%;
-}
-.chat-head {
-  display: flex;
-  gap: 6px;
-  padding: 10px 10px 4px;
-}
-.chat-head select {
-  flex: 1.2;
-}
-.chat-head input {
-  flex: 1;
 }
 .chat-status {
   padding: 0 12px 6px;
@@ -798,10 +780,6 @@ table.grid td.empty {
   font-size: 12px;
   flex-shrink: 0;
 }
-.sky-head {
-  font-weight: 700;
-  margin-bottom: 2px;
-}
 .sky-sub {
   margin-top: 8px;
   font-size: 11px;
@@ -809,42 +787,6 @@ table.grid td.empty {
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.4px;
-}
-.sky-retro {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-.sky-retro .link {
-  padding: 0 2px;
-  font-size: 12px;
-}
-.sky-events {
-  list-style: none;
-  margin: 2px 0 0;
-  padding: 0;
-}
-.sky-events button {
-  display: grid;
-  grid-template-columns: 74px 18px 1fr;
-  gap: 4px;
-  width: 100%;
-  text-align: left;
-  border: none;
-  background: none;
-  padding: 2px 0;
-  white-space: normal;
-  border-radius: 4px;
-}
-.sky-events button:hover {
-  background: var(--panel-2);
-}
-.sky-events .when {
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.sky-events .ev.station-r {
-  color: var(--error);
 }
 
 /* ---- natal info ---- */
@@ -1050,24 +992,6 @@ tr.current td {
 }
 
 /* ---- sky extras ---- */
-.sky-voc {
-  margin-top: 4px;
-  font-size: 12px;
-}
-.sky-voc.on {
-  color: var(--warn);
-  font-weight: 600;
-}
-.sky-voc .link {
-  padding: 0 2px;
-  font-size: 12px;
-}
-.sky-hours {
-  margin-top: 4px;
-}
-.sky-hours summary {
-  cursor: pointer;
-}
 .hours-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1282,9 +1206,6 @@ table.cal td {
 }
 .dtf-head select {
   flex: 1;
-}
-.dtf-year {
-  width: 72px;
 }
 .dtf-grid {
   display: grid;
@@ -1739,10 +1660,6 @@ table.cal td {
   padding: 24px 10px;
   flex-direction: column !important;
 }
-.empty-icon {
-  font-size: 26px;
-  color: var(--accent);
-}
 .badge {
   display: inline-block;
   font-size: 11px;
@@ -2148,9 +2065,6 @@ textarea {
   box-shadow: none;
   border-radius: 999px;
 }
-.empty-icon {
-  color: var(--muted);
-}
 .switch input:checked {
   background: var(--positive);
 }
@@ -2351,10 +2265,6 @@ textarea {
   padding-left: 18px;
   font-size: 14px;
   line-height: 1.7;
-}
-.rel-actions {
-  display: inline-flex;
-  gap: 4px;
 }
 
 /* ---- electional + graphic ephemeris ---- */
@@ -2605,9 +2515,6 @@ textarea {
   gap: var(--s3);
   padding: var(--s5) var(--s4);
 }
-.side-actions {
-  gap: var(--s2);
-}
 .chart-list {
   margin: 0 calc(-1 * var(--s2));
 }
@@ -2770,10 +2677,6 @@ table.ni th {
 }
 
 /* chat */
-.chat-head {
-  padding: var(--s5) var(--s5) var(--s2);
-  gap: var(--s2);
-}
 .composer-row select.chat-level {
   flex-shrink: 0;
 }
@@ -3022,12 +2925,6 @@ td.good, td.num.good, .tag.good { color: var(--good); }
   white-space: nowrap;
   padding: 0 var(--s2);
 }
-.icon-btn {
-  min-width: 36px;
-  padding: 4px 8px;
-  font-size: 16px;
-  line-height: 1;
-}
 /* Narrower windows: drop the least needed controls first. */
 @container timebar (max-width: 1460px) {
   .timebar .tb-speed {
@@ -3059,30 +2956,12 @@ td.good, td.num.good, .tag.good { color: var(--good); }
   flex-shrink: 0;
   white-space: nowrap;
 }
-.tgroup {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s2);
-  padding-left: var(--s4);
-  border-left: 1px solid var(--line);
-  flex-shrink: 0;
-}
-.toolbar .tgroup.seg {
-  gap: 2px;
-}
-.toolbar .tgroup select {
-  width: auto;
-  flex: none;
-}
 .tg-harmonic {
   min-width: 118px;
 }
 .tg-house {
   min-width: 120px;
   max-width: 170px;
-}
-.tg-partner {
-  max-width: 160px;
 }
 .toolbar > .tb-zone {
   flex-shrink: 0;
@@ -3092,9 +2971,6 @@ td.good, td.num.good, .tag.good { color: var(--good); }
 }
 .tb-now {
   margin-left: auto;
-}
-.toolbar .lbl-icon {
-  display: none;
 }
 @container toolbar (max-width: 1640px) {
   .brand-name {
@@ -3106,20 +2982,7 @@ td.good, td.num.good, .tag.good { color: var(--good); }
     display: none;
   }
 }
-@container toolbar (max-width: 1460px) {
-  .toolbar .lbl-icon {
-    display: inline;
-  }
-  .toolbar .lbl-text {
-    display: none;
-  }
-}
 @container toolbar (max-width: 1600px) {
-  .tg-layers button {
-    padding-left: 8px;
-    padding-right: 8px;
-    font-size: 13px;
-  }
   .tg-house {
     min-width: 0;
     max-width: 130px;
@@ -3131,14 +2994,6 @@ td.good, td.num.good, .tag.good { color: var(--good); }
 @container toolbar (max-width: 1060px) {
   .toolbar {
     gap: var(--s2);
-  }
-  .toolbar .tgroup {
-    padding-left: var(--s2);
-  }
-  .tg-layers button {
-    padding-left: 6px;
-    padding-right: 6px;
-    font-size: 12px;
   }
 }
 
@@ -3706,18 +3561,9 @@ button {
   }
 }
 @container toolbar (max-width: 1060px) {
-  .toolbar .tg-layers button {
-    padding-left: 7px;
-    padding-right: 7px;
-    font-size: 12px;
-  }
   .toolbar .tg-house {
     max-width: 120px;
   }
-}
-.toolbar .lbl-icon {
-  font-size: 17px;
-  line-height: 1;
 }
 
 /* ---- chart header: edit beside the name, export in a menu, save only when there is something to save ---- */
@@ -3839,32 +3685,6 @@ button.head-edit {
 /* list row actions float over the card so names keep their full width */
 .chart-list .item-row {
   position: relative;
-}
-.chart-list .row-actions {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  display: none;
-  gap: 2px;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--panel);
-  border: 1px solid var(--line);
-}
-.chart-list li:hover .row-actions,
-.chart-list li:focus-within .row-actions {
-  display: inline-flex;
-}
-.chart-list .row-actions .x {
-  visibility: visible;
-  min-height: 24px;
-  min-width: 24px;
-  padding: 0 6px;
-  border-radius: 999px;
-}
-.chart-list .row-actions .x:hover {
-  background: var(--panel-2);
-  color: var(--ink);
 }
 
 /* ---- quick tooltip: any element with data-tip shows it right under itself, at once ---- */
@@ -4186,10 +4006,6 @@ button.head-edit {
   gap: 2px 10px;
   align-items: baseline;
 }
-.chat-status-actions {
-  display: inline-flex;
-  gap: 10px;
-}
 .ai-guide-link {
   margin: 0 0 10px;
   color: var(--muted);
@@ -4399,68 +4215,10 @@ button.head-edit {
 .sidebar .chart-list.side-pane {
   flex: 1 1 auto;
 }
-.sidebar .side-sky {
-  flex: 1 1 0;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-}
-.sidebar .side-sky.folded {
-  flex: 0 0 auto;
-  border-top: 1px solid var(--line);
-  margin-top: var(--s2);
-}
-.side-pane-head {
-  flex: none;
-}
-.side-pane-body {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-}
 .sidebar .sky {
   overflow: visible;
   max-height: none;
   margin: 0;
-}
-.side-split {
-  flex: none;
-  height: 14px;
-  margin: 2px 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: row-resize;
-  touch-action: none;
-  border-radius: 6px;
-  outline-offset: -2px;
-}
-.side-split span {
-  display: block;
-  width: 100%;
-  height: 1px;
-  background: var(--line-strong);
-  position: relative;
-}
-.side-split span::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -2px;
-  width: 36px;
-  height: 5px;
-  margin-left: -18px;
-  border-radius: 3px;
-  background: var(--line-strong);
-}
-.side-split:hover span,
-.side-split:hover span::after,
-.side-split.dragging span,
-.side-split.dragging span::after,
-.side-split:focus-visible span::after {
-  background: var(--accent);
 }
 .sec-toggle {
   display: inline-flex;
@@ -4505,13 +4263,6 @@ button.head-edit {
 }
 
 /* sky panel header: fold toggle + expand to the main area */
-.side-pane-head {
-  display: flex;
-  align-items: center;
-}
-.side-pane-head .sec-toggle {
-  flex: 1;
-}
 .sky-expand {
   border: 1px solid var(--line);
   background: none;
@@ -4743,26 +4494,6 @@ button.head-edit {
 }
 .chat-sessions > button {
   flex: none;
-}
-.chat-sessions .session-count {
-  white-space: nowrap;
-}
-.chat-sessions .icon-btn {
-  border: none;
-  background: none;
-  padding: 2px 6px;
-  min-height: 0;
-  color: var(--muted);
-  border-radius: 6px;
-}
-.chat-sessions .icon-btn:hover:not(:disabled) {
-  background: var(--panel-2);
-  color: var(--ink);
-}
-.chat-sessions .small-btn {
-  padding: 3px 10px;
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .token-meter {
@@ -5031,10 +4762,6 @@ button.gd-day {
 }
 .gd-warning {
   margin: 0 0 12px;
-}
-/* Amatör / Profesyonel switch in the toolbar */
-.tg-mode button {
-  font-size: 12px;
 }
 
 /* ---- Doğum günü raporu ---------------------------------------------------- */
@@ -5306,12 +5033,6 @@ button.moon-day {
 .night-times {
   margin: 4px 0 10px;
 }
-.night-layout {
-  display: grid;
-  grid-template-columns: minmax(180px, 240px) 1fr;
-  gap: 16px;
-  align-items: start;
-}
 .night-list ul {
   list-style: none;
   padding: 0;
@@ -5339,22 +5060,7 @@ button.moon-day {
   fill: #e8e9f3;
   font-size: 8.5px;
 }
-.dome-body {
-  fill: #fff3c4;
-}
-.dome-body.b1 {
-  fill: #f4f4f4;
-}
-.dome-body.b4 {
-  fill: #ff8a65;
-}
-.dome-body.b3 {
-  fill: #ffffff;
-}
 @media (max-width: 640px) {
-  .night-layout {
-    grid-template-columns: 1fr;
-  }
   .night-dome {
     max-width: 240px;
     margin: 0 auto;
@@ -5384,26 +5090,6 @@ button.moon-day {
   display: flex;
   flex-direction: column;
 }
-.people-soon {
-  display: grid;
-  gap: 4px;
-  padding: 8px 10px;
-  margin-bottom: 8px;
-  border-radius: 8px;
-  background: var(--panel-2);
-}
-.people-filters,
-.people-bulk {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: center;
-  margin-bottom: 6px;
-}
-.people-filters .search {
-  flex: 1 1 220px;
-}
-.people-bulk .grow,
 .import-opts .grow {
   flex: 1;
 }
@@ -5464,13 +5150,6 @@ button.people-row {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-.people-counts {
-  grid-row: 1 / span 2;
-  grid-column: 2;
-  display: flex;
-  gap: 8px;
-  align-self: center;
 }
 .client-card {
   overflow: auto;
@@ -5629,19 +5308,6 @@ label.inline {
 }
 
 /* ---- Kenar çubuğu düğmeleri: iki sütun, sütun genişliğini hiçbir zaman aşmaz ---- */
-.sidebar .side-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s2);
-}
-.sidebar .side-actions button {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  padding-left: 8px;
-  padding-right: 8px;
-}
 .sidebar {
   min-width: 0;
   overflow: hidden;
@@ -5652,24 +5318,8 @@ label.inline {
   flex-wrap: wrap;
   row-gap: var(--s2);
 }
-.toolbar .chat-lbl {
-  display: inline;
-}
-.toolbar .chat-ico {
-  display: none;
-}
 @container toolbar (max-width: 1500px) {
-  .toolbar .chat-lbl {
-    display: none;
-  }
-  .toolbar .chat-ico {
-    display: inline;
-  }
   .toolbar button.toggle {
-    padding-left: 10px;
-    padding-right: 10px;
-  }
-  .tg-mode button {
     padding-left: 10px;
     padding-right: 10px;
   }
@@ -5802,20 +5452,6 @@ label.inline {
   font-size: 18px;
   font-family: var(--num-font);
 }
-.night-layout {
-  grid-template-columns: minmax(240px, 320px) 1fr;
-  gap: var(--s6);
-}
-.night-fig {
-  margin: 0;
-  display: grid;
-  gap: var(--s2);
-  position: sticky;
-  top: 0;
-}
-.night-fig figcaption {
-  text-align: center;
-}
 .night-list > ul {
   gap: var(--s3);
 }
@@ -5882,14 +5518,6 @@ label.inline {
   stroke-width: 0.6;
 }
 @media (max-width: 760px) {
-  .night-layout {
-    grid-template-columns: 1fr;
-  }
-  .night-fig {
-    position: static;
-    max-width: 300px;
-    margin: 0 auto;
-  }
   .night-times {
     grid-template-columns: 1fr;
   }
@@ -6313,9 +5941,6 @@ button.rail-btn.on .rail-badge:not(.plain) {
   border-color: var(--layer);
   color: var(--panel);
 }
-button.rail-chat.on .rail-badge {
-  filter: none;
-}
 .rail-mode {
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -6336,10 +5961,6 @@ button.rail-chat.on .rail-badge {
   background: var(--panel-2);
   color: var(--ink);
   font-weight: 700;
-}
-.rail-bottom {
-  border-top: 1px solid var(--line);
-  padding-top: var(--s2);
 }
 /* the top bar now holds only the chart options and the time zone */
 .toolbar {
@@ -6584,51 +6205,6 @@ button.rail-btn {
 .tb-chat.on {
   background: color-mix(in srgb, var(--accent) 16%, transparent);
   border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-
-/* ---- Sinastri partneri: aranabilir seçim ---- */
-.pp {
-  position: relative;
-}
-.pp-input {
-  width: 100%;
-  font-size: 12px;
-  padding: 6px 8px;
-}
-.pp-list {
-  position: fixed;
-  z-index: 60;
-  width: 260px;
-  max-height: 320px;
-  overflow: auto;
-  margin: 0;
-  padding: var(--s1);
-  list-style: none;
-  background: var(--panel);
-  border: 1px solid var(--line-strong);
-  border-radius: 10px;
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.18);
-}
-.pp-list li {
-  display: flex;
-  flex-direction: column;
-  padding: 6px 8px;
-  border-radius: 7px;
-  cursor: pointer;
-}
-.pp-list li .nm {
-  font-weight: 600;
-  font-size: 13px;
-}
-.pp-list li.hi {
-  background: var(--panel-2);
-}
-.pp-list li.on .nm::after {
-  content: ' ✓';
-  color: var(--accent);
-}
-.pp-list .pp-none {
-  cursor: default;
 }
 
 /* the shared "button.on" underline style does not suit round icon and menu buttons */
@@ -7175,37 +6751,7 @@ button.partner-card .avatar {
   font-size: 13px;
 }
 
-/* ---- Harita seçenekleri: harmonik adım düğmesi ve uygulama stilinde seçim listesi ---- */
-.harm-step {
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 2px;
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--panel);
-}
-.harm-step .ghost-icon {
-  width: 28px;
-  height: 28px;
-  font-size: 18px;
-  line-height: 1;
-}
-.harm-val {
-  flex: 1;
-  text-align: center;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--muted);
-}
-.harm-val.on {
-  color: var(--accent);
-  font-weight: 700;
-  font-family: var(--num-font);
-}
-.harm-step .harm-reset {
-  font-size: 15px;
-}
+/* ---- Harita seçenekleri: uygulama stilinde seçim listesi ---- */
 button.menu-select {
   display: flex;
   align-items: center;
@@ -7610,99 +7156,6 @@ button.night-play {
   }
 }
 
-/* ---- Harita seçenekleri: tek ayar kartı, iki eş satır ---- */
-.chart-opts {
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--panel);
-  overflow: hidden;
-}
-.chart-opts > * + * {
-  border-top: 1px solid var(--line);
-}
-.chart-opts button.menu-select.row,
-.chart-opts .opt-row {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  min-height: 40px;
-  padding: 0 8px 0 12px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  font-size: 12.5px;
-}
-.chart-opts button.menu-select.row:hover,
-.chart-opts button.menu-select.row.open {
-  background: var(--panel-2);
-}
-.menu-select-lbl {
-  flex: none;
-  color: var(--muted);
-  font-weight: 400;
-  font-size: 12px;
-}
-.chart-opts .menu-select-val {
-  flex: 1;
-  text-align: right;
-  font-weight: 600;
-  font-size: 12.5px;
-}
-.chart-opts .opt-row .menu-select-lbl {
-  flex: 1;
-}
-.chart-opts .harm-step {
-  display: inline-flex;
-  align-items: center;
-  gap: 0;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--panel);
-  overflow: hidden;
-}
-.chart-opts .harm-step button {
-  width: 24px;
-  height: 24px;
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: var(--ink);
-  font-size: 15px;
-  line-height: 1;
-}
-.chart-opts .harm-step button:hover:not(:disabled) {
-  background: var(--panel-2);
-}
-.chart-opts .harm-step button:disabled {
-  color: var(--muted);
-  opacity: 0.45;
-}
-.chart-opts .harm-val {
-  min-width: 34px;
-  padding: 0 2px;
-  text-align: center;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--muted);
-  border-left: 1px solid var(--line);
-  border-right: 1px solid var(--line);
-  line-height: 24px;
-}
-.chart-opts .harm-val.on {
-  color: var(--accent);
-  font-family: var(--num-font);
-}
-.rail-opts .rail-cap + .chart-opts {
-  margin-top: 2px;
-}
-
 /* ---- Açılır seçim (MenuSelect): tam genişlik, değerin tamamı, aramalı liste ---- */
 .rail-opts .rail-sub {
   padding-left: 2px;
@@ -7988,12 +7441,6 @@ button.night-play {
   color: var(--ink);
   font-weight: 700;
   box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
-}
-.lk-count {
-  font-family: var(--num-font);
-  font-size: 10.5px;
-  font-weight: 500;
-  opacity: 0.7;
 }
 
 /* ---- Haritalar paneli: aramanın altında "Yeni ekle" ---- */
@@ -8450,37 +7897,6 @@ button.soft-btn.on {
 .rail-layers button.rail-btn {
   position: relative;
 }
-.rail-switch {
-  flex: none;
-  margin-left: auto;
-  width: 28px;
-  height: 16px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--ink) 14%, var(--panel));
-  position: relative;
-  transition: background 0.15s;
-}
-.rail-switch::after {
-  content: '';
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--panel);
-  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
-  transition: transform 0.15s;
-}
-.rail button.rail-btn.on .rail-switch {
-  background: var(--layer, var(--accent));
-}
-.rail button.rail-btn.on .rail-switch::after {
-  transform: translateX(12px);
-}
-.rail-layers button.rail-btn:disabled .rail-switch {
-  opacity: 0.4;
-}
 .rail .rail-layers button.rail-btn.on {
   border-color: color-mix(in srgb, var(--layer) 35%, transparent);
   background: linear-gradient(90deg, color-mix(in srgb, var(--layer) 16%, var(--panel)), color-mix(in srgb, var(--layer) 4%, var(--panel)));
@@ -8489,17 +7905,12 @@ button.soft-btn.on {
 .rail-layers button.rail-btn .rail-lbl {
   flex: 1;
 }
-.app.rail-mini .rail-switch {
-  display: none;
-}
 /* panels (Haritalar / Gökyüzü): accent when open */
 .rail .rail-group:first-of-type button.rail-btn.on .rail-badge {
   color: var(--accent);
 }
 @media (prefers-reduced-motion: reduce) {
-  .rail button.rail-btn.tile,
-  .rail-switch,
-  .rail-switch::after {
+  .rail button.rail-btn.tile {
     transition: none;
   }
 }
@@ -8508,9 +7919,6 @@ button.soft-btn.on {
    One row style for panel switches and layers; compact quick actions; calm cards. */
 .rail {
   gap: var(--s4);
-}
-.rail-switch {
-  display: none !important;
 }
 /* shared row: 36px, rounded, tinted with a left bar when on */
 .rail .rail-group > button.rail-btn:not(.tile) {

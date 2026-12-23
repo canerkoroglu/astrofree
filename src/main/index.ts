@@ -23,7 +23,7 @@ import { parseChartsFile } from './importers'
 import { startNotifier } from './notifier'
 import { startAutoUpdate } from './updater'
 import * as store from './store'
-import { issueUrl, logError, reportInfo, watchErrors } from './errorlog'
+import { issueUrl, reportInfo, watchErrors } from './errorlog'
 
 /** LICENSE and notices ship as extraResources; in dev they sit in the project root. */
 const bundledDoc = (name: string) => join(app.isPackaged ? process.resourcesPath : join(__dirname, '../..'), name)
@@ -199,7 +199,6 @@ function registerIpc(): void {
     return true
   })
   ipcMain.handle('app:reportInfo', () => reportInfo())
-  ipcMain.handle('app:logError', (_e, source: string, message: string) => logError(String(source).slice(0, 40), String(message).slice(0, 4000)))
   // Opens a new GitHub issue with the text the user saw and edited; only this fixed address is allowed.
   ipcMain.handle('app:openIssue', (_e, title: string, body: string) => {
     void shell.openExternal(issueUrl(REPO, title, body))

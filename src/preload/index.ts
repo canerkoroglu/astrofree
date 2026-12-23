@@ -140,7 +140,6 @@ const api = {
   },
   report: {
     info: (): Promise<{ system: string; errors: string }> => ipcRenderer.invoke('app:reportInfo'),
-    log: (source: string, message: string): Promise<void> => ipcRenderer.invoke('app:logError', source, message),
     openIssue: (title: string, body: string): Promise<void> => ipcRenderer.invoke('app:openIssue', title, body)
   },
   onMenu: (fn: (cmd: string) => void): (() => void) => {

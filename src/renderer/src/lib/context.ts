@@ -204,12 +204,6 @@ export function buildContext(
   return parts.join('\n\n')
 }
 
-/** Short summary of what is on screen, used in quick-prompt labels. */
-export function layerSummary(c: Computed | null): string {
-  if (!c) return ''
-  return [c.natal.label, ...c.outers.map((o) => o.label)].join(' + ')
-}
-
 
 // ---- extra sections -------------------------------------------------------------
 

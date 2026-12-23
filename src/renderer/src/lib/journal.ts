@@ -16,4 +16,3 @@ export const JOURNAL_CATEGORIES: [JournalCategory, string, string][] = [
 // i18n-ignore-end
 
 export const categoryIcon = (c?: JournalCategory) => JOURNAL_CATEGORIES.find(([k]) => k === c)?.[2] ?? ''
-export const categoryLabel = (c?: JournalCategory) => JOURNAL_CATEGORIES.find(([k]) => k === c)?.[1] ?? ''

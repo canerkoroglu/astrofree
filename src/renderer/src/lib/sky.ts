@@ -1,6 +1,6 @@
 // Wording for sky events, shared by the sky panel and the AI context.
 import type { MoonStay, SkyEvent, SkyReport, TzSpec } from '@shared/types'
-import { fmtPos, fmtPosText, glyph, moonPhase, POINTS, SIGNS, splitDeg } from './astro'
+import { fmtPosText, glyph, moonPhase, POINTS, SIGNS, splitDeg } from './astro'
 import { t } from './i18n'
 import { fmtDate, fmtLocal, jdToLocal } from './time'
 
@@ -35,16 +35,6 @@ export function eventGlyph(e: SkyEvent): string {
   if (e.kind === 'lunar-eclipse') return '◑'
   return glyph(bodyKey(e.body))
 }
-
-const p2 = (n: number) => String(n).padStart(2, '0')
-
-export function fmtEventDate(jd: number, tz: TzSpec, lon: number, refJd: number): string {
-  const l = jdToLocal(jd, tz, lon)
-  const r = jdToLocal(refJd, tz, lon)
-  return `${p2(l.d)}.${p2(l.m)}${l.y !== r.y ? '.' + l.y : ''} ${p2(l.h)}:${p2(l.mi)}`
-}
-
-export const eventPos = (e: SkyEvent) => fmtPos(e.lon)
 
 export function moonIllumination(r: SkyReport): number {
   const e = moonPhase(r.sunLon, r.moonLon).angle

@@ -42,9 +42,6 @@ const TERMS: [P, number][][] = [
 // Chaldean order of faces starting with Mars at 0° Aries.
 const FACE_ORDER: P[] = ['mars', 'sun', 'venus', 'mercury', 'moon', 'saturn', 'jupiter']
 
-export function domicileRuler(sign: number): P {
-  return DOMICILE[sign]
-}
 export function exaltationRuler(sign: number): P | null {
   return (Object.entries(EXALT).find(([, v]) => v![0] === sign)?.[0] as P) ?? null
 }
