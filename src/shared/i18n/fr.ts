@@ -1581,6 +1581,7 @@ La personne connaît l'astrologie. Utilise les termes techniques sans les expliq
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "J’ai lu attentivement cet avertissement. J’accepte que les interprétations soient destinées au divertissement, qu’elles puissent ne pas refléter la réalité, que je doive consulter un spécialiste avant toute décision personnelle et que je sois responsable de mes propres décisions.",
     "Bu sürümde bir daha gösterme": "Ne plus afficher pour cette version",
     "Kabul ediyorum, devam et": "J’accepte, continuer",
-    "Sürüm notları": "Notes de version"
+    "Sürüm notları": "Notes de version",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "Les paramètres de la commande (nom du modèle ou paramètres supplémentaires) contiennent des caractères que Windows pourrait interpréter comme une commande : & | < > ^ %. Supprimez-les."
   }
 }

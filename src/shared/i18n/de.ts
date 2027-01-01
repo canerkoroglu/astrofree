@@ -1581,6 +1581,7 @@ Die fragende Person kennt sich mit Astrologie aus. Verwende Fachbegriffe ohne Er
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "Ich habe diesen Hinweis aufmerksam gelesen. Ich akzeptiere, dass die Deutungen der Unterhaltung dienen und möglicherweise nicht der Wirklichkeit entsprechen, dass ich vor persönlichen Entscheidungen eine Fachperson zurate ziehen muss und dass ich für meine Entscheidungen selbst verantwortlich bin.",
     "Bu sürümde bir daha gösterme": "In dieser Version nicht mehr anzeigen",
     "Kabul ediyorum, devam et": "Ich akzeptiere, weiter",
-    "Sürüm notları": "Versionshinweise"
+    "Sürüm notları": "Versionshinweise",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "Die Befehlsparameter (Modellname oder zusätzliche Parameter) enthalten Zeichen, die Windows als Befehl auslegen könnte: & | < > ^ %. Entfernen Sie diese Zeichen."
   }
 }

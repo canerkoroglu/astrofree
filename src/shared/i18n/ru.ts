@@ -1581,6 +1581,7 @@ export const ru: Locale = {
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "Я внимательно прочитал(а) это предупреждение. Я принимаю, что толкования предназначены для развлечения и могут не соответствовать действительности, что перед личными решениями мне следует обратиться к специалисту и что за свои решения отвечаю я.",
     "Bu sürümde bir daha gösterme": "Больше не показывать в этой версии",
     "Kabul ediyorum, devam et": "Принимаю, продолжить",
-    "Sürüm notları": "Примечания к выпуску"
+    "Sürüm notları": "Примечания к выпуску",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "Параметры команды (название модели или дополнительные параметры) содержат символы, которые Windows может принять за команду: & | < > ^ %. Удалите их."
   }
 }

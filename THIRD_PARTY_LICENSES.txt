@@ -663,7 +663,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT
 OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ==============================================================================
-builder-util-runtime 9.7.0 — MIT
+builder-util-runtime 9.7.1 — MIT
 https://github.com/electron-userland/electron-builder
 ------------------------------------------------------------------------------
 The MIT License (MIT)
@@ -1293,7 +1293,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 
 ==============================================================================
-electron-updater 6.8.11 — MIT
+electron-updater 6.8.12 — MIT
 https://github.com/electron-userland/electron-builder
 ------------------------------------------------------------------------------
 The MIT License (MIT)
@@ -1359,7 +1359,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 ==============================================================================
-js-yaml 4.3.2 — MIT
+js-yaml 4.4.0 — MIT
 
 ------------------------------------------------------------------------------
 (The MIT License)

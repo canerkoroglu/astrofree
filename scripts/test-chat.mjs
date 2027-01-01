@@ -19,7 +19,8 @@ registerHooks({
 })
 const { buildConversation, contextUpdate, requestTokens, KEEP_FULL } = await import(pathToFileURL(join(src, 'shared/aiHistory.ts')).href)
 const { buildTranscript, claudeSystem } = await import(pathToFileURL(join(src, 'main/ai/cli.ts')).href)
-const { runApi } = await import(pathToFileURL(join(src, 'main/ai/api.ts')).href)
+const { isLocalUrl, runApi } = await import(pathToFileURL(join(src, 'main/ai/api.ts')).href)
+const { unsafeForCmd } = await import(pathToFileURL(join(src, 'main/ai/proc.ts')).href)
 
 let failed = 0
 const check = (name, ok, got = '') => {
@@ -96,6 +97,15 @@ globalThis.fetch = async (_u, init) => ((body = JSON.parse(init.body)), new Resp
 await runApi({ id: 'x', provider: 'anthropic', system: 'SYS', context: '', messages: built[2].messages }, { model: 'm' }, 'k', () => undefined, new AbortController().signal)
 const marked = body.messages.map((m) => Array.isArray(m.content) && !!m.content[0].cache_control)
 check('Anthropic: önbellek işareti talimatta ve son soruda', !!body.system[0].cache_control && marked[marked.length - 1] && marked.filter(Boolean).length === 1, marked)
+
+// Plain http (and with it an unencrypted API key) only for this computer and the local network.
+const localOk = ['http://localhost:11434/v1', 'http://127.0.0.1:8080', 'http://[::1]:1234', 'http://10.0.0.5', 'http://172.20.1.1', 'http://192.168.1.9:8000', 'http://nas.local', 'http://sunucu:4000', 'http://[fd12:3456::1]']
+const notLocal = ['http://localhost.example.com', 'http://10.example.com', 'http://127.0.0.1.example.com', 'http://192.168.1.example.com', 'http://172.32.0.1', 'http://8.8.8.8', 'http://[2001:db8::1]', 'bozuk']
+check('Yerel adresler tanınıyor, benzeyen internet adresleri tanınmıyor', localOk.every(isLocalUrl) && !notLocal.some(isLocalUrl), [localOk.filter((u) => !isLocalUrl(u)), notLocal.filter(isLocalUrl)])
+
+// Windows .cmd shims: arguments that cmd.exe could run as a command are refused, normal ones are not.
+check('Windows komut satırı: olağan parametreler geçiyor', ![['-m', 'gpt-5', '-c', 'model_reasoning_effort="low"', '-'], ['--tools', '', '--system-prompt-file', 'C:\\Users\\R&D Ekibi\\x.txt']].some(unsafeForCmd))
+check('Windows komut satırı: komuta dönüşebilen parametreler reddediliyor', [['a"&calc&"'], ['x="1"', 'b&calc'], ['%PATH%'], ['a\ncalc']].every(unsafeForCmd))
 
 console.log(failed ? `\n${failed} test başarısız` : '\nTüm sohbet testleri geçti')
 process.exit(failed ? 1 : 0)

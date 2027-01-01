@@ -1581,6 +1581,7 @@ The person asking knows astrology. Use technical terms without explaining them a
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "I have read this notice carefully. I accept that the interpretations are for entertainment, that they may not reflect reality, that I should consult an expert before making personal decisions, and that I am responsible for my own decisions.",
     "Bu sürümde bir daha gösterme": "Don’t show again for this version",
     "Kabul ediyorum, devam et": "I accept, continue",
-    "Sürüm notları": "Release notes"
+    "Sürüm notları": "Release notes",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "The command parameters (model name or extra parameters) contain characters Windows could read as a command: & | < > ^ %. Remove them."
   }
 }

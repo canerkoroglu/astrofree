@@ -1,4 +1,4 @@
-import { app, BrowserWindow, clipboard, ClipboardItem, dialog, ipcMain, Menu, nativeImage, nativeTheme, shell } from 'electron'
+import { app, BrowserWindow, clipboard, ClipboardItem, dialog, ipcMain, Menu, nativeImage, nativeTheme, session, shell } from 'electron'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { basename, join } from 'node:path'
 import type {
@@ -360,6 +360,10 @@ app.whenReady().then(async () => {
   await store.snapshotOnUpgrade(app.getVersion())
   setMainLang((await store.getSettings()).uiLanguage)
   void ensureShellPath()
+  // The page needs one permission: copying text. Camera, microphone, location and the rest are refused.
+  const allowed = (permission: string) => permission === 'clipboard-sanitized-write'
+  session.defaultSession.setPermissionRequestHandler((_wc, permission, done) => done(allowed(permission)))
+  session.defaultSession.setPermissionCheckHandler((_wc, permission) => allowed(permission))
   registerIpc()
   buildMenu()
   if (process.platform === 'darwin' && !app.isPackaged) app.dock?.setIcon(appIcon())

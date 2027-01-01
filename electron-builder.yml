@@ -22,6 +22,14 @@ extraResources:
     to: icon.png
 asarUnpack:
   - node_modules/swisseph-wasm/wasm/**
+# Locks inside the packaged Electron: it cannot be started as a plain Node.js or with a debugger to
+# run someone else's code, and it loads only the app archive it was built with.
+electronFuses:
+  runAsNode: false
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
 mac:
   target:
     - target: dmg

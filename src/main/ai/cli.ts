@@ -226,7 +226,17 @@ export async function runCli(
     else env[k] = v
   }
 
-  const child = spawnCommand(exe, spec.args, { cwd: workDir(), env, stdio: ['pipe', 'pipe', 'pipe'] })
+  const removeSystemFile = () => {
+    const i = spec.args.indexOf('--system-prompt-file')
+    if (i >= 0) rmSync(spec.args[i + 1], { force: true })
+  }
+  let child: ReturnType<typeof spawnCommand>
+  try {
+    child = spawnCommand(exe, spec.args, { cwd: workDir(), env, stdio: ['pipe', 'pipe', 'pipe'] })
+  } catch (e) {
+    removeSystemFile()
+    throw e
+  }
   const st: ParseState = { gotText: false }
   let stderr = ''
   let buf = ''
@@ -260,8 +270,7 @@ export async function runCli(
     child.on('close', (c) => resolve(c))
   }).finally(() => {
     // The per-request system prompt file (Claude Code) is not needed any more.
-    const i = spec.args.indexOf('--system-prompt-file')
-    if (i >= 0) rmSync(spec.args[i + 1], { force: true })
+    removeSystemFile()
   })
   signal.removeEventListener('abort', onAbort)
   if (buf.trim()) spec.parse(buf.trim(), emit, st)

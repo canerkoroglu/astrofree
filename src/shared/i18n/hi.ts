@@ -1581,6 +1581,7 @@ export const hi: Locale = {
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "मैंने यह सूचना ध्यान से पढ़ी है। मैं स्वीकार करता/करती हूँ कि फलादेश मनोरंजन के लिए हैं, हो सकता है कि वे वास्तविकता को न दर्शाएँ, व्यक्तिगत निर्णय से पहले मुझे विशेषज्ञ से सलाह लेनी चाहिए, और अपने निर्णयों की ज़िम्मेदारी मेरी है।",
     "Bu sürümde bir daha gösterme": "इस संस्करण में फिर न दिखाएँ",
     "Kabul ediyorum, devam et": "स्वीकार है, आगे बढ़ें",
-    "Sürüm notları": "रिलीज़ नोट्स"
+    "Sürüm notları": "रिलीज़ नोट्स",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "कमांड के पैरामीटर (मॉडल का नाम या अतिरिक्त पैरामीटर) में ऐसे चिह्न हैं जिन्हें Windows कमांड समझ सकता है: & | < > ^ %. इन्हें हटा दें।"
   }
 }

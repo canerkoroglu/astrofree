@@ -4,6 +4,7 @@ import { execFile, spawn, type ChildProcess, type SpawnOptions } from 'node:chil
 import { existsSync, readdirSync, statSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { delimiter, isAbsolute, join } from 'node:path'
+import { tm } from '../i18n'
 
 const isWin = process.platform === 'win32'
 
@@ -133,8 +134,17 @@ function winQuote(arg: string): string {
   return '"' + arg.replace(/(\\*)"/g, '$1$1\\"').replace(/(\\+)$/, '$1$1') + '"'
 }
 
+/**
+ * Could cmd.exe read part of these arguments as a command of its own? Inside plain quotes & | < > ^
+ * are only text, but a quote within any argument ends that protection for the whole line; % is
+ * expanded and a line break ends the command even in quotes.
+ */
+export const unsafeForCmd = (args: string[]): boolean =>
+  args.some((a) => /[%\r\n]/.test(a)) || (args.some((a) => a.includes('"')) && args.some((a) => /[&|<>^]/.test(a)))
+
 export function spawnCommand(exe: string, args: string[], opts: SpawnOptions): ChildProcess {
   if (isWin && /\.(cmd|bat)$/i.test(exe)) {
+    if (unsafeForCmd(args)) throw new Error(tm('Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.'))
     const line = [winQuote(exe), ...args.map(winQuote)].join(' ')
     return spawn(process.env.ComSpec || 'cmd.exe', ['/d', '/s', '/c', `"${line}"`], {
       ...opts,

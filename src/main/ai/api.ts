@@ -58,10 +58,13 @@ function httpHint(status: number, text: string, local: boolean, label = ''): str
   return null
 }
 
-const isLocalUrl = (url: string) => {
+/** This computer or the local network. Whole addresses are compared: "localhost.example.com" is not local. */
+export const isLocalUrl = (url: string): boolean => {
   try {
-    const h = new URL(url).hostname
-    return /^(localhost|127\.|0\.0\.0\.0|\[?::1\]?$|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h) || h.endsWith('.local') || !h.includes('.')
+    const h = new URL(url).hostname.toLowerCase()
+    if (h.startsWith('[')) return /^\[(::1|f[cd][0-9a-f]{2}:.*|fe[89ab][0-9a-f]:.*)\]$/.test(h)
+    if (/^\d+\.\d+\.\d+\.\d+$/.test(h)) return /^(127\.|0\.0\.0\.0$|10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(h)
+    return !h.includes('.') || h.endsWith('.local') || h.endsWith('.localhost')
   } catch {
     return false
   }

@@ -1581,6 +1581,7 @@ Quem pergunta conhece astrologia. Use os termos técnicos sem explicá-los e sus
     "Bu uyarıyı özellikle okudum. Yorumların eğlence amaçlı olduğunu, gerçeği yansıtmayabileceğini, kişisel kararlarımdan önce bir uzmana danışmam gerektiğini ve kararlarımın sorumluluğunun bana ait olduğunu kabul ediyorum.": "Li este aviso com atenção. Aceito que as interpretações têm fins de entretenimento, que podem não refletir a realidade, que devo consultar um especialista antes de tomar decisões pessoais e que sou responsável pelas minhas próprias decisões.",
     "Bu sürümde bir daha gösterme": "Não mostrar novamente nesta versão",
     "Kabul ediyorum, devam et": "Aceito, continuar",
-    "Sürüm notları": "Notas da versão"
+    "Sürüm notları": "Notas da versão",
+    "Komut parametrelerinde (model adı ya da ek parametreler) Windows’un komut olarak yorumlayabileceği karakterler var: & | < > ^ %. Bu karakterleri kaldırın.": "Os parâmetros do comando (nome do modelo ou parâmetros extras) contêm caracteres que o Windows pode interpretar como um comando: & | < > ^ %. Remova-os."
   }
 }
