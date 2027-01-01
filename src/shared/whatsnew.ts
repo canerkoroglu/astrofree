@@ -8,6 +8,43 @@ export interface WhatsNew {
 // i18n-ignore-start (each entry carries its own translations)
 export const WHATS_NEW: WhatsNew[] = [
   {
+    version: '0.8.3',
+    items: {
+      tr: [
+        'Güvenlik: başka bir program AstroFree’yi kendi kodunu çalıştırmak için kullanamaz; uygulama kamera, mikrofon ve konum izni istemez ve alamaz. Uygulamanın kullandığı paketler de güncellendi.',
+        'API anahtarları daha iyi korunuyor: yerel adrese benzeyen internet adreslerine şifresiz bağlanılmıyor. Windows’ta, yapay zekâ komutlarına yazılan ve komut olarak çalışabilecek karakterler reddediliyor.'
+      ],
+      en: [
+        'Security: another program can no longer use AstroFree to run its own code, and the app neither asks for nor can get camera, microphone or location access. The packages it uses were updated too.',
+        'API keys are better protected: the app no longer connects without encryption to internet addresses that look like local ones. On Windows, characters in the AI command settings that could run as a command are refused.'
+      ],
+      es: [
+        'Seguridad: ningún otro programa puede usar AstroFree para ejecutar su propio código, y la aplicación no pide ni puede obtener acceso a la cámara, el micrófono o la ubicación. También se actualizaron los paquetes que utiliza.',
+        'Las claves de API están mejor protegidas: la aplicación ya no se conecta sin cifrado a direcciones de internet que parecen locales. En Windows se rechazan los caracteres de los ajustes de comandos de IA que podrían ejecutarse como una orden.'
+      ],
+      pt: [
+        'Segurança: nenhum outro programa pode usar o AstroFree para executar o próprio código, e o aplicativo não pede nem pode obter acesso à câmera, ao microfone ou à localização. Os pacotes que ele usa também foram atualizados.',
+        'As chaves de API estão mais protegidas: o aplicativo não se conecta mais sem criptografia a endereços da internet que parecem locais. No Windows, são recusados os caracteres nas configurações de comandos de IA que poderiam ser executados como um comando.'
+      ],
+      de: [
+        'Sicherheit: Andere Programme können AstroFree nicht mehr benutzen, um eigenen Code auszuführen; die App fragt nicht nach Kamera, Mikrofon oder Standort und kann auch keinen Zugriff darauf erhalten. Auch die verwendeten Pakete wurden aktualisiert.',
+        'API-Schlüssel sind besser geschützt: Die App verbindet sich nicht mehr unverschlüsselt mit Internetadressen, die wie lokale aussehen. Unter Windows werden Zeichen in den KI-Befehlseinstellungen abgelehnt, die als Befehl ausgeführt werden könnten.'
+      ],
+      fr: [
+        'Sécurité : aucun autre programme ne peut plus utiliser AstroFree pour exécuter son propre code, et l’application ne demande ni ne peut obtenir l’accès à la caméra, au micro ou à la position. Les paquets qu’elle utilise ont aussi été mis à jour.',
+        'Les clés API sont mieux protégées : l’application ne se connecte plus sans chiffrement à des adresses internet qui ressemblent à des adresses locales. Sous Windows, les caractères des réglages de commandes d’IA qui pourraient être exécutés comme une commande sont refusés.'
+      ],
+      ru: [
+        'Безопасность: другие программы больше не могут использовать AstroFree для запуска своего кода, а приложение не запрашивает и не может получить доступ к камере, микрофону и местоположению. Используемые пакеты также обновлены.',
+        'Ключи API защищены лучше: приложение больше не подключается без шифрования к интернет-адресам, похожим на локальные. В Windows отклоняются символы в настройках команд ИИ, которые могли бы выполниться как команда.'
+      ],
+      hi: [
+        'सुरक्षा: कोई दूसरा प्रोग्राम अब अपना कोड चलाने के लिए AstroFree का उपयोग नहीं कर सकता; ऐप कैमरा, माइक्रोफ़ोन या स्थान की अनुमति न माँगता है, न पा सकता है। ऐप में इस्तेमाल होने वाले पैकेज भी अपडेट किए गए हैं।',
+        'API कुंजियाँ अब बेहतर सुरक्षित हैं: ऐप स्थानीय जैसे दिखने वाले इंटरनेट पतों से बिना एन्क्रिप्शन के नहीं जुड़ता। Windows पर AI कमांड सेटिंग्स के वे चिह्न अस्वीकार किए जाते हैं जो कमांड के रूप में चल सकते हैं।'
+      ]
+    }
+  },
+  {
     version: '0.8.2',
     items: {
       tr: [
